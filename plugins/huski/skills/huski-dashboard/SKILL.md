@@ -19,7 +19,7 @@ Das Beispiel in `templates/dashboard.html` ist die verbindliche Referenz. Kurzfo
   `fristen[]` (`titel`, `datum`, optional `mieter`), `neue_belege`,
   `beteiligte[]` (`rolle`, `name`, `zuletzt`), optional `weg` (`verwaltung`, `letzte_versammlung`, `protokoll`, `beschluesse[]`: `top`, `titel`, `zustaendig`, `frist`, `status`)
 - Aufgaben tragen `zustaendig`: `ich` | `verwaltung` | `handwerker` | `mieter`. Offene Punkte werden getrennt nach „Bei dir“ und „Wartet auf andere“ gezeigt.
-- `quellen[]`: `name`, `art` (mail|ordner|bank|kalender), `status` **aktiv|ausstehend**, `info`
+- `quellen[]`: `name`, `art` (mail|foto|ordner|bank|kalender); E-Mail und Fotos & Scans sind immer getrennte Quellen, `status` **aktiv|ausstehend**, `info`
 - `agenten[]`: `name` (Funktion, z. B. Postbote; keine Vornamen), `zuletzt` (lesbar, z. B. „vor 12 Min.“), `rolle`, `aufgaben[]` (2–3 Routinesätze), `rhythmus`, `status` aktiv|geplant|bereit, `letzter_lauf`, `ergebnis`, `quellen[]` (Namen), `liefert[]` (Ergebnis-Schlüssel)
 - `bilanz`: `zeitraum`, `dokumente`, `buchungen`, `entwuerfe`, `minuten_gespart` (vorsichtig geschätzt: ca. 3 Min. je Dokument, 2 je Buchung, 10 je Entwurf; nie übertreiben)
 - `protokoll[]`: die letzten 5–10 echten Aktionen: `zeit`, `agent` (Funktionsname), `objekt`, optional `mieter`, `text` (ein Satz, was getan wurde)
@@ -36,6 +36,9 @@ Regeln: Jeder Eintrag trägt `objekt` (und `mieter`, wenn er einen Mietvertrag b
 6. **Auf einen Blick:** offene Punkte, Fristen 60 Tage, Rückstand, neue Belege – gefiltert nach Auswahl
 7. **Deine Objekte** bzw. **Mietverträge** bzw. **Mietvertrag** (je nach Auswahlebene)
 8. **Offene Punkte** und **Mieteingänge**
+
+## Wortwahl
+HusKI versendet nichts selbst. Statt „versendet“ immer „von dir versendet“ bzw. „Entwurf freigegeben“.
 
 ## Gestaltung
 Corporate Design von True Nordic (wie truenordic.de): Schrift Schibsted Grotesk, Tinte `#0C1029`, Nordlicht-Mint `#04D9A6` / `#00876A`, Linien `#E2E7ED`, Flächen `#EEF4F7`, Himmelsverlauf mit Mint, Violett und Blau. Nicht abändern; Änderungen am Design nur im Plugin-Repository.

@@ -51,7 +51,8 @@ Ist der HusKI-Dienst (Konnektor „HusKI“) in dieser Sitzung verfügbar, prüf
 ## Schritt 3: Werkzeuge prüfen (still, ohne Rückfrage)
 Stell fest, was verfügbar ist, und merk es dir für die nächsten Schritte. Sag danach in einem Satz, was du gefunden hast und was das ermöglicht (z. B. „Du hast Gmail verbunden – damit kann ich später Rechnungen direkt aus deinem Postfach holen.“). Fehlt etwas Wichtiges, sag, was es bringen würde, und biete an, es später zu verbinden:
 - **Ablage:** Google Drive, Microsoft 365 (OneDrive, mit Schreibrechten) oder ein auf dem Computer freigegebener Ordner
-- **Post:** Gmail, Outlook (Microsoft 365) oder Apple Mail auf dem Computer
+- **E-Mail:** Gmail, Outlook (Microsoft 365) oder Apple Mail auf dem Computer
+- **Fotos & Scans:** eigene Quelle, unabhängig von der E-Mail. Handy-Fotos oder Scan-App, die in `HusKI/_Eingang` speichert (z. B. Google-Drive-Scan oder Microsoft Lens nach OneDrive). Ist das nicht eingerichtet, erkläre kurz, wie Papierrechnungen per Foto ankommen, und markiere die Quelle als „ausstehend“
 - **Kalender:** Google Calendar, Outlook-Kalender oder Apple-Kalender
 - **Geplante Aufgaben** und **Skills/Vorschläge**
 
