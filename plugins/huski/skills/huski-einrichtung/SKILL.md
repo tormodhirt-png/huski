@@ -125,3 +125,4 @@ Empfiehl danach ausdrücklich, das Dashboard **als Lesezeichen im Browser** anzu
 - Zusammenfassung in drei Sätzen: was eingerichtet ist, was noch offen ist (`OFFENE_PUNKTE.md`), welche Punkte einmal mit Steuerberater bzw. Anwalt zu klären sind (AfA-Satz, Wirksamkeit der Umlage- und Indexklauseln, ggf. Verzugszins)
 - Die wichtigsten Sätze für den Alltag: „Beleg erfassen“, „Antwort an Mieter entwerfen“, „Schaden melden“, „Wie stehen die Mieteingänge?“, „Zeig mir das Dashboard“
 - Test anbieten: eine echte Rechnung gemeinsam erfassen
+- Feedback anbieten nach Skill `huski-feedback` (Abschnitt „Angebot am Ende der Einrichtung“) und erwähnen: Rückmeldungen jederzeit mit „/feedback“
