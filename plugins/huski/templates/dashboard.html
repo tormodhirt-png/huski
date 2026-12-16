@@ -166,6 +166,10 @@ h1{font-size:clamp(28px,3.4vw,42px)!important;letter-spacing:-.035em!important;m
 .feed .row:first-child .aic{animation:ping 2s ease-out infinite}
 .tile .v{letter-spacing:-.02em!important}
 .pcb{display:inline-grid;place-items:center;margin-left:auto;color:var(--muted)}.flowhint .pcb{margin:0 2px;vertical-align:-3px}.pc{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.hright{align-items:flex-end}.pickers{flex-direction:column;align-items:stretch;gap:8px}
+.picker select{min-width:240px;width:100%}header{align-items:start!important}.hright{align-self:start}
+@media(max-width:760px){header{grid-template-columns:1fr}.hright{align-items:stretch}.pickers{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -953,16 +957,16 @@ function render(){
   const ueber=0,hoch=auf.filter(a=>a.prioritaet==='hoch').length;
   const bel=(D.ergebnisse.belege.eintraege||[]).filter(fit);
   const aktiv=D.agenten.filter(a=>a.status==='aktiv').length;
-  const mm=mie!=='alle'?M(mie):null;
-  const title=mm?`<em>${esc(mm.name)}</em>`:obj!=='alle'?`<em>${esc(O(obj).kurzname)}</em>`:`${hour()}, <em>${esc(D.vermieter)}</em>.`;
-  const brief=mm?`${esc(O(obj).kurzname)} · ${esc(mm.einheit)} · Mietvertrag seit ${dt(mm.beginn)}, ${mm.ende==='unbefristet'?'unbefristet':'bis '+dt(mm.ende)}`
-    :obj!=='alle'?`${esc(O(obj).ort)} · ${esc(O(obj).nutzung)} · ${O(obj).mieter.length} Mietverträge · ${auf.length} offene Punkte`
-    :`${D.objekte.length} Objekte, ${D.objekte.reduce((a,o)=>a+o.mieter.length,0)} Mietverträge. Dein Team aus ${aktiv} Agenten arbeitet für dich${rueck>0?', ein Mietrückstand von '+eur(rueck):''}.`;
   const mon=(os[0]||{}).zahlungen?.monat||'';
   const wegs=os.filter(o=>o.weg).flatMap(o=>o.weg.beschluesse.filter(b=>b.status!=='erledigt').map(b=>({...b,objekt:o.id,vw:o.weg.verwaltung})));
   const OP=[...auf.map(a=>({t:a.titel,d:a.faellig,w:where(a),z:a.zustaendig||'ich',c:days(a.faellig)<0?'crit':a.prioritaet==='hoch'?'warn':'',l:a.status==='wartet'?'wartet':a.prioritaet==='hoch'?'dringend':'offen',ag:a.agent})),
     ...fr.map(f=>({t:f.titel,d:f.datum,w:where(f),z:'ich',c:'',l:'Frist',ag:'Fristenwächter'})),
     ...(mie==='alle'?wegs:[]).map(b=>({t:b.top+': '+b.titel,d:b.frist,w:where(b),z:b.zustaendig==='ich'?'ich':'verwaltung',c:days(b.frist)<0?'crit':'',l:'WEG-Beschluss',ag:b.zustaendig==='ich'?'':'Fristenwächter',rem:b.zustaendig!=='ich'&&days(b.frist)<0}))].sort((a,b)=>a.d.localeCompare(b.d));
+  const mm=mie!=='alle'?M(mie):null;
+  const title=mm?`<em>${esc(mm.name)}</em>`:obj!=='alle'?`<em>${esc(O(obj).kurzname)}</em>`:`${hour()}, <em>${esc(D.vermieter)}</em>.`;
+  const brief=mm?`${esc(O(obj).kurzname)} · ${esc(mm.einheit)} · Mietvertrag seit ${dt(mm.beginn)}, ${mm.ende==='unbefristet'?'unbefristet':'bis '+dt(mm.ende)}`
+    :obj!=='alle'?`${esc(O(obj).ort)} · ${esc(O(obj).nutzung)} · ${O(obj).mieter.length} ${O(obj).mieter.length===1?'Mietvertrag':'Mietverträge'} · ${OP.length} offene Punkte`
+    :`${D.objekte.length} Objekte, ${D.objekte.reduce((a,o)=>a+o.mieter.length,0)} Mietverträge. Dein Team aus ${aktiv} Agenten arbeitet für dich${rueck>0?', ein Mietrückstand von '+eur(rueck):''}.`;
 
   app.innerHTML=`
   <header class="enter">
@@ -999,7 +1003,7 @@ function render(){
         <button class="card tile ${rueck>0?'att crit':''}" data-go="pay"><span class="k">Rückstand <span class="dot ${rueck>0?'crit':'good'}"></span></span><span class="v">${rueck>0?eur(rueck).replace(/\s?€/,''):'0'}</span><span class="h">${rueck>0?'Euro offen diesen Monat':'alle Mieten da'}</span></button>
         <button class="card tile" data-f="e:belege"><span class="k">Neue Belege <span class="dot good"></span></span><span class="v">${bel.length}</span><span class="h">automatisch zugeordnet</span></button>
       </div></section>
-      ${obj==='alle'?`<section class="sec"><div class="sechead"><h2>Deine Objekte</h2><small>zum Öffnen antippen</small></div><div class="objs">${D.objekte.map(o=>{const s=o.zahlungen.je_mieter.reduce((a,p)=>a+p.soll,0),i=o.zahlungen.je_mieter.reduce((a,p)=>a+p.ist,0),n=o.aufgaben.filter(a=>a.status!=='erledigt').length;return `<button class="obj" data-obj="${o.id}"><span class="name"><span class="dot ${s>i?'crit':n?'warn':'good'}"></span>${esc(o.kurzname)}</span><span class="cnt">${n} offen</span><span class="sub">${esc(o.ort)} · ${esc(o.nutzung)} · ${o.mieter.length} Mietverträge · ${eur(i)} von ${eur(s)}</span><span class="bar"><i class="${s>i?'crit':''}" style="width:${s?i/s*100:100}%"></i></span></button>`}).join('')}</div></section>`
+      ${obj==='alle'?`<section class="sec"><div class="sechead"><h2>Deine Objekte</h2><small>zum Öffnen antippen</small></div><div class="objs">${D.objekte.map(o=>{const s=o.zahlungen.je_mieter.reduce((a,p)=>a+p.soll,0),i=o.zahlungen.je_mieter.reduce((a,p)=>a+p.ist,0),n=o.aufgaben.filter(a=>a.status!=='erledigt').length;return `<button class="obj" data-obj="${o.id}"><span class="name"><span class="dot ${s>i?'crit':n?'warn':'good'}"></span>${esc(o.kurzname)}</span><span class="cnt">${n} offen</span><span class="sub">${esc(o.ort)} · ${esc(o.nutzung)} · ${o.mieter.length} ${o.mieter.length===1?'Mietvertrag':'Mietverträge'} · ${eur(i)} von ${eur(s)}</span><span class="bar"><i class="${s>i?'crit':''}" style="width:${s?i/s*100:100}%"></i></span></button>`}).join('')}</div></section>`
       :!mm?`<section class="sec"><div class="sechead"><h2>Mietverträge</h2><small>zum Öffnen antippen</small></div><div class="objs">${O(obj).mieter.map(m=>{const p=O(obj).zahlungen.je_mieter.find(x=>x.mieter===m.id)||{soll:0,ist:0};return `<button class="obj" data-mie="${m.id}"><span class="name"><span class="dot ${p.soll>p.ist?'crit':'good'}"></span>${esc(m.name)}</span><span class="cnt">${eur(m.miete+m.nk)}</span><span class="sub">${esc(m.einheit)} · ${m.ende==='unbefristet'?'unbefristet':'bis '+dt(m.ende)}</span><span class="bar"><i class="${p.soll>p.ist?'crit':''}" style="width:${p.soll?p.ist/p.soll*100:100}%"></i></span></button>`}).join('')}</div></section>`
       :`<section class="sec"><h2>Mietvertrag</h2><div class="card det" style="padding:6px 18px"><table class="tb">${[['Einheit',mm.einheit],['Beginn',dt(mm.beginn)],['Ende',mm.ende==='unbefristet'?'unbefristet':dt(mm.ende)],['Kaltmiete',eur(mm.miete)],['Nebenkosten-Vorauszahlung',eur(mm.nk)],['Nächste Anpassung',dt(mm.naechste_anpassung)]].map(([a,b],i)=>`<tr${i===0?' style="border:0"':''}><td>${a}</td><td>${esc(b)}</td></tr>`).join('')}</table></div><button class="tab" data-mie="alle" style="align-self:flex-start">← alle Mietverträge</button></section>`}
       ${obj!=='alle'&&mie==='alle'&&O(obj).weg?`<section class="sec"><div class="sechead"><h2>Eigentümergemeinschaft</h2><small>${esc(O(obj).weg.verwaltung)}</small></div><div class="card det">
