@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
-<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, ein Team aus Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, Fristen und Mieteingänge. Auswahl nach Objekt und Mietvertrag. Hausverwaltungs-Übersicht im True-Nordic-Design.">
+<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, ein Team aus Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte nach Zuständigkeit, WEG-Beschlüsse, Beteiligte und Mieteingänge. Auswahl nach Objekt und Mietvertrag. Im True-Nordic-Design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -145,6 +145,7 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
 .feed .row:first-child .av{box-shadow:0 0 0 0 rgba(4,217,166,.5);animation:ping 2s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(4,217,166,.55)}100%{box-shadow:0 0 0 12px rgba(4,217,166,0)}}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--fjord);font-weight:600}.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--nord);animation:pulse 2s infinite}
+.chip.plain{background:transparent;border:1px solid var(--line);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -158,7 +159,7 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
    "id": "linden5",
    "kurzname": "Lindenstraße 5",
    "ort": "Aachen",
-   "nutzung": "Wohnen",
+   "nutzung": "Wohnen (ETW)",
    "einheiten": 1,
    "mieter": [
     {
@@ -190,14 +191,16 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
      "status": "offen",
      "prioritaet": "normal",
      "mieter": "berg",
-     "agent": "Halvor"
+     "agent": "Halvor",
+     "zustaendig": "ich"
     },
     {
      "titel": "Hausgeld-Abrechnung 2026 der WEG prüfen",
      "faellig": "2027-03-31",
      "status": "offen",
      "prioritaet": "normal",
-     "agent": "Ingrid"
+     "agent": "Ingrid",
+     "zustaendig": "ich"
     }
    ],
    "fristen": [
@@ -207,7 +210,65 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
      "mieter": "berg"
     }
    ],
-   "neue_belege": 2
+   "neue_belege": 2,
+   "beteiligte": [
+    {
+     "rolle": "WEG-Verwaltung",
+     "name": "Hausverwaltung Kramer",
+     "kontakt": "info@hv-kramer.example",
+     "zuletzt": "vor 3 Tagen: Wirtschaftsplan 2027"
+    },
+    {
+     "rolle": "Mieter",
+     "name": "Familie Berg",
+     "zuletzt": "12. Dez.: Frage zur Heizung"
+    },
+    {
+     "rolle": "Heizungsfirma",
+     "name": "Wärmetechnik Lux",
+     "zuletzt": "Wartung Jan. 2026"
+    },
+    {
+     "rolle": "Steuerberater",
+     "name": "Kanzlei Roth",
+     "zuletzt": "März: Anlage V 2025"
+    }
+   ],
+   "weg": {
+    "verwaltung": "Hausverwaltung Kramer",
+    "letzte_versammlung": "2026-06-12",
+    "protokoll": "01_Objekt/WEG/Protokoll_ETV_2026-06-12.pdf",
+    "beschluesse": [
+     {
+      "top": "TOP 4",
+      "titel": "Angebote für Fassadenanstrich einholen",
+      "zustaendig": "verwaltung",
+      "frist": "2026-09-30",
+      "status": "offen"
+     },
+     {
+      "top": "TOP 6",
+      "titel": "Fahrradkeller: Beleuchtung erneuern",
+      "zustaendig": "verwaltung",
+      "frist": "2026-11-30",
+      "status": "offen"
+     },
+     {
+      "top": "TOP 7",
+      "titel": "Rauchwarnmelder-Wartung beauftragen",
+      "zustaendig": "verwaltung",
+      "frist": "2026-08-31",
+      "status": "erledigt"
+     },
+     {
+      "top": "TOP 9",
+      "titel": "Sonderumlage Dach: Zahlung Eigentümer",
+      "zustaendig": "ich",
+      "frist": "2027-01-15",
+      "status": "offen"
+     }
+    ]
+   }
   },
   {
    "id": "markt12",
@@ -277,14 +338,16 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
      "status": "offen",
      "prioritaet": "hoch",
      "mieter": "weber",
-     "agent": "Knut"
+     "agent": "Knut",
+     "zustaendig": "ich"
     },
     {
-     "titel": "Angebot Dachrinne vergleichen",
+     "titel": "Dachdecker Krause: zweites Angebot Dachrinne",
      "faellig": "2026-12-22",
      "status": "offen",
      "prioritaet": "normal",
-     "agent": "Halvor"
+     "agent": "Halvor",
+     "zustaendig": "handwerker"
     },
     {
      "titel": "USt-Option im Mietvertrag Café Nord klären",
@@ -292,7 +355,8 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
      "status": "wartet",
      "prioritaet": "normal",
      "mieter": "cafe",
-     "agent": "Ingrid"
+     "agent": "Ingrid",
+     "zustaendig": "ich"
     }
    ],
    "fristen": [
@@ -306,7 +370,29 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
      "mieter": "lenz"
     }
    ],
-   "neue_belege": 4
+   "neue_belege": 4,
+   "beteiligte": [
+    {
+     "rolle": "Mieter",
+     "name": "Café Nord, Praxis Dr. Lenz, Optik Weber",
+     "zuletzt": "6. Dez.: Teilzahlung Optik Weber"
+    },
+    {
+     "rolle": "Dachdecker",
+     "name": "Dachdecker Krause",
+     "zuletzt": "10. Dez.: Rechnung Rinne"
+    },
+    {
+     "rolle": "Bank",
+     "name": "Darlehen Hausbank",
+     "zuletzt": "Zinsbindung bis Juni 2027"
+    },
+    {
+     "rolle": "Steuerberater",
+     "name": "Kanzlei Roth",
+     "zuletzt": "März: Anlage V 2025"
+    }
+   ]
   }
  ],
  "quellen": [
@@ -408,8 +494,8 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
    "rolle": "Fristen & Verträge",
    "aufgaben": [
     "überwacht Vertragsenden und Kündigungsfristen",
-    "meldet Index- und Staffelanpassungen",
-    "erinnert an das Ende der Zinsbindung"
+    "verfolgt Beschlüsse der Eigentümerversammlung",
+    "meldet, wenn Verwaltung oder Handwerker in Verzug sind"
    ],
    "rhythmus": "montags",
    "status": "aktiv",
@@ -517,6 +603,12 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
    "name": "Entwürfe",
    "unter": "Briefe & Mails zur Freigabe",
    "eintraege": [
+    {
+     "objekt": "linden5",
+     "datum": "2026-12-16",
+     "titel": "Erinnerung an Hausverwaltung Kramer: TOP 4 und TOP 6 überfällig",
+     "status": "Entwurf"
+    },
     {
      "objekt": "markt12",
      "mieter": "weber",
@@ -728,10 +820,16 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
   "zeitraum": "Dezember",
   "dokumente": 23,
   "buchungen": 31,
-  "entwuerfe": 4,
+  "entwuerfe": 5,
   "minuten_gespart": 215
  },
  "protokoll": [
+  {
+   "zeit": "10:26",
+   "agent": "Frida",
+   "objekt": "linden5",
+   "text": "2 Beschlüsse der Eigentümerversammlung überfällig: Erinnerung an die Verwaltung entworfen"
+  },
   {
    "zeit": "10:18",
    "agent": "Ole",
@@ -792,7 +890,7 @@ const today=new Date(D.stand+'T12:00');const days=s=>Math.round((new Date(s+'T12
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IC={mail:'<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',ordner:'<path d="M3 7h6l2 2h10v9H3z"/>',bank:'<path d="M3 10l9-5 9 5"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>'};
 const icon=k=>`<span class="ic"><svg viewBox="0 0 24 24">${IC[k]||IC.doc}</svg></span>`;
-const LAT='<svg class="lat" viewBox="0 0 9 12"><rect x="2.5" y="0" width="4" height="1.6" rx=".6" fill="currentColor"/><rect x="1" y="2" width="7" height="8" rx="2" fill="currentColor" opacity=".9"/><rect x="3" y="4" width="3" height="4" rx="1" fill="#FFD9B0"/><rect x="2" y="10.4" width="5" height="1.6" rx=".6" fill="currentColor"/></svg>';
+const ZL={verwaltung:'bei der Verwaltung',handwerker:'beim Handwerker',mieter:'beim Mieter',ich:'bei dir'};const LAT='<svg class="lat" viewBox="0 0 9 12"><rect x="2.5" y="0" width="4" height="1.6" rx=".6" fill="currentColor"/><rect x="1" y="2" width="7" height="8" rx="2" fill="currentColor" opacity=".9"/><rect x="3" y="4" width="3" height="4" rx="1" fill="#FFD9B0"/><rect x="2" y="10.4" width="5" height="1.6" rx=".6" fill="currentColor"/></svg>';
 const objs=()=>obj==='alle'?D.objekte:D.objekte.filter(o=>o.id===obj);
 const O=id=>D.objekte.find(o=>o.id===id)||{};
 const M=id=>D.objekte.flatMap(o=>o.mieter).find(m=>m.id===id)||{};
@@ -807,15 +905,19 @@ function render(){
   const soll=pays.reduce((a,p)=>a+p.soll,0),ist=pays.reduce((a,p)=>a+p.ist,0),rueck=soll-ist;
   const auf=os.flatMap(o=>o.aufgaben.map(a=>({...a,objekt:o.id}))).filter(a=>a.status!=='erledigt'&&fit(a));
   const fr=os.flatMap(o=>o.fristen.map(f=>({...f,objekt:o.id}))).filter(fit).filter(f=>days(f.datum)<=60).sort((a,b)=>a.datum.localeCompare(b.datum));
-  const ueber=auf.filter(a=>days(a.faellig)<0).length,hoch=auf.filter(a=>a.prioritaet==='hoch').length;
+  const ueber=0,hoch=auf.filter(a=>a.prioritaet==='hoch').length;
   const bel=(D.ergebnisse.belege.eintraege||[]).filter(fit);
   const aktiv=D.agenten.filter(a=>a.status==='aktiv').length;
   const mm=mie!=='alle'?M(mie):null;
   const title=mm?`<em>${esc(mm.name)}</em>`:obj!=='alle'?`<em>${esc(O(obj).kurzname)}</em>`:`${hour()}, <em>${esc(D.vermieter)}</em>.`;
   const brief=mm?`${esc(O(obj).kurzname)} · ${esc(mm.einheit)} · Mietvertrag seit ${dt(mm.beginn)}, ${mm.ende==='unbefristet'?'unbefristet':'bis '+dt(mm.ende)}`
     :obj!=='alle'?`${esc(O(obj).ort)} · ${esc(O(obj).nutzung)} · ${O(obj).mieter.length} Mietverträge · ${auf.length} offene Punkte`
-    :`${D.objekte.length} Objekte, ${D.objekte.reduce((a,o)=>a+o.mieter.length,0)} Mietverträge. Dein Team aus ${aktiv} Agenten arbeitet für dich${rueck>0?', ein Mietrückstand von '+eur(rueck):''}.`;
+    :`${D.objekte.length} Objekte, ${D.objekte.reduce((a,o)=>a+o.mieter.length,0)} Mietverträge. dein Team aus ${aktiv} Agenten arbeitet für dich${rueck>0?', ein Mietrückstand von '+eur(rueck):''}.`;
   const mon=(os[0]||{}).zahlungen?.monat||'';
+  const wegs=os.filter(o=>o.weg).flatMap(o=>o.weg.beschluesse.filter(b=>b.status!=='erledigt').map(b=>({...b,objekt:o.id,vw:o.weg.verwaltung})));
+  const OP=[...auf.map(a=>({t:a.titel,d:a.faellig,w:where(a),z:a.zustaendig||'ich',c:days(a.faellig)<0?'crit':a.prioritaet==='hoch'?'warn':'',l:a.status==='wartet'?'wartet':a.prioritaet==='hoch'?'dringend':'offen',ag:a.agent})),
+    ...fr.map(f=>({t:f.titel,d:f.datum,w:where(f),z:'ich',c:'',l:'Frist',ag:'Frida'})),
+    ...(mie==='alle'?wegs:[]).map(b=>({t:b.top+': '+b.titel,d:b.frist,w:where(b),z:b.zustaendig==='ich'?'ich':'verwaltung',c:days(b.frist)<0?'crit':'',l:'WEG-Beschluss',ag:b.zustaendig==='ich'?'':'Frida',rem:b.zustaendig!=='ich'&&days(b.frist)<0}))].sort((a,b)=>a.d.localeCompare(b.d));
 
   app.innerHTML=`
   <header class="enter">
@@ -834,7 +936,7 @@ function render(){
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
             <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span></span></button>`}).join('')}</div>
-            <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}"><div class="hd"><span class="av">${esc(a.vorname[0])}</span><div><div class="an">${esc(a.vorname)}</div><div class="ro">${esc(a.name)}</div></div></div><div class="as">${esc(a.aufgaben[0])}</div><div class="ar"><span class="dot ${a.status==='aktiv'?'good':'off'}"></span>${a.status==='aktiv'?esc(a.zuletzt)+' · '+esc(a.ergebnis):esc(a.ergebnis)}</div></button>`).join('')}</div>
+            <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}"><div class="hd"><span class="av">${esc(a.vorname[0])}</span><div><div class="an">${esc(a.vorname)}</div><div class="ro">${esc(a.name)} · ${esc(a.rolle)}</div></div></div><div class="as">${esc(a.aufgaben[0])}</div><div class="ar"><span class="dot ${a.status==='aktiv'?'good':'off'}"></span>${a.status==='aktiv'?esc(a.zuletzt)+' · '+esc(a.ergebnis):esc(a.ergebnis)}</div></button>`).join('')}</div>
             <div class="colm"><div class="cap">Ergebnisse</div>${Object.entries(D.ergebnisse).map(([k,e])=>`<button class="node out" data-n="e:${k}">${icon('doc')}<span class="nl">${esc(e.name)}<small>${esc(e.unter)}</small></span><span class="cnt">${cnt(k)}</span></button>`).join('')}</div>
           </div>
           <p class="flowhint">Antippen zeigt Verbindungen und den Aufriss darunter.</p>
@@ -847,7 +949,7 @@ function render(){
     </div>
     <div class="col">
       <section class="sec"><h2>Auf einen Blick</h2><div class="tiles">
-        <button class="card tile ${ueber?'att crit':hoch?'att':''}" data-go="auf"><span class="k">Offene Punkte <span class="dot ${ueber?'crit':hoch?'warn':'good'}"></span></span><span class="v">${auf.length}</span><span class="h">${ueber?ueber+' überfällig':hoch?hoch+' dringend':'alles im Plan'}</span></button>
+        <button class="card tile ${OP.some(x=>days(x.d)<0)?'att crit':hoch?'att':''}" data-go="auf"><span class="k">Offene Punkte <span class="dot ${OP.some(x=>days(x.d)<0)?'crit':hoch?'warn':'good'}"></span></span><span class="v">${OP.length}</span><span class="h">${OP.filter(x=>days(x.d)<0).length?OP.filter(x=>days(x.d)<0).length+' überfällig, davon '+OP.filter(x=>days(x.d)<0&&x.z!=='ich').length+' bei anderen':hoch?hoch+' dringend':'alles im Plan'}</span></button>
         <button class="card tile ${fr.some(f=>days(f.datum)<=30)?'att':''}" data-go="auf"><span class="k">Fristen 60 Tage <span class="dot ${fr.length?'warn':'good'}"></span></span><span class="v">${fr.length}</span><span class="h">${fr[0]?'nächste: '+esc(fr[0].titel):'keine'}</span></button>
         <button class="card tile ${rueck>0?'att crit':''}" data-go="pay"><span class="k">Rückstand <span class="dot ${rueck>0?'crit':'good'}"></span></span><span class="v">${rueck>0?eur(rueck).replace(/\s?€/,''):'0'}</span><span class="h">${rueck>0?'Euro offen diesen Monat':'alle Mieten da'}</span></button>
         <button class="card tile" data-f="e:belege"><span class="k">Neue Belege <span class="dot good"></span></span><span class="v">${bel.length}</span><span class="h">automatisch zugeordnet</span></button>
@@ -855,7 +957,13 @@ function render(){
       ${obj==='alle'?`<section class="sec"><div class="sechead"><h2>Deine Objekte</h2><small>zum Öffnen antippen</small></div><div class="objs">${D.objekte.map(o=>{const s=o.zahlungen.je_mieter.reduce((a,p)=>a+p.soll,0),i=o.zahlungen.je_mieter.reduce((a,p)=>a+p.ist,0),n=o.aufgaben.filter(a=>a.status!=='erledigt').length;return `<button class="obj" data-obj="${o.id}"><span class="name"><span class="dot ${s>i?'crit':n?'warn':'good'}"></span>${esc(o.kurzname)}</span><span class="cnt">${n} offen</span><span class="sub">${esc(o.ort)} · ${esc(o.nutzung)} · ${o.mieter.length} Mietverträge · ${eur(i)} von ${eur(s)}</span><span class="bar"><i class="${s>i?'crit':''}" style="width:${s?i/s*100:100}%"></i></span></button>`}).join('')}</div></section>`
       :!mm?`<section class="sec"><div class="sechead"><h2>Mietverträge</h2><small>zum Öffnen antippen</small></div><div class="objs">${O(obj).mieter.map(m=>{const p=O(obj).zahlungen.je_mieter.find(x=>x.mieter===m.id)||{soll:0,ist:0};return `<button class="obj" data-mie="${m.id}"><span class="name"><span class="dot ${p.soll>p.ist?'crit':'good'}"></span>${esc(m.name)}</span><span class="cnt">${eur(m.miete+m.nk)}</span><span class="sub">${esc(m.einheit)} · ${m.ende==='unbefristet'?'unbefristet':'bis '+dt(m.ende)}</span><span class="bar"><i class="${p.soll>p.ist?'crit':''}" style="width:${p.soll?p.ist/p.soll*100:100}%"></i></span></button>`}).join('')}</div></section>`
       :`<section class="sec"><h2>Mietvertrag</h2><div class="card det" style="padding:6px 18px"><table class="tb">${[['Einheit',mm.einheit],['Beginn',dt(mm.beginn)],['Ende',mm.ende==='unbefristet'?'unbefristet':dt(mm.ende)],['Kaltmiete',eur(mm.miete)],['Nebenkosten-Vorauszahlung',eur(mm.nk)],['Nächste Anpassung',dt(mm.naechste_anpassung)]].map(([a,b],i)=>`<tr${i===0?' style="border:0"':''}><td>${a}</td><td>${esc(b)}</td></tr>`).join('')}</table></div><button class="tab" data-mie="alle" style="align-self:flex-start">← alle Mietverträge</button></section>`}
-      <section class="sec" id="auf"><div class="sechead"><h2>Offene Punkte</h2><small>${auf.length+fr.length} gesamt</small></div><div class="list">${[...auf.map(a=>({t:a.titel,d:a.faellig,w:where(a),c:days(a.faellig)<0?'crit':a.prioritaet==='hoch'?'warn':'',l:a.status==='wartet'?'wartet':a.prioritaet==='hoch'?'dringend':'offen',ag:a.agent})),...fr.map(f=>({t:f.titel,d:f.datum,w:where(f),c:'',l:'Frist',ag:'Frida'}))].sort((a,b)=>a.d.localeCompare(b.d)).map(x=>`<div class="row"><div class="body"><div class="title">${esc(x.t)}</div><div class="meta"><span class="chip ${x.c}">${x.l}</span>${x.w}${x.ag?' · bei '+esc(x.ag):''}</div></div><div class="side">${dt(x.d)}<br>${days(x.d)<0?'überfällig':'in '+days(x.d)+' T.'}</div></div>`).join('')||'<div class="empty">Nichts offen. Schön.</div>'}</div></section>
+      ${obj!=='alle'&&mie==='alle'&&O(obj).weg?`<section class="sec"><div class="sechead"><h2>Eigentümergemeinschaft</h2><small>${esc(O(obj).weg.verwaltung)}</small></div><div class="card det">
+        <div class="eyebrow">Letzte Versammlung · ${dt(O(obj).weg.letzte_versammlung)}</div><p class="lead" style="margin-top:6px">Protokoll liegt in <b>${esc(O(obj).weg.protokoll.split('/').slice(0,-1).join('/'))}</b>. Frida verfolgt jeden Beschluss bis zur Erledigung.</p>
+        <table class="tb">${O(obj).weg.beschluesse.map(b=>{const late=b.status!=='erledigt'&&days(b.frist)<0;return `<tr><td>${esc(b.top)} · ${esc(b.titel)}<small>${b.zustaendig==='ich'?'deine Aufgabe':'Aufgabe der Verwaltung'} · Frist ${dt(b.frist)}</small></td><td><span class="chip ${b.status==='erledigt'?'good':late?'crit':''}">${b.status==='erledigt'?'erledigt':late?'überfällig':'offen'}</span></td></tr>`}).join('')}</table></div></section>`:''}
+      ${obj!=='alle'&&mie==='alle'&&O(obj).beteiligte?`<section class="sec"><h2>Beteiligte</h2><div class="list">${O(obj).beteiligte.map(b=>`<div class="row"><span class="av" style="background:var(--panel);color:var(--ink)">${esc(b.name[0])}</span><div class="body"><div class="title">${esc(b.name)}</div><div class="meta"><span class="chip plain">${esc(b.rolle)}</span>${esc(b.zuletzt)}</div></div></div>`).join('')}</div></section>`:''}
+      <section class="sec" id="auf"><div class="sechead"><h2>Offene Punkte</h2><small>${OP.length} gesamt</small></div>
+        ${[['ich','Bei dir'],['andere','Wartet auf andere']].map(([g,l])=>{const xs=OP.filter(x=>(x.z==='ich')===(g==='ich'));return xs.length?`<div class="eyebrow" style="margin-top:4px">${l} · ${xs.length}</div><div class="list">${xs.map(x=>`<div class="row"><div class="body"><div class="title">${esc(x.t)}</div><div class="meta"><span class="chip ${x.c}">${x.l}</span>${x.z!=='ich'?`<span class="chip plain">${esc(ZL[x.z]||x.z)}</span>`:''}${x.w}${x.ag?' · bei '+esc(x.ag):''}${x.rem?' · <b style="color:var(--fjord)">Erinnerung entworfen</b>':''}</div></div><div class="side">${dt(x.d)}<br>${days(x.d)<0?'<span style="color:var(--crit)">überfällig</span>':'in '+days(x.d)+' T.'}</div></div>`).join('')}</div>`:''}).join('')||'<div class="empty">Nichts offen. Schön.</div>'}
+      </section>
       <section class="sec" id="pay"><div class="sechead"><h2>Mieteingänge</h2><small>${eur(ist)} von ${eur(soll)}</small></div><div class="card pay">${pays.map(p=>`<div class="r"><span>${esc(M(p.mieter).name)}<small>${obj==='alle'?esc(O(p.objekt).kurzname)+' · ':''}${p.status==='bezahlt'?'bezahlt':p.status==='teilweise'?'teilweise bezahlt':'offen'}</small></span><span>${eur(p.ist)} / ${eur(p.soll)}</span><span class="bar"><i style="width:${p.soll?p.ist/p.soll*100:0}%;background:var(--${p.status==='bezahlt'?'good':'crit'})"></i></span></div>`).join('')}</div></section>
     </div>
   </div>

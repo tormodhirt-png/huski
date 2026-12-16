@@ -16,7 +16,9 @@ Das Beispiel in `templates/dashboard.html` ist die verbindliche Referenz. Kurzfo
   `mieter[]` (`id`, `name`, `einheit`, `miete`, `nk`, `beginn`, `ende`, `naechste_anpassung`),
   `zahlungen` (`monat`, `je_mieter[]`: `mieter`, `soll`, `ist`, `status` bezahlt|teilweise|offen),
   `aufgaben[]` (`titel`, `faellig`, `status` offen|wartet|erledigt, `prioritaet` hoch|normal, optional `mieter`, `agent`),
-  `fristen[]` (`titel`, `datum`, optional `mieter`), `neue_belege`
+  `fristen[]` (`titel`, `datum`, optional `mieter`), `neue_belege`,
+  `beteiligte[]` (`rolle`, `name`, `zuletzt`), optional `weg` (`verwaltung`, `letzte_versammlung`, `protokoll`, `beschluesse[]`: `top`, `titel`, `zustaendig`, `frist`, `status`)
+- Aufgaben tragen `zustaendig`: `ich` | `verwaltung` | `handwerker` | `mieter`. Offene Punkte werden getrennt nach „Bei dir“ und „Wartet auf andere“ gezeigt.
 - `quellen[]`: `name`, `art` (mail|ordner|bank|kalender), `status` **aktiv|ausstehend**, `info`
 - `agenten[]`: `vorname` (nordischer Vorname, z. B. Ole, Ingrid, Knut, Frida, Halvor, Maja, Rune, Solveig), `name` (Funktion, z. B. Postbote), `zuletzt` (lesbar, z. B. „vor 12 Min.“), `rolle`, `aufgaben[]` (2–3 Routinesätze), `rhythmus`, `status` aktiv|geplant|bereit, `letzter_lauf`, `ergebnis`, `quellen[]` (Namen), `liefert[]` (Ergebnis-Schlüssel)
 - `bilanz`: `zeitraum`, `dokumente`, `buchungen`, `entwuerfe`, `minuten_gespart` (vorsichtig geschätzt: ca. 3 Min. je Dokument, 2 je Buchung, 10 je Entwurf; nie übertreiben)

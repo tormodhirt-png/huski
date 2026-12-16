@@ -62,6 +62,7 @@ Stell jede Frage mit ihrem Grund (in Klammern steht, was du dazu sagst):
 3. Nur bei Gewerbe: Hast du zur Umsatzsteuer optiert? (Steht oft im Mietvertrag als „zzgl. USt“. Wenn unklar: „weiß nicht“ notieren, wird später geklärt. Grund: davon hängt ab, ob du dir Umsatzsteuer aus Rechnungen zurückholen kannst.)
 4. Ist die Immobilie finanziert? Wie viele Darlehen? (Grund: Zinsen sind steuerlich absetzbar, und ich erinnere dich rechtzeitig an das Ende der Zinsbindung.)
 5. Wo sollen die Unterlagen liegen? (Empfiehl eine Variante je nach Werkzeug aus Schritt 3 und begründe sie. Grund: alles an einem Ort, auch vom Handy erreichbar, und ich kann dort für dich ablegen.)
+5a. Nur bei Eigentumswohnung: Wer ist die WEG-Verwaltung (Name, Mailadresse), und hast du das letzte Protokoll der Eigentümerversammlung? (Grund: Ich ordne Post der Verwaltung automatisch zu, verfolge die Beschlüsse und sage dir, ob du oder die Verwaltung dran ist – und erinnere die Verwaltung, wenn sie in Verzug ist.)
 6. Wo kommen Rechnungen und Mieterpost an? (Mailadresse bzw. Post auf Papier. Grund: dann kann ich neue Rechnungen und Mieterpost erkennen, statt dass du alles weiterleiten musst.)
 
 ## Schritt 5: Ablage anlegen
@@ -82,7 +83,7 @@ HusKI/[Kurzname]/
 Kopiere die Vorlagen aus `templates/` nach `00_Steuerung/`. Ist kein Schreibzugriff möglich, erkläre dem Vermieter, wie er die Ordner selbst anlegt, und arbeite mit Uploads im Chat weiter.
 
 ## Schritt 6: Unterlagen einlesen und Objektakte füllen
-Bitte um: Mietverträge mit Nachträgen, Darlehensverträge, Grundsteuerbescheid, Versicherungspolicen, ggf. Kaufvertrag, Grundrisse, letzte Nebenkostenabrechnung. Begründe die Bitte: Aus diesen Unterlagen lese ich Mieten, Fristen, Kündigungsfristen und Zinsbindungen heraus, damit du nichts mehr verpasst und nichts doppelt eintippen musst. Erkläre dann, wie er sie hochlädt oder in `_Eingang` legt. Fehlt etwas, ist das kein Problem: sag, dass es später nachgereicht werden kann.
+Bitte um: Mietverträge mit Nachträgen, bei Eigentumswohnungen das letzte Versammlungsprotokoll, Wirtschaftsplan und Hausgeldabrechnung (Skill `weg-verwaltung`), Darlehensverträge, Grundsteuerbescheid, Versicherungspolicen, ggf. Kaufvertrag, Grundrisse, letzte Nebenkostenabrechnung. Begründe die Bitte: Aus diesen Unterlagen lese ich Mieten, Fristen, Kündigungsfristen und Zinsbindungen heraus, damit du nichts mehr verpasst und nichts doppelt eintippen musst. Erkläre dann, wie er sie hochlädt oder in `_Eingang` legt. Fehlt etwas, ist das kein Problem: sag, dass es später nachgereicht werden kann.
 Fülle daraus `OBJEKTAKTE.md`, `FRISTEN.md` und die Mieterordner. Alles Unsichere kommt nach `OFFENE_PUNKTE.md`.
 **Lies dem Vermieter die wichtigsten Eckdaten je Mieter vor und lass sie bestätigen.** Ein Fehler hier wirkt in allen späteren Schritten nach.
 
