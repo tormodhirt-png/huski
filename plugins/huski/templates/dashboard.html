@@ -170,6 +170,17 @@ header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-ite
 .hright{align-items:flex-end}.pickers{flex-direction:column;align-items:stretch;gap:8px}
 .picker select{min-width:240px;width:100%}header{align-items:start!important}.hright{align-self:start}
 @media(max-width:760px){header{grid-template-columns:1fr}.hright{align-items:stretch}.pickers{flex-direction:column}}
+/* Kontrast angehoben */
+:root{--muted:#464c62;--line:#d6dee6;--fjord:#00775d}
+header{background:radial-gradient(60% 70% at 12% 0%,rgba(4,217,166,.42),transparent 70%),radial-gradient(50% 70% at 92% 100%,rgba(122,104,230,.28),transparent 70%),radial-gradient(45% 60% at 80% 0%,rgba(47,159,214,.30),transparent 70%),linear-gradient(180deg,#e2eef4,#f3f8fa)!important}
+header .mtn path:first-child{fill:#cfdbe4}
+.bil{background:linear-gradient(100deg,#c9efe1,#e3f1f4 55%,#e2ddfa)!important;border-color:#a9dcc9!important}
+.bil .s b{color:#006a52!important}.bil h2{color:#3b4157!important}
+.node.agent{background:linear-gradient(150deg,#d9f3e9,#eef7fa)!important;border-color:#a9dcc9!important;box-shadow:0 8px 20px -14px rgba(0,119,93,.7)!important}
+.aic{border-color:#a9dcc9}
+.flow svg.net path.live{stroke:#04c497;opacity:.75}
+.node{border-color:#cfd8e1}
+.tile .v{color:var(--ink)}
 </style>
 </head>
 <body>
