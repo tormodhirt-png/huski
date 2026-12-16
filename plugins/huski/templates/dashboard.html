@@ -181,6 +181,7 @@ header .mtn path:first-child{fill:#cfdbe4}
 .flow svg.net path.live{stroke:#04c497;opacity:.75}
 .node{border-color:#cfd8e1}
 .tile .v{color:var(--ink)}
+.bil{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:700px){.bil{grid-template-columns:1fr 1fr!important}}
 </style>
 </head>
 <body>
@@ -194,7 +195,7 @@ header .mtn path:first-child{fill:#cfdbe4}
    "id": "linden5",
    "kurzname": "Lindenstraße 5",
    "ort": "Aachen",
-   "nutzung": "Wohnen (ETW)",
+   "nutzung": "Eigentumswohnung",
    "einheiten": 1,
    "mieter": [
     {
@@ -990,8 +991,8 @@ function render(){
       <div class="big"><small>Mieteingang ${mon.slice(5)}/${mon.slice(0,4)}</small><b>${eur(ist)}</b><span>von ${eur(soll)} Soll</span></div>
     </div>
   </header>
-  <section class="bil enter"><div class="h"><h2>${esc(D.bilanz.zeitraum)} · für dich erledigt</h2></div>
-    <div class="s"><b>${D.bilanz.dokumente}</b><span>Dokumente zugeordnet</span></div><div class="s"><b>${D.bilanz.buchungen}</b><span>Buchungen erfasst</span></div><div class="s"><b>${D.bilanz.entwuerfe}</b><span>Entwürfe geschrieben</span></div><div class="s"><b>${(D.bilanz.minuten_gespart/60).toLocaleString('de-DE',{maximumFractionDigits:1})} Std.</b><span>Zeit gespart (geschätzt)</span></div></section>
+  <section class="sec enter"><div class="sechead"><h2>${esc(D.bilanz.zeitraum)} · für dich erledigt</h2><small>alle Objekte</small></div><div class="bil">
+    <div class="s"><b>${D.bilanz.dokumente}</b><span>Dokumente zugeordnet</span></div><div class="s"><b>${D.bilanz.buchungen}</b><span>Buchungen erfasst</span></div><div class="s"><b>${D.bilanz.entwuerfe}</b><span>Entwürfe geschrieben</span></div><div class="s"><b>${(D.bilanz.minuten_gespart/60).toLocaleString('de-DE',{maximumFractionDigits:1})} Std.</b><span>Zeit gespart (geschätzt)</span></div></div></section>
   <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für dich</h2><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small></div>
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">

@@ -12,7 +12,7 @@ Das Dashboard sieht bei jedem Vermieter **gleich aus** und zeigt **alle Objekte*
 ## Datenmodell `dashboard.json`
 Das Beispiel in `templates/dashboard.html` ist die verbindliche Referenz. Kurzform:
 - `stand`, `vermieter` (Vorname für die Begrüßung)
-- `objekte[]`: `id`, `kurzname`, `ort`, `nutzung` (Wohnen|Gewerbe|gemischt), `einheiten`,
+- `objekte[]`: `id`, `kurzname`, `ort`, `nutzung` (Wohnen|Eigentumswohnung|Gewerbe|gemischt; keine Abkürzungen wie ETW), `einheiten`,
   `mieter[]` (`id`, `name`, `einheit`, `miete`, `nk`, `beginn`, `ende`, `naechste_anpassung`),
   `zahlungen` (`monat`, `je_mieter[]`: `mieter`, `soll`, `ist`, `status` bezahlt|teilweise|offen),
   `aufgaben[]` (`titel`, `faellig`, `status` offen|wartet|erledigt, `prioritaet` hoch|normal, optional `mieter`, `agent`),
