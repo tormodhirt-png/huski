@@ -1220,7 +1220,7 @@ function draw(){
   EDGES=[];D.agenten.forEach(a=>{const on=a.status==='aktiv';a.quellen.forEach(q=>EDGES.push({f:'q:'+q,t:'a:'+a.name,live:on&&qok(q)}));a.liefert.forEach(e=>EDGES.push({f:'a:'+a.name,t:'e:'+e,live:on}))});
   let h='';EDGES.forEach((e,i)=>{const A=pos(e.f),B=pos(e.t);if(!A||!B)return;const x1=A.r,x2=B.l,m=(x1+x2)/2;e.id='p'+i;
     h+=`<path id="p${i}" class="${e.live?'live':''}" d="M${x1},${A.y} C${m},${A.y} ${m},${B.y} ${x2},${B.y}"/>`;
-    if(e.live){const dur=(2.4+((i*7)%10)/4).toFixed(1),b=-((i*.7)%3).toFixed(1);h+=`<circle class="halo" r="6"><animateMotion dur="${dur}s" repeatCount="indefinite" begin="${b}s"><mpath href="#p${i}"/></animateMotion></circle><circle r="2.6"><animateMotion dur="${dur}s" repeatCount="indefinite" begin="${b}s"><mpath href="#p${i}"/></animateMotion></circle>`}});
+    if(e.live){const dur=(8+((i*7)%10)/2).toFixed(1),b=-((i*2.3)%9).toFixed(1);h+=`<circle class="halo" r="6"><animateMotion dur="${dur}s" repeatCount="indefinite" begin="${b}s"><mpath href="#p${i}"/></animateMotion></circle><circle r="2.6"><animateMotion dur="${dur}s" repeatCount="indefinite" begin="${b}s"><mpath href="#p${i}"/></animateMotion></circle>`}});
   svg.innerHTML=h;
   const cols=document.getElementById('cols');if(!focus){cols.classList.remove('dim');svg.classList.remove('dim');return}const on=new Set([focus]);
   EDGES.forEach(e=>{if(e.f===focus||e.t===focus){on.add(e.f);on.add(e.t);document.getElementById(e.id)?.classList.add('hl')}});
