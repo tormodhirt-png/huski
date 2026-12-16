@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
-<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, zehn Agenten mit Symbolen, Zeitplan und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte nach Zuständigkeit, WEG-Beschlüsse, Beteiligte und Mieteingänge. Auswahl nach Objekt und Mietvertrag. Im True-Nordic-Design.">
+<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten mit Symbolen und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte nach Zuständigkeit, WEG-Beschlüsse, Beteiligte und Mieteingänge. Auswahl nach Objekt und Mietvertrag. Im True-Nordic-Design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -245,7 +245,7 @@ header .mtn path:first-child{fill:#cfdbe4}
      "faellig": "2027-03-15",
      "status": "offen",
      "prioritaet": "normal",
-     "agent": "Pflichtenwächter",
+     "agent": "Fristenwächter",
      "zustaendig": "ich"
     }
    ],
@@ -512,10 +512,10 @@ header .mtn path:first-child{fill:#cfdbe4}
   },
   {
    "name": "Buchhalter",
-   "rolle": "Belege, Abschluss & Umsatzsteuer",
+   "rolle": "Belege, Finanzen & Umsatzsteuer",
    "aufgaben": [
     "erfasst Belege mit Betrag, Kostenart und Objekt",
-    "erstellt am 8. den Monatsabschluss",
+    "erstellt am 8. den Monatsabschluss und verfolgt Darlehen und Zinsbindung",
     "bereitet bei Gewerbe mit Option die Umsatzsteuer-Voranmeldung vor"
    ],
    "rhythmus": "laufend · am 8.",
@@ -540,7 +540,7 @@ header .mtn path:first-child{fill:#cfdbe4}
     },
     "markt12": {
      "zuletzt": "vor 40 Min.",
-     "ergebnis": "4 Belege, Voranmeldung bis 10. Jan."
+     "ergebnis": "Voranmeldung bis 10. Jan., Zinsbindung Juni 2027"
     }
    },
    "zeitplan": "laufend nach dem Postboten, Abschluss am 8. um 8:10 Uhr",
@@ -583,22 +583,23 @@ header .mtn path:first-child{fill:#cfdbe4}
   },
   {
    "name": "Fristenwächter",
-   "rolle": "Fristen & Verträge",
+   "rolle": "Fristen, Pflichten & Mietrecht",
    "aufgaben": [
-    "überwacht Vertragsenden und Kündigungsfristen",
-    "verfolgt Beschlüsse der Eigentümerversammlung",
-    "meldet, wenn Verwaltung oder Handwerker in Verzug sind"
+    "überwacht Vertragsenden, Kündigungsfristen und WEG-Beschlüsse",
+    "prüft Rauchmelder, Heizkosten, CO₂-Aufteilung und Verkehrssicherung",
+    "meldet Neuerungen im Mietrecht, die deine Verträge betreffen"
    ],
    "rhythmus": "montags",
    "status": "aktiv",
    "letzter_lauf": "2026-12-14",
-   "ergebnis": "3 Fristen im Blick",
+   "ergebnis": "4 Fristen im Blick",
    "quellen": [
     "Ablage",
     "Kalender"
    ],
    "liefert": [
-    "entwuerfe"
+    "entwuerfe",
+    "instand"
    ],
    "zuletzt": "am Montag",
    "icon": "frist",
@@ -606,11 +607,11 @@ header .mtn path:first-child{fill:#cfdbe4}
    "je_objekt": {
     "linden5": {
      "zuletzt": "am Montag",
-     "ergebnis": "1 Frist, 2 WEG-Beschlüsse überfällig"
+     "ergebnis": "2 WEG-Beschlüsse überfällig"
     },
     "markt12": {
      "zuletzt": "am Montag",
-     "ergebnis": "1 Frist im Blick"
+     "ergebnis": "2 Fristen im Blick"
     }
    },
    "zeitplan": "montags um 7:50 Uhr",
@@ -686,41 +687,6 @@ header .mtn path:first-child{fill:#cfdbe4}
    "naechster_lauf": "2026-12-17T07:55"
   },
   {
-   "name": "Pflichtenwächter",
-   "rolle": "Sicherheit & Heizkosten",
-   "icon": "schild",
-   "aufgaben": [
-    "prüft Rauchmelder, Verkehrssicherung und Wartungen",
-    "kontrolliert Heizkostenabrechnung und CO₂-Aufteilung",
-    "meldet fällige Pflichten je Objekt rechtzeitig"
-   ],
-   "rhythmus": "monatlich",
-   "status": "aktiv",
-   "letzter_lauf": "2026-12-01",
-   "zuletzt": "am 1. Dez.",
-   "ergebnis": "2 Pflichten im Blick",
-   "quellen": [
-    "Ablage",
-    "Kalender"
-   ],
-   "liefert": [
-    "instand"
-   ],
-   "braucht_computer": false,
-   "je_objekt": {
-    "linden5": {
-     "zuletzt": "am 1. Dez.",
-     "ergebnis": "Rauchmelder-Prüfung im März"
-    },
-    "markt12": {
-     "zuletzt": "am 1. Dez.",
-     "ergebnis": "CO₂-Aufteilung 2025 geprüft"
-    }
-   },
-   "zeitplan": "monatlich am 1. um 8:40 Uhr",
-   "naechster_lauf": "2027-01-01T08:40"
-  },
-  {
    "name": "Mieterwechsel",
    "rolle": "Kündigung bis Neuvermietung",
    "icon": "schluessel",
@@ -755,40 +721,6 @@ header .mtn path:first-child{fill:#cfdbe4}
    },
    "zeitplan": "wöchentlich mittwochs um 8:30 Uhr, solange ein Wechsel läuft",
    "naechster_lauf": "2026-12-23T08:30"
-  },
-  {
-   "name": "Rechtsblick",
-   "rolle": "Mietrecht",
-   "aufgaben": [
-    "prüft monatlich Neuerungen im Mietrecht",
-    "sagt dir, was davon deine Verträge betrifft",
-    "markiert, was ein Anwalt prüfen sollte"
-   ],
-   "rhythmus": "monatlich",
-   "status": "aktiv",
-   "letzter_lauf": "2026-12-01",
-   "ergebnis": "keine Änderung",
-   "quellen": [
-    "Ablage"
-   ],
-   "liefert": [
-    "entwuerfe"
-   ],
-   "zuletzt": "am 1. Dez.",
-   "icon": "recht",
-   "braucht_computer": false,
-   "je_objekt": {
-    "linden5": {
-     "zuletzt": "am 1. Dez.",
-     "ergebnis": "keine Änderung"
-    },
-    "markt12": {
-     "zuletzt": "am 1. Dez.",
-     "ergebnis": "keine Änderung"
-    }
-   },
-   "zeitplan": "monatlich am 1. um 9:20 Uhr",
-   "naechster_lauf": "2027-01-01T09:20"
   },
   {
    "name": "Steuerfuchs",

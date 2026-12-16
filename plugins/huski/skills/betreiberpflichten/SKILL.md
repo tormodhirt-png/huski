@@ -5,7 +5,7 @@ description: Verwenden für gesetzliche Pflichten des Vermieters rund um Sicherh
 
 # Betreiberpflichten
 
-Es gelten die `huski-grundregeln`. Agent im Dashboard: **Pflichtenwächter**. Er prüft monatlich, welche Pflichten je Objekt fällig sind, und trägt sie als Fristen ein. Pflichten unterscheiden sich nach Bundesland und Gebäude; bei Unsicherheit als offenen Punkt „prüfen lassen“ markieren und Skill `mietrecht-aktuell` nutzen. Keine Rechtsberatung.
+Es gelten die `huski-grundregeln`. Zuständig im Dashboard: **Fristenwächter**. Er prüft monatlich, welche Pflichten je Objekt fällig sind, und trägt sie als Fristen ein. Pflichten unterscheiden sich nach Bundesland und Gebäude; bei Unsicherheit als offenen Punkt „prüfen lassen“ markieren und Skill `mietrecht-aktuell` nutzen. Keine Rechtsberatung.
 
 ## Bei der Einrichtung je Objekt erfassen
 Bundesland, Gebäudeart (Einfamilienhaus, Mehrfamilienhaus, Eigentumswohnung, Gewerbe), Heizungsart und Baujahr der Heizung, Warmwasser zentral/dezentral, Aufzug, Bäume/Grundstück, wer Winterdienst macht (Vermieter, Mieter per Vertrag, Dienstleister, WEG).
@@ -22,4 +22,4 @@ Bundesland, Gebäudeart (Einfamilienhaus, Mehrfamilienhaus, Eigentumswohnung, Ge
 - **Eigentumswohnung:** Vieles erledigt die WEG-Verwaltung (Gemeinschaftseigentum). HusKI trennt sauber: Pflichten der Verwaltung → Skill `weg-verwaltung`, Pflichten in der Wohnung → hier.
 
 ## Abschluss
-Fristen in `FRISTEN.md`, Nachweise in `01_Objekt/Pflichten/`, LOG-Eintrag, `dashboard.json` (Agent Pflichtenwächter, Aufgaben mit `zustaendig`).
+Fristen in `FRISTEN.md`, Nachweise in `01_Objekt/Pflichten/`, LOG-Eintrag, `dashboard.json` (Agent Fristenwächter, Aufgaben mit `zustaendig`).

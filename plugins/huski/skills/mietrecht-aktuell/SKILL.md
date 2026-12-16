@@ -3,6 +3,9 @@ name: mietrecht-aktuell
 description: Prüft für HusKI, ob es Neuerungen im deutschen Miet- und Vermietungssteuerrecht gibt, die das Objekt des Vermieters betreffen (z. B. Mietpreisbremse, Heizkosten, CO2-Kosten, Grundsteuer, AfA), und trägt sie ins Dashboard ein. Verwenden bei „Gibt es was Neues im Mietrecht?“ und für die monatliche Prüfung.
 ---
 
+
+> Zuständig im Dashboard: **Fristenwächter** (monatlich).
+
 # Mietrecht aktuell
 
 Es gelten die `huski-grundregeln`.

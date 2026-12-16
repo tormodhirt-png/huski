@@ -97,17 +97,15 @@ Erkläre zuerst die Idee: „Ab jetzt arbeitet ein kleines Team für dich im Hin
 | Agent | Rolle | Routine |
 |---|---|---|
 | **Postbote** | Posteingang | täglich: neue Mails, Scans, Fotos lesen und zuordnen (Skill `posteingang`). Startet im **Probebetrieb**: er sortiert vor und meldet, verschiebt aber erst nach 2–4 Wochen selbstständig |
-| **Buchhalter** | Belege, Monatsabschluss, Umsatzsteuer | laufend Belege erfassen; am 8. Monatsabschluss; bei Gewerbe mit Option Voranmeldung vorbereiten (Skills `belegerfassung`, `monatsabschluss`, `umsatzsteuer`) |
+| **Buchhalter** | Belege, Finanzen & Umsatzsteuer | laufend Belege; am 8. Monatsabschluss; vierteljährlich Darlehen und Zinsbindung; bei Gewerbe mit Option Voranmeldung vorbereiten (Skills `belegerfassung`, `monatsabschluss`, `finanzierung`, `umsatzsteuer`) |
 | **Kassenwart** | Mieteingänge | am 6.: Soll/Ist je Mieter, Entwurf einer Zahlungserinnerung bei Rückstand |
-| **Fristenwächter** | Fristen & Verträge | montags: Fristen der nächsten 30 Tage, Index-/Staffelanpassung, Zinsbindung |
+| **Fristenwächter** | Fristen, Pflichten & Mietrecht | montags: Fristen der nächsten 30 Tage, WEG-Beschlüsse; monatlich Rauchmelder, Heizkosten/CO₂, Verkehrssicherung und Neuerungen im Mietrecht (Skills `betreiberpflichten`, `weg-verwaltung`, `mietrecht-aktuell`) |
 | **Hausmeister** | Instandhaltung | bei Meldung und monatlich: Schäden, Wartungen, Prüftermine (Skill `instandhaltung`) |
 | **Mieterbetreuer** | Korrespondenz | bei Mieterpost: Antwortentwurf (Skill `mieter-korrespondenz`), nie ohne Freigabe |
 | **Steuerfuchs** | Jahresabschluss | ab 1. März: Nebenkostenabrechnung und Anlage V (Skills `nebenkostenabrechnung`, `jahresabschluss-steuer`) |
-| **Rechtsblick** | Mietrecht | monatlich: Neuerungen im Mietrecht (Skill `mietrecht-aktuell`) |
-| **Pflichtenwächter** | Sicherheit & Heizkosten | monatlich: Rauchmelder, Verkehrssicherung, Heizkosten und CO₂-Aufteilung, Energieausweis (Skill `betreiberpflichten`) |
 | **Mieterwechsel** | Kündigung bis Neuvermietung | bereit; aktiv bei Kündigung, Vertragsende in 90 Tagen oder Leerstand (Skill `mieterwechsel`) |
 
-Das Team hat immer **zehn** Agenten (symmetrisch im Dashboard). Was für ein Objekt nicht gilt, steht auf „bereit“ statt zu fehlen.
+Das Team hat immer **acht** Agenten (übersichtlich, symmetrisch im Dashboard). Was für ein Objekt nicht gilt, steht auf „bereit“ statt zu fehlen.
 Ziel: Nach der Einrichtung stehen im Dashboard **aktive Agenten**, nicht „kein Agent aktiv“. Saisonale Agenten (Steuerfuchs) stehen auf „geplant“ mit Startdatum.
 Jede geplante Aufgabe bekommt einen vollständigen Auftragstext (alle Objekte, Ablagepfade, Skill-Name, Agentenname), weil sie ohne Erinnerung an diesen Chat startet, und aktualisiert am Ende `HusKI/dashboard.json` (Agent: `letzter_lauf`, `ergebnis`). **Sag dem Vermieter klar und ehrlich, welche Agenten den Computer brauchen:** Agenten, die nur Cloud-Dienste nutzen (z. B. Gmail, Google Drive, OneDrive per Konnektor), laufen auch bei ausgeschaltetem Computer. Agenten, die auf den Computer zugreifen (Apple Mail, lokale Ordner, Kontoauszüge auf der Festplatte), laufen nur, wenn der Computer an ist und die Claude-App geöffnet ist; ein verpasster Lauf wird beim nächsten Start nachgeholt. Empfiehl bei Bedarf Cloud-Ablage statt lokalem Ordner. Sag außerdem, ob die Aufgaben mit oder ohne Rückfrage laufen. Sind geplante Aufgaben nicht verfügbar, trag die Agenten trotzdem ins Dashboard ein (Status „bereit“) und erkläre, dass sie auf Zuruf laufen („HusKI, Posteingang prüfen“).
 
