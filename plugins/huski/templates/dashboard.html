@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
-<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, zehn Agenten mit Symbolen und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte nach Zuständigkeit, WEG-Beschlüsse, Beteiligte und Mieteingänge. Auswahl nach Objekt und Mietvertrag. Im True-Nordic-Design.">
+<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, zehn Agenten mit Symbolen, Zeitplan und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte nach Zuständigkeit, WEG-Beschlüsse, Beteiligte und Mieteingänge. Auswahl nach Objekt und Mietvertrag. Im True-Nordic-Design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -182,6 +182,7 @@ header .mtn path:first-child{fill:#cfdbe4}
 .node{border-color:#cfd8e1}
 .tile .v{color:var(--ink)}
 .bil{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:700px){.bil{grid-template-columns:1fr 1fr!important}}
+.kv.sm b{font-size:16px;letter-spacing:-.01em;line-height:1.3;margin-top:4px}
 </style>
 </head>
 <body>
@@ -504,7 +505,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "vor 12 Min.",
      "ergebnis": "4 Dokumente zugeordnet"
     }
-   }
+   },
+   "zeitplan": "täglich um 7:40 Uhr",
+   "naechster_lauf": "2026-12-17T07:40"
   },
   {
    "name": "Buchhalter",
@@ -538,7 +541,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "vor 40 Min.",
      "ergebnis": "4 Belege, Voranmeldung bis 10. Jan."
     }
-   }
+   },
+   "zeitplan": "laufend nach dem Postboten, Abschluss am 8. um 8:10 Uhr",
+   "naechster_lauf": "2027-01-08T08:10"
   },
   {
    "name": "Kassenwart",
@@ -571,7 +576,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "am 6. Dez.",
      "ergebnis": "1 Rückstand"
     }
-   }
+   },
+   "zeitplan": "monatlich am 6. um 8:20 Uhr",
+   "naechster_lauf": "2027-01-06T08:20"
   },
   {
    "name": "Fristenwächter",
@@ -604,7 +611,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "am Montag",
      "ergebnis": "1 Frist im Blick"
     }
-   }
+   },
+   "zeitplan": "montags um 7:50 Uhr",
+   "naechster_lauf": "2026-12-21T07:50"
   },
   {
    "name": "Hausmeister",
@@ -637,7 +646,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "gestern",
      "ergebnis": "1 Vorgang offen"
     }
-   }
+   },
+   "zeitplan": "bei neuer Meldung, sonst am 1. um 9:10 Uhr",
+   "naechster_lauf": "2027-01-01T09:10"
   },
   {
    "name": "Mieterbetreuer",
@@ -669,7 +680,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "vor 2 Tagen",
      "ergebnis": "2 Entwürfe offen"
     }
-   }
+   },
+   "zeitplan": "bei neuer Mieterpost (nach dem Postboten)",
+   "naechster_lauf": "2026-12-17T07:55"
   },
   {
    "name": "Pflichtenwächter",
@@ -702,7 +715,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "am 1. Dez.",
      "ergebnis": "CO₂-Aufteilung 2025 geprüft"
     }
-   }
+   },
+   "zeitplan": "monatlich am 1. um 8:40 Uhr",
+   "naechster_lauf": "2027-01-01T08:40"
   },
   {
    "name": "Mieterwechsel",
@@ -736,7 +751,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "vor 2 Tagen",
      "ergebnis": "Praxis Dr. Lenz: Vertragsende in 46 Tagen"
     }
-   }
+   },
+   "zeitplan": "wöchentlich mittwochs um 8:30 Uhr, solange ein Wechsel läuft",
+   "naechster_lauf": "2026-12-23T08:30"
   },
   {
    "name": "Rechtsblick",
@@ -768,7 +785,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "am 1. Dez.",
      "ergebnis": "keine Änderung"
     }
-   }
+   },
+   "zeitplan": "monatlich am 1. um 9:20 Uhr",
+   "naechster_lauf": "2027-01-01T09:20"
   },
   {
    "name": "Steuerfuchs",
@@ -802,7 +821,9 @@ header .mtn path:first-child{fill:#cfdbe4}
      "zuletzt": "",
      "ergebnis": "startet am 1. März"
     }
-   }
+   },
+   "zeitplan": "jährlich ab 1. März um 8:50 Uhr",
+   "naechster_lauf": "2027-03-01T08:50"
   }
  ],
  "ergebnisse": {
@@ -1217,6 +1238,7 @@ function render(){
 }
 
 function rows(list,side){return list.length?'<div class="list">'+list.map(e=>`<div class="row"><div class="body"><div class="title">${esc(e.titel)}</div><div class="meta">${e.status?`<span class="chip ${/^Entwurf|offen|vergleichen/.test(e.status)?'warn':'good'}">${esc(e.status)}</span>`:''}${where(e)}</div></div><div class="side">${side?side(e):dt(e.datum)}</div></div>`).join('')+'</div>':'<div class="empty">Für diese Auswahl gibt es hier noch nichts.</div>'}
+function nl(s){if(!s)return '–';const t=new Date(s),d0=new Date(D.stand+'T00:00'),dd=Math.round((new Date(s.slice(0,10)+'T00:00')-d0)/864e5),h=s.slice(11,16);return (dd===0?'heute':dd===1?'morgen':dd<7?t.toLocaleDateString('de-DE',{weekday:'long'}):t.toLocaleDateString('de-DE',{day:'numeric',month:'short'}))+(h?', '+h+' Uhr':'')}
 function kv(a){return '<div class="kv">'+a.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')+'</div>'}
 function detail(){
   const [t,k]=[shown.slice(0,1),shown.slice(2)];
@@ -1225,7 +1247,7 @@ function detail(){
     <table class="tb">${ag.map(a=>`<tr><td>${esc(a.name)}<small>${esc(a.rolle)}</small></td><td>nutzt diese Quelle</td></tr>`).join('')}</table>
     ${ok?'':`<p class="lead" style="margin-top:12px">Sag einfach „HusKI, ${esc(k)} verbinden“. Dann ${ag.length===1?'kann der '+esc(ag[0].name):'können '+ag.map(a=>esc(a.name)).join(' und ')} damit arbeiten.</p>`}`}
   if(t==='a'){const a=D.agenten.find(x=>x.name===k)||{};const offen=objs().flatMap(o=>o.aufgaben.map(x=>({...x,objekt:o.id}))).filter(x=>x.agent===a.name&&fit(x));
-    return `<div class="eyebrow">Agent · ${esc(a.rolle)}</div><h3 style="display:flex;align-items:center;gap:12px">${aic(a.icon,40)}${esc(a.name)}</h3><p class="lead">${a.status==='aktiv'?'Aktiv':'Geplant'} · ${a.braucht_computer?'braucht deinen Computer':'läuft in der Cloud'} · ${esc(a.rhythmus)} · zuletzt ${dt(a.letzter_lauf)} · ${esc(AS(a).ergebnis)}</p>
+    return `<div class="eyebrow">Agent · ${esc(a.rolle)}</div><h3 style="display:flex;align-items:center;gap:12px">${aic(a.icon,40)}${esc(a.name)}</h3><p class="lead">${a.status==='aktiv'?'Aktiv':'Geplant'} · ${a.braucht_computer?'braucht deinen Computer':'läuft in der Cloud'} · ${esc(AS(a).ergebnis)}</p><div class="kv sm">${[['Zeitplan',esc(a.zeitplan||a.rhythmus)],['Nächster Lauf',nl(a.naechster_lauf)],['Zuletzt',AS(a).zuletzt?esc(AS(a).zuletzt):dt(a.letzter_lauf)]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>
     <div class="eyebrow" style="margin-top:6px">Routineaufgaben</div><ul class="steps">${a.aufgaben.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <div class="eyebrow" style="margin:16px 0 4px">Offene Vorgänge</div>${rows(offen.map(x=>({...x,datum:x.faellig})))}`}
   const E=D.ergebnisse[k],L=(E.eintraege||[]).filter(fit);
