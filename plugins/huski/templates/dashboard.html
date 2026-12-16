@@ -870,10 +870,20 @@ header .mtn path:first-child{fill:#cfdbe4}
  },
  "bilanz": {
   "zeitraum": "Dezember",
-  "dokumente": 23,
-  "buchungen": 31,
-  "entwuerfe": 5,
-  "minuten_gespart": 215
+  "je_objekt": {
+   "linden5": {
+    "dokumente": 7,
+    "buchungen": 9,
+    "entwuerfe": 2,
+    "minuten_gespart": 60
+   },
+   "markt12": {
+    "dokumente": 16,
+    "buchungen": 22,
+    "entwuerfe": 3,
+    "minuten_gespart": 155
+   }
+  }
  },
  "protokoll": [
   {
@@ -974,6 +984,7 @@ function render(){
   const OP=[...auf.map(a=>({t:a.titel,d:a.faellig,w:where(a),z:a.zustaendig||'ich',c:days(a.faellig)<0?'crit':a.prioritaet==='hoch'?'warn':'',l:a.status==='wartet'?'wartet':a.prioritaet==='hoch'?'dringend':'offen',ag:a.agent})),
     ...fr.map(f=>({t:f.titel,d:f.datum,w:where(f),z:'ich',c:'',l:'Frist',ag:'Fristenwächter'})),
     ...(mie==='alle'?wegs:[]).map(b=>({t:b.top+': '+b.titel,d:b.frist,w:where(b),z:b.zustaendig==='ich'?'ich':'verwaltung',c:days(b.frist)<0?'crit':'',l:'WEG-Beschluss',ag:b.zustaendig==='ich'?'':'Fristenwächter',rem:b.zustaendig!=='ich'&&days(b.frist)<0}))].sort((a,b)=>a.d.localeCompare(b.d));
+  const B=os.reduce((s,o)=>{const x=(D.bilanz.je_objekt||{})[o.id]||{};['dokumente','buchungen','entwuerfe','minuten_gespart'].forEach(k=>s[k]+=x[k]||0);return s},{dokumente:0,buchungen:0,entwuerfe:0,minuten_gespart:0});
   const mm=mie!=='alle'?M(mie):null;
   const title=mm?`<em>${esc(mm.name)}</em>`:obj!=='alle'?`<em>${esc(O(obj).kurzname)}</em>`:`${hour()}, <em>${esc(D.vermieter)}</em>.`;
   const brief=mm?`${esc(O(obj).kurzname)} · ${esc(mm.einheit)} · Mietvertrag seit ${dt(mm.beginn)}, ${mm.ende==='unbefristet'?'unbefristet':'bis '+dt(mm.ende)}`
@@ -991,8 +1002,8 @@ function render(){
       <div class="big"><small>Mieteingang ${mon.slice(5)}/${mon.slice(0,4)}</small><b>${eur(ist)}</b><span>von ${eur(soll)} Soll</span></div>
     </div>
   </header>
-  <section class="sec enter"><div class="sechead"><h2>${esc(D.bilanz.zeitraum)} · für dich erledigt</h2><small>alle Objekte</small></div><div class="bil">
-    <div class="s"><b>${D.bilanz.dokumente}</b><span>Dokumente zugeordnet</span></div><div class="s"><b>${D.bilanz.buchungen}</b><span>Buchungen erfasst</span></div><div class="s"><b>${D.bilanz.entwuerfe}</b><span>Entwürfe geschrieben</span></div><div class="s"><b>${(D.bilanz.minuten_gespart/60).toLocaleString('de-DE',{maximumFractionDigits:1})} Std.</b><span>Zeit gespart (geschätzt)</span></div></div></section>
+  <section class="sec enter"><div class="sechead"><h2>${esc(D.bilanz.zeitraum)} · für dich erledigt</h2><small>${obj==='alle'?'alle Objekte':esc(O(obj).kurzname)}</small></div><div class="bil">
+    <div class="s"><b>${B.dokumente}</b><span>Dokumente zugeordnet</span></div><div class="s"><b>${B.buchungen}</b><span>Buchungen erfasst</span></div><div class="s"><b>${B.entwuerfe}</b><span>Entwürfe geschrieben</span></div><div class="s"><b>${(B.minuten_gespart/60).toLocaleString('de-DE',{maximumFractionDigits:1})} Std.</b><span>Zeit gespart (geschätzt)</span></div></div></section>
   <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für dich</h2><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small></div>
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
