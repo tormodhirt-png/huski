@@ -64,6 +64,7 @@ Stell jede Frage mit ihrem Grund (in Klammern steht, was du dazu sagst):
 3. Nur bei Gewerbe: Hast du zur Umsatzsteuer optiert? (Steht oft im Mietvertrag als „zzgl. USt“. Wenn unklar: „weiß nicht“ notieren, wird später geklärt. Grund: davon hängt ab, ob du dir Umsatzsteuer aus Rechnungen zurückholen kannst.)
 4. Ist die Immobilie finanziert? Wie viele Darlehen? (Grund: Zinsen sind steuerlich absetzbar, und ich erinnere dich rechtzeitig an das Ende der Zinsbindung.)
 5. Wo sollen die Unterlagen liegen? (Empfiehl eine Variante je nach Werkzeug aus Schritt 3 und begründe sie. Grund: alles an einem Ort, auch vom Handy erreichbar, und ich kann dort für dich ablegen.)
+4a. Pflichten-Grunddaten: Bundesland, Heizungsart, Warmwasser zentral oder dezentral, wer macht den Winterdienst? (Grund: Daran hängen Rauchmelder-, Heizkosten- und CO₂-Pflichten, die bei Fehlern teuer werden können.)
 5a. Nur bei Eigentumswohnung: Wer ist die WEG-Verwaltung (Name, Mailadresse), und hast du das letzte Protokoll der Eigentümerversammlung? (Grund: Ich ordne Post der Verwaltung automatisch zu, verfolge die Beschlüsse und sage dir, ob du oder die Verwaltung dran ist – und erinnere die Verwaltung, wenn sie in Verzug ist.)
 6. Wo kommen Rechnungen und Mieterpost an? (Mailadresse bzw. Post auf Papier. Grund: dann kann ich neue Rechnungen und Mieterpost erkennen, statt dass du alles weiterleiten musst.)
 
@@ -95,14 +96,17 @@ Erkläre zuerst die Idee: „Ab jetzt arbeitet ein kleines Team für dich im Hin
 | Agent | Rolle | Routine |
 |---|---|---|
 | **Postbote** | Posteingang | täglich: neue Mails, Scans, Fotos lesen und zuordnen (Skill `posteingang`). Startet im **Probebetrieb**: er sortiert vor und meldet, verschiebt aber erst nach 2–4 Wochen selbstständig |
-| **Buchhalter** | Belege & Monatsabschluss | laufend Belege erfassen; am 8. Monatsabschluss (Skills `belegerfassung`, `monatsabschluss`) |
+| **Buchhalter** | Belege, Monatsabschluss, Umsatzsteuer | laufend Belege erfassen; am 8. Monatsabschluss; bei Gewerbe mit Option Voranmeldung vorbereiten (Skills `belegerfassung`, `monatsabschluss`, `umsatzsteuer`) |
 | **Kassenwart** | Mieteingänge | am 6.: Soll/Ist je Mieter, Entwurf einer Zahlungserinnerung bei Rückstand |
 | **Fristenwächter** | Fristen & Verträge | montags: Fristen der nächsten 30 Tage, Index-/Staffelanpassung, Zinsbindung |
 | **Hausmeister** | Instandhaltung | bei Meldung und monatlich: Schäden, Wartungen, Prüftermine (Skill `instandhaltung`) |
 | **Mieterbetreuer** | Korrespondenz | bei Mieterpost: Antwortentwurf (Skill `mieter-korrespondenz`), nie ohne Freigabe |
 | **Steuerfuchs** | Jahresabschluss | ab 1. März: Nebenkostenabrechnung und Anlage V (Skills `nebenkostenabrechnung`, `jahresabschluss-steuer`) |
 | **Rechtsblick** | Mietrecht | monatlich: Neuerungen im Mietrecht (Skill `mietrecht-aktuell`) |
+| **Pflichtenwächter** | Sicherheit & Heizkosten | monatlich: Rauchmelder, Verkehrssicherung, Heizkosten und CO₂-Aufteilung, Energieausweis (Skill `betreiberpflichten`) |
+| **Mieterwechsel** | Kündigung bis Neuvermietung | bereit; aktiv bei Kündigung, Vertragsende in 90 Tagen oder Leerstand (Skill `mieterwechsel`) |
 
+Das Team hat immer **zehn** Agenten (symmetrisch im Dashboard). Was für ein Objekt nicht gilt, steht auf „bereit“ statt zu fehlen.
 Ziel: Nach der Einrichtung stehen im Dashboard **aktive Agenten**, nicht „kein Agent aktiv“. Saisonale Agenten (Steuerfuchs) stehen auf „geplant“ mit Startdatum.
 Jede geplante Aufgabe bekommt einen vollständigen Auftragstext (alle Objekte, Ablagepfade, Skill-Name, Agentenname), weil sie ohne Erinnerung an diesen Chat startet, und aktualisiert am Ende `HusKI/dashboard.json` (Agent: `letzter_lauf`, `ergebnis`). **Sag dem Vermieter klar und ehrlich, welche Agenten den Computer brauchen:** Agenten, die nur Cloud-Dienste nutzen (z. B. Gmail, Google Drive, OneDrive per Konnektor), laufen auch bei ausgeschaltetem Computer. Agenten, die auf den Computer zugreifen (Apple Mail, lokale Ordner, Kontoauszüge auf der Festplatte), laufen nur, wenn der Computer an ist und die Claude-App geöffnet ist; ein verpasster Lauf wird beim nächsten Start nachgeholt. Empfiehl bei Bedarf Cloud-Ablage statt lokalem Ordner. Sag außerdem, ob die Aufgaben mit oder ohne Rückfrage laufen. Sind geplante Aufgaben nicht verfügbar, trag die Agenten trotzdem ins Dashboard ein (Status „bereit“) und erkläre, dass sie auf Zuruf laufen („HusKI, Posteingang prüfen“).
 

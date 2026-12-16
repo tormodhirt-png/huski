@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
-<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, die Agenten mit Symbolen und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte nach Zuständigkeit, WEG-Beschlüsse, Beteiligte und Mieteingänge. Auswahl nach Objekt und Mietvertrag. Im True-Nordic-Design.">
+<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, zehn Agenten mit Symbolen und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte nach Zuständigkeit, WEG-Beschlüsse, Beteiligte und Mieteingänge. Auswahl nach Objekt und Mietvertrag. Im True-Nordic-Design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -236,6 +236,14 @@ header .mtn path:first-child{fill:#cfdbe4}
      "status": "offen",
      "prioritaet": "normal",
      "agent": "Buchhalter",
+     "zustaendig": "ich"
+    },
+    {
+     "titel": "Rauchwarnmelder: jährliche Funktionsprüfung",
+     "faellig": "2027-03-15",
+     "status": "offen",
+     "prioritaet": "normal",
+     "agent": "Pflichtenwächter",
      "zustaendig": "ich"
     }
    ],
@@ -500,11 +508,11 @@ header .mtn path:first-child{fill:#cfdbe4}
   },
   {
    "name": "Buchhalter",
-   "rolle": "Belege & Monatsabschluss",
+   "rolle": "Belege, Abschluss & Umsatzsteuer",
    "aufgaben": [
     "erfasst Belege mit Betrag, Kostenart und Objekt",
-    "ordnet Kontoumsätze den Belegen zu",
-    "erstellt am 8. den Monatsabschluss"
+    "erstellt am 8. den Monatsabschluss",
+    "bereitet bei Gewerbe mit Option die Umsatzsteuer-Voranmeldung vor"
    ],
    "rhythmus": "laufend · am 8.",
    "status": "aktiv",
@@ -528,7 +536,7 @@ header .mtn path:first-child{fill:#cfdbe4}
     },
     "markt12": {
      "zuletzt": "vor 40 Min.",
-     "ergebnis": "4 Belege erfasst"
+     "ergebnis": "4 Belege, Voranmeldung bis 10. Jan."
     }
    }
   },
@@ -660,6 +668,73 @@ header .mtn path:first-child{fill:#cfdbe4}
     "markt12": {
      "zuletzt": "vor 2 Tagen",
      "ergebnis": "2 Entwürfe offen"
+    }
+   }
+  },
+  {
+   "name": "Pflichtenwächter",
+   "rolle": "Sicherheit & Heizkosten",
+   "icon": "schild",
+   "aufgaben": [
+    "prüft Rauchmelder, Verkehrssicherung und Wartungen",
+    "kontrolliert Heizkostenabrechnung und CO₂-Aufteilung",
+    "meldet fällige Pflichten je Objekt rechtzeitig"
+   ],
+   "rhythmus": "monatlich",
+   "status": "aktiv",
+   "letzter_lauf": "2026-12-01",
+   "zuletzt": "am 1. Dez.",
+   "ergebnis": "2 Pflichten im Blick",
+   "quellen": [
+    "Ablage",
+    "Kalender"
+   ],
+   "liefert": [
+    "instand"
+   ],
+   "braucht_computer": false,
+   "je_objekt": {
+    "linden5": {
+     "zuletzt": "am 1. Dez.",
+     "ergebnis": "Rauchmelder-Prüfung im März"
+    },
+    "markt12": {
+     "zuletzt": "am 1. Dez.",
+     "ergebnis": "CO₂-Aufteilung 2025 geprüft"
+    }
+   }
+  },
+  {
+   "name": "Mieterwechsel",
+   "rolle": "Kündigung bis Neuvermietung",
+   "icon": "schluessel",
+   "aufgaben": [
+    "prüft Kündigungen und berechnet das Vertragsende",
+    "bereitet Inserat, Mieterauswahl und Übergabeprotokoll vor",
+    "erstellt die Kautionsabrechnung"
+   ],
+   "rhythmus": "bei Bedarf",
+   "status": "aktiv",
+   "letzter_lauf": "2026-12-14",
+   "zuletzt": "vor 2 Tagen",
+   "ergebnis": "1 Vertragsende in 46 Tagen",
+   "quellen": [
+    "E-Mail",
+    "Fotos & Scans",
+    "Ablage"
+   ],
+   "liefert": [
+    "entwuerfe"
+   ],
+   "braucht_computer": false,
+   "je_objekt": {
+    "linden5": {
+     "zuletzt": "",
+     "ergebnis": "bereit · kein Wechsel geplant"
+    },
+    "markt12": {
+     "zuletzt": "vor 2 Tagen",
+     "ergebnis": "Praxis Dr. Lenz: Vertragsende in 46 Tagen"
     }
    }
   },
@@ -979,6 +1054,13 @@ header .mtn path:first-child{fill:#cfdbe4}
    "text": "Rechnung Stadtwerke Hannover erkannt und Am Markt 12 zugeordnet"
   },
   {
+   "zeit": "09:12",
+   "agent": "Mieterwechsel",
+   "objekt": "markt12",
+   "mieter": "lenz",
+   "text": "Vertragsende Praxis Dr. Lenz am 31. Jan.: Fragen zur Verlängerung als Entwurf vorbereitet"
+  },
+  {
    "zeit": "09:51",
    "agent": "Buchhalter",
    "objekt": "markt12",
@@ -1039,6 +1121,8 @@ frist:'<path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 
 werkzeug:'<path d="M14.7 6.3a4 4 0 0 0 5.3 4.9l-9.4 9.4a2 2 0 0 1-2.8-2.8l9.4-9.4a4 4 0 0 1 4.9-5.3l-2.6 2.6.5 2.2 2.2.5z"/>',
 dialog:'<path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-5v-2"/>',
 recht:'<path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/>',
+schild:'<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+schluessel:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
 steuer:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 16l6-6"/><circle cx="9.5" cy="10.5" r="1.2"/><circle cx="14.5" cy="15.5" r="1.2"/>'};
 const aic=(k,s)=>`<span class="aic"${s?` style="width:${s}px;height:${s}px"`:''}><svg viewBox="0 0 24 24">${AI[k]||AI.post}</svg></span>`;
 const LAT='<svg class="lat" viewBox="0 0 9 12"><rect x="2.5" y="0" width="4" height="1.6" rx=".6" fill="currentColor"/><rect x="1" y="2" width="7" height="8" rx="2" fill="currentColor" opacity=".9"/><rect x="3" y="4" width="3" height="4" rx="1" fill="#FFD9B0"/><rect x="2" y="10.4" width="5" height="1.6" rx=".6" fill="currentColor"/></svg>';
