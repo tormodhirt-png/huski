@@ -33,6 +33,7 @@ Unterscheide im ganzen Gespräch, was das Dashboard **zwingend braucht** und was
 - Grundsteuerbescheid und Versicherungen
 - Letzte Nebenkostenabrechnung (Vorlage fürs nächste Jahr)
 - Automatische Aufgaben eingeschaltet
+- Dashboard als Lesezeichen im Browser
 - HusKI-Konto verbunden (sobald verfügbar)
 
 ## Schritt 1: Begrüßung und Überblick (1 Minute)
@@ -114,6 +115,7 @@ Bevor es ins Dashboard geht, zeig dem Vermieter eine Abschluss-Checkliste. Ton: 
 
 ## Schritt 9: Ins Dashboard
 Erzeuge bzw. ergänze `HusKI/dashboard.json` (ein Dashboard für **alle** Objekte des Vermieters; ein neues Objekt wird hinzugefügt, nicht ersetzt) und zeige das HusKI-Dashboard nach Skill `huski-dashboard` an. Erkläre in zwei Sätzen: oben die Auswahl für Objekt und Mietvertrag, darunter der Fluss von deinen Quellen über dein Team zu den Ergebnissen – antippen zeigt Details. Offene Nice-to-haves erscheinen als „ausstehende“ Quellen.
+Empfiehl danach ausdrücklich, das Dashboard **als Lesezeichen im Browser** anzulegen (⌘D bzw. Strg+D; Handy: „Zum Home-Bildschirm“), und warte, bis er „erledigt“ sagt. Grund: So ist der Überblick jederzeit mit einem Klick da, ohne Claude zu öffnen. Das Lesezeichen kommt als Nice-to-have auf die Checkliste.
 
 ## Abschluss
 - Erster LOG-Eintrag „Einrichtung abgeschlossen“

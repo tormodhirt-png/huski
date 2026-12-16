@@ -7,7 +7,7 @@ description: Erstellt und aktualisiert das HusKI-Dashboard eines Vermieters – 
 
 Das Dashboard sieht bei jedem Vermieter **gleich aus** und zeigt **alle Objekte** in einer Ansicht. Inhalt und Darstellung sind getrennt:
 - **Daten:** `HusKI/dashboard.json` (eine Datei für alle Objekte, im Wurzelordner der Ablage). Jede HusKI-Aufgabe aktualisiert sie, siehe Grundregeln, Abschnitt 5.
-- **Darstellung:** die feste Vorlage `templates/dashboard.html` aus diesem Plugin. **Nur den JSON-Inhalt im Block `<script id="data">` ersetzen**, nichts an Aufbau, CSS oder Skript ändern. Ergebnis als `HusKI/dashboard.html` speichern und als Seite (Artefakt) anzeigen. Wenn der HusKI-Dienst verbunden ist, stattdessen dessen Dashboard-Ansicht.
+- **Darstellung:** die feste Vorlage `templates/dashboard.html` aus diesem Plugin. **Nur den JSON-Inhalt im Block `<script id="data">` ersetzen**, nichts an Aufbau, CSS oder Skript ändern. Ergebnis als `HusKI/dashboard.html` speichern und als Seite (Artefakt) veröffentlichen. **Immer dasselbe Artefakt aktualisieren**, nie ein neues anlegen: Slug und Link beim ersten Veröffentlichen in `HusKI/dashboard.json` unter `artefakt` (`slug`, `url`) speichern und bei jeder Aktualisierung wiederverwenden. So bleibt das Lesezeichen des Vermieters gültig. Wenn der HusKI-Dienst verbunden ist, stattdessen dessen Dashboard-Ansicht.
 
 ## Datenmodell `dashboard.json`
 Das Beispiel in `templates/dashboard.html` ist die verbindliche Referenz. Kurzform:
@@ -36,6 +36,9 @@ Regeln: Jeder Eintrag trägt `objekt` (und `mieter`, wenn er einen Mietvertrag b
 6. **Auf einen Blick:** offene Punkte, Fristen 60 Tage, Rückstand, neue Belege – gefiltert nach Auswahl
 7. **Deine Objekte** bzw. **Mietverträge** bzw. **Mietvertrag** (je nach Auswahlebene)
 8. **Offene Punkte** und **Mieteingänge**
+
+## Lesezeichen
+Beim ersten Anzeigen empfehlen: „Leg dir das Dashboard als Lesezeichen an, dann bist du mit einem Klick da.“ Am Computer ⌘D (Mac) bzw. Strg+D (Windows) auf der geöffneten Seite, auf dem Handy im Browser „Teilen → Zum Home-Bildschirm“. Der Link bleibt dauerhaft gleich.
 
 ## Wortwahl
 HusKI versendet nichts selbst. Statt „versendet“ immer „von dir versendet“ bzw. „Entwurf freigegeben“.
