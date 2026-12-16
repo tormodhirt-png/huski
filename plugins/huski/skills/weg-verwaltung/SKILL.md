@@ -5,7 +5,7 @@ description: Verwenden bei vermieteten Eigentumswohnungen mit WEG-Verwaltung –
 
 # WEG-Verwaltung (Eigentümergemeinschaft)
 
-Es gelten die `huski-grundregeln`. Zuständig im Team: **Frida** (Fristenwächterin) verfolgt die Beschlüsse, **Maja** (Mieterbetreuerin) entwirft Schreiben an die Verwaltung.
+Es gelten die `huski-grundregeln`. Zuständig: der **Fristenwächter** verfolgt die Beschlüsse, der **Mieterbetreuer** entwirft Schreiben an die Verwaltung.
 
 ## Wenn ein Protokoll der Eigentümerversammlung kommt
 1. Ablegen unter `01_Objekt/WEG/Protokoll_ETV_JJJJ-MM-TT.pdf`.
@@ -14,7 +14,7 @@ Es gelten die `huski-grundregeln`. Zuständig im Team: **Frida** (Fristenwächte
 4. Dem Vermieter in drei Sätzen sagen: was beschlossen wurde, was **seine** Aufgaben sind (z. B. Sonderumlage zahlen) und was die Verwaltung erledigen muss.
 5. Prüfen, ob Beschlüsse den **Mieter** betreffen (Modernisierung, Duldung, Kostenumlage) und das als offenen Punkt vermerken.
 
-## Laufende Überwachung (Frida, wöchentlich)
+## Laufende Überwachung (Fristenwächter, wöchentlich)
 - Beschlüsse der Verwaltung mit überschrittener Frist und ohne Erledigungsnachweis → Status „überfällig“, offener Punkt mit `zustaendig: verwaltung`.
 - Bei Verzug: **Erinnerung an die Verwaltung als Entwurf** (sachlich, freundlich, mit TOP-Nummer, Datum der Versammlung und Bitte um Sachstand bis in 14 Tagen). Nie selbst senden.
 - Kommt eine Erledigungsmeldung per Mail, Beschluss auf „erledigt“ setzen.
