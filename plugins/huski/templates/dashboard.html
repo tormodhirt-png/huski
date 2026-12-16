@@ -199,6 +199,7 @@ header .mtn path:first-child{fill:#cfdbe4}
 @media(max-width:600px){.fab span.t{display:none}.fab{padding:6px}}
 .bil .s{text-align:center}
 .flow .cap{text-align:center}
+a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:var(--panel)}
 </style>
 </head>
 <body>
@@ -207,6 +208,7 @@ header .mtn path:first-child{fill:#cfdbe4}
 {
  "stand": "2026-12-16",
  "vermieter": "Tormod",
+ "testphase": {"feedback_faellig": "2026-12-30", "erledigt": false},
  "objekte": [
   {
    "id": "linden5",
@@ -1106,6 +1108,7 @@ const hour=()=>{const h=new Date().getHours();return h<11?'Guten Morgen':h<18?'G
 const where=e=>[obj==='alle'&&e.objekt&&e.objekt!=='alle'?O(e.objekt).kurzname:'',mie==='alle'&&e.mieter?M(e.mieter).name:''].filter(Boolean).map(esc).join(' · ');
 const cnt=k=>(D.ergebnisse[k].eintraege||[]).filter(fit).length;
 
+const FBURL='https://claude.ai/new?q='+encodeURIComponent('/feedback – Ich möchte HusKI Feedback geben.');
 function render(){
   const os=objs();
   const pays=os.flatMap(o=>o.zahlungen.je_mieter.map(p=>({...p,objekt:o.id}))).filter(fit);
@@ -1120,6 +1123,7 @@ function render(){
   const OP=[...auf.map(a=>({t:a.titel,d:a.faellig,w:where(a),z:a.zustaendig||'ich',c:days(a.faellig)<0?'crit':a.prioritaet==='hoch'?'warn':'',l:a.status==='wartet'?'wartet':a.prioritaet==='hoch'?'dringend':'offen',ag:a.agent})),
     ...fr.map(f=>({t:f.titel,d:f.datum,w:where(f),z:'ich',c:'',l:'Frist',ag:'Fristenwächter'})),
     ...(mie==='alle'?wegs:[]).map(b=>({t:b.top+': '+b.titel,d:b.frist,w:where(b),z:b.zustaendig==='ich'?'ich':'verwaltung',c:days(b.frist)<0?'crit':'',l:'WEG-Beschluss',ag:b.zustaendig==='ich'?'':'Fristenwächter',rem:b.zustaendig!=='ich'&&days(b.frist)<0}))].sort((a,b)=>a.d.localeCompare(b.d));
+  const TP=D.testphase;if(TP&&!TP.erledigt&&mie==='alle')OP.push({t:'Feedback an True Nordic geben – drei Minuten, per Sprache',d:TP.feedback_faellig,w:'',z:'ich',c:'warn',l:'Testphase',ag:'',fb:true});OP.sort((a,b)=>a.d.localeCompare(b.d));
   const B=os.reduce((s,o)=>{const x=(D.bilanz.je_objekt||{})[o.id]||{};['dokumente','buchungen','entwuerfe','minuten_gespart'].forEach(k=>s[k]+=x[k]||0);return s},{dokumente:0,buchungen:0,entwuerfe:0,minuten_gespart:0});
   const mm=mie!=='alle'?M(mie):null;
   const title=mm?`<em>${esc(mm.name)}</em>`:obj!=='alle'?`<em>${esc(O(obj).kurzname)}</em>`:`${hour()}, <em>${esc(D.vermieter)}</em>.`;
@@ -1170,7 +1174,7 @@ function render(){
         <table class="tb">${O(obj).weg.beschluesse.map(b=>{const late=b.status!=='erledigt'&&days(b.frist)<0;return `<tr><td>${esc(b.top)} · ${esc(b.titel)}<small>${b.zustaendig==='ich'?'deine Aufgabe':'Aufgabe der Verwaltung'} · Frist ${dt(b.frist)}</small></td><td><span class="chip ${b.status==='erledigt'?'good':late?'crit':''}">${b.status==='erledigt'?'erledigt':late?'überfällig':'offen'}</span></td></tr>`}).join('')}</table></div></section>`:''}
       ${obj!=='alle'&&mie==='alle'&&O(obj).beteiligte?`<section class="sec"><h2>Beteiligte</h2><div class="list">${O(obj).beteiligte.map(b=>`<div class="row"><span class="av" style="background:var(--panel);color:var(--ink)">${esc(b.name[0])}</span><div class="body"><div class="title">${esc(b.name)}</div><div class="meta"><span class="chip plain">${esc(b.rolle)}</span>${esc(b.zuletzt)}</div></div></div>`).join('')}</div></section>`:''}
       <section class="sec" id="auf"><div class="sechead"><h2>Offene Punkte</h2><small>${OP.length} gesamt</small></div>
-        ${[['ich','Bei dir'],['andere','Wartet auf andere']].map(([g,l])=>{const xs=OP.filter(x=>(x.z==='ich')===(g==='ich'));return xs.length?`<div class="eyebrow" style="margin-top:4px">${l} · ${xs.length}</div><div class="list">${xs.map(x=>`<div class="row"><div class="body"><div class="title">${esc(x.t)}</div><div class="meta"><span class="chip ${x.c}">${x.l}</span>${x.z!=='ich'?`<span class="chip plain">${esc(ZL[x.z]||x.z)}</span>`:''}${x.w}${x.ag?' · bei '+esc(x.ag):''}${x.rem?' · <b style="color:var(--fjord)">Erinnerung entworfen</b>':''}</div></div><div class="side">${dt(x.d)}<br>${days(x.d)<0?'<span style="color:var(--crit)">überfällig</span>':'in '+days(x.d)+' T.'}</div></div>`).join('')}</div>`:''}).join('')||'<div class="empty">Nichts offen. Schön.</div>'}
+        ${[['ich','Bei dir'],['andere','Wartet auf andere']].map(([g,l])=>{const xs=OP.filter(x=>(x.z==='ich')===(g==='ich'));return xs.length?`<div class="eyebrow" style="margin-top:4px">${l} · ${xs.length}</div><div class="list">${xs.map(x=>`<${x.fb?'a href="'+FBURL+'" target="_blank" rel="noopener"':'div'} class="row"><div class="body"><div class="title">${esc(x.t)}${x.fb?' <b style="color:var(--fjord)">→ starten</b>':''}</div><div class="meta"><span class="chip ${x.c}">${x.l}</span>${x.z!=='ich'?`<span class="chip plain">${esc(ZL[x.z]||x.z)}</span>`:''}${x.w}${x.ag?' · bei '+esc(x.ag):''}${x.rem?' · <b style="color:var(--fjord)">Erinnerung entworfen</b>':''}</div></div><div class="side">${dt(x.d)}<br>${days(x.d)<0?'<span style="color:var(--crit)">überfällig</span>':'in '+days(x.d)+' T.'}</div></${x.fb?'a':'div'}>`).join('')}</div>`:''}).join('')||'<div class="empty">Nichts offen. Schön.</div>'}
       </section>
       <section class="sec" id="pay"><div class="sechead"><h2>Mieteingänge</h2><small>${eur(ist)} von ${eur(soll)}</small></div><div class="card pay">${pays.map(p=>`<div class="r"><span>${esc(M(p.mieter).name)}<small>${obj==='alle'?esc(O(p.objekt).kurzname)+' · ':''}${p.status==='bezahlt'?'bezahlt':p.status==='teilweise'?'teilweise bezahlt':'offen'}</small></span><span>${eur(p.ist)} / ${eur(p.soll)}</span><span class="bar"><i style="width:${p.soll?p.ist/p.soll*100:0}%;background:var(--${p.status==='bezahlt'?'good':'crit'})"></i></span></div>`).join('')}</div></section>
     </div>
@@ -1236,7 +1240,8 @@ const ctx=()=>mie!=='alle'?`Mietvertrag ${M(mie).name} (${O(obj).kurzname})`:obj
 const url=q=>'https://claude.ai/new?q='+encodeURIComponent(`HusKI: ${q} – Bezug: ${ctx()}.`);
 function askOpen(){const ask=document.getElementById('ask');document.getElementById('askctx').textContent='Bezug: '+ctx();
   const qs=['Was ist diese Woche zu tun?','Wie stehen die Mieteingänge?','Welche Fristen kommen als Nächstes?','Erklär mir die offenen Punkte.'];
-  document.getElementById('askq').innerHTML=qs.map(q=>`<a class="q" target="_blank" rel="noopener" href="${url(q)}">${esc(q)}</a>`).join('');
+  const fbq=D.testphase&&!D.testphase.erledigt?`<a class="q" target="_blank" rel="noopener" href="${FBURL}">Feedback zu HusKI geben</a>`:'';
+  document.getElementById('askq').innerHTML=qs.map(q=>`<a class="q" target="_blank" rel="noopener" href="${url(q)}">${esc(q)}</a>`).join('')+fbq;
   const t=document.getElementById('askt'),g=document.getElementById('askgo');const upd=()=>{g.href=url(t.value.trim()||'Gib mir einen kurzen Überblick.')};t.oninput=upd;upd();ask.hidden=false}
 document.getElementById('fab').onclick=()=>{const a=document.getElementById('ask');a.hidden?askOpen():a.hidden=true};
 document.getElementById('askx').onclick=()=>document.getElementById('ask').hidden=true;

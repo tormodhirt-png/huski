@@ -117,7 +117,7 @@ Bevor es ins Dashboard geht, zeig dem Vermieter eine Abschluss-Checkliste. Ton: 
 - Offene Punkte nach `OFFENE_PUNKTE.md` schreiben, die Checkliste in `LOG.md` festhalten.
 
 ## Schritt 9: Ins Dashboard
-Erzeuge bzw. ergänze `HusKI/dashboard.json` (ein Dashboard für **alle** Objekte des Vermieters; ein neues Objekt wird hinzugefügt, nicht ersetzt) und zeige das HusKI-Dashboard nach Skill `huski-dashboard` an. Erkläre in zwei Sätzen: oben die Auswahl für Objekt und Mietvertrag, darunter der Fluss von deinen Quellen über dein Team zu den Ergebnissen – antippen zeigt Details. Offene Nice-to-haves erscheinen als „ausstehende“ Quellen.
+Erzeuge bzw. ergänze `HusKI/dashboard.json` (ein Dashboard für **alle** Objekte des Vermieters; ein neues Objekt wird hinzugefügt, nicht ersetzt; in der Testphase mit dem Eintrag `testphase`, Feedback fällig 14 Tage nach heute) und zeige das HusKI-Dashboard nach Skill `huski-dashboard` an. Erkläre in zwei Sätzen: oben die Auswahl für Objekt und Mietvertrag, darunter der Fluss von deinen Quellen über dein Team zu den Ergebnissen – antippen zeigt Details. Offene Nice-to-haves erscheinen als „ausstehende“ Quellen.
 Empfiehl danach ausdrücklich, das Dashboard **als Lesezeichen im Browser** anzulegen (⌘D bzw. Strg+D; Handy: „Zum Home-Bildschirm“), und warte, bis er „erledigt“ sagt. Grund: So ist der Überblick jederzeit mit einem Klick da, ohne Claude zu öffnen. Das Lesezeichen kommt als Nice-to-have auf die Checkliste.
 
 ## Abschluss

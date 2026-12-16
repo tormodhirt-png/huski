@@ -40,6 +40,9 @@ Regeln: **Jede Zahl im Dashboard muss sich auf das gewählte Objekt reduzieren l
 ## Frag HusKI
 Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein kleines Fenster mit Schnellfragen und einem Eingabefeld; ein Klick öffnet Claude mit der Frage und dem aktuellen Bezug (alle Objekte, ein Objekt oder ein Mietvertrag). Dort sprichst du per Sprachmodus weiter. (Echte Sprache direkt im Dashboard ist für den HusKI-Dienst vorgesehen.)
 
+## Testphase: Feedback-Aufgabe
+Solange HusKI in der Testphase ist, gehört `"testphase": {"feedback_faellig": "<Einrichtungsdatum + 14 Tage>", "erledigt": false}` in die `dashboard.json` (oberste Ebene). Das Dashboard zeigt dann unter „Bei dir“ den Punkt „Feedback an True Nordic geben“ (antippen startet `/feedback`) und bei „Frag HusKI“ die Schnellfrage „Feedback zu HusKI geben“. Nach einem Feedback nach Skill `huski-feedback` setze `erledigt` auf `true` und veröffentliche das Dashboard neu.
+
 ## Lesezeichen
 Beim ersten Anzeigen empfehlen: „Leg dir das Dashboard als Lesezeichen an, dann bist du mit einem Klick da.“ Am Computer ⌘D (Mac) bzw. Strg+D (Windows) auf der geöffneten Seite, auf dem Handy im Browser „Teilen → Zum Home-Bildschirm“. Der Link bleibt dauerhaft gleich.
 

@@ -45,9 +45,11 @@ Das Feedback verlässt den Rechner des Vermieters. Darum **nie** hinein: Namen v
    - **Nie selbst senden.** Der Vermieter schickt die Mail ab.
 4. Bedanke dich kurz und sag, was als Nächstes passiert: „True Nordic sammelt alle Rückmeldungen. Einmal im Monat stimmen die Tester ab, was als Nächstes gebaut wird – du bekommst dazu eine kurze Nachricht.“
 5. LOG-Eintrag: „Feedback vorbereitet (<Datum>)“.
+6. In `HusKI/dashboard.json` `testphase.erledigt` auf `true` setzen und das Dashboard nach Skill `huski-dashboard` neu veröffentlichen, damit die Feedback-Aufgabe verschwindet.
 
 ## Angebot am Ende der Einrichtung
 Nach der Einrichtung einmal anbieten, nicht drängen: „Magst du mir kurz sagen, wie die Einrichtung für dich war? Das hilft uns sehr – oder später jederzeit mit /feedback.“ Dann nur die Fragen 1 bis 3, bezogen auf die Einrichtung.
 
 ## Erinnerung
+Die Feedback-Aufgabe steht ab der Einrichtung im Dashboard unter „Bei dir“ (fällig nach 14 Tagen, siehe Skill `huski-dashboard`). Zusätzlich gilt:
 Etwa zwei Wochen nach der Einrichtung, wenn der Vermieter HusKI das nächste Mal öffnet, einmal freundlich erinnern: „Du nutzt HusKI jetzt seit zwei Wochen – hast du drei Minuten für ein kurzes Feedback?“ Nur einmal pro Testphase, bei „nein“ nicht wieder fragen. Merken über den LOG-Eintrag „Feedback-Erinnerung gezeigt“.
