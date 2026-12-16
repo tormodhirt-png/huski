@@ -1,0 +1,11 @@
+{
+  "stand": "",
+  "objekt": {"kurzname": "", "adresse": "", "nutzung": "", "einheiten": 0},
+  "quellen": [],
+  "agenten": [],
+  "ergebnisse": [],
+  "aufgaben": [],
+  "zahlungen": {"monat": "", "soll": 0, "ist": 0, "rueckstand": 0, "je_mieter": []},
+  "mieter": [],
+  "mietrecht": []
+}
