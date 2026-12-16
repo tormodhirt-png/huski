@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
-<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, ein Team aus Agenten und deren Ergebnisse als animierten Fluss, dazu offene Punkte, Fristen und Mieteingänge. Auswahl nach Objekt und Mietvertrag, Aufriss je Ergebnis. Hausverwaltungs-Übersicht im True-Nordic-Design.">
+<meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, ein Team aus Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, Fristen und Mieteingänge. Auswahl nach Objekt und Mietvertrag. Hausverwaltungs-Übersicht im True-Nordic-Design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -133,81 +133,651 @@ header{position:relative;overflow:hidden;border-radius:24px;background:var(--sky
 .node.agent .as{display:none}
 .top{flex-wrap:wrap}.top .tn{font-size:11px}.top .eyebrow{flex-basis:100%;margin:2px 0 0!important}
 }
+.bil{background:var(--ink);color:#fff;border-radius:22px;padding:22px clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:18px;align-items:center;position:relative;overflow:hidden}
+.bil:before{content:"";position:absolute;inset:0;background:radial-gradient(40% 120% at 0% 0%,rgba(4,217,166,.28),transparent 70%),radial-gradient(40% 120% at 100% 100%,rgba(122,104,230,.22),transparent 70%)}
+.bil>*{position:relative}.bil h2{color:#9aa3c0}.bil .t{font-size:clamp(20px,2.4vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.15;margin-top:6px}
+.bil .s b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--nord);font-variant-numeric:tabular-nums}.bil .s span{font-size:12.5px;color:#c9cfe0}
+@media(max-width:900px){.bil{grid-template-columns:1fr 1fr}.bil .h{grid-column:1/-1}}
+.av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--nord);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.node.agent.idle .av{background:var(--panel);color:var(--muted)}
+.node.agent .hd{display:flex;align-items:center;gap:9px}.node.agent .hd .an{font-size:15px}
+.feed .row{align-items:center}.feed .av{width:34px;height:34px}
+.feed .row:first-child .av{box-shadow:0 0 0 0 rgba(4,217,166,.5);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(4,217,166,.55)}100%{box-shadow:0 0 0 12px rgba(4,217,166,0)}}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--fjord);font-weight:600}.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--nord);animation:pulse 2s infinite}
 </style>
 </head>
 <body>
 <!-- HusKI-Dashboard im Corporate Design von True Nordic. Feste Darstellung; Claude ersetzt nur den JSON-Inhalt im Daten-Block. -->
 <script id="data" type="application/json">
 {
-  "stand": "2026-12-16",
-  "vermieter": "Tormod",
-  "objekte": [
-    {"id": "linden5", "kurzname": "Lindenstraße 5", "ort": "Aachen", "nutzung": "Wohnen", "einheiten": 1,
-     "mieter": [{"id": "berg", "name": "Familie Berg", "einheit": "Whg. 2. OG", "miete": 820, "nk": 160, "beginn": "2019-04-01", "ende": "unbefristet", "naechste_anpassung": "2027-02-01"}],
-     "zahlungen": {"monat": "2026-12", "je_mieter": [{"mieter": "berg", "soll": 980, "ist": 980, "status": "bezahlt"}]},
-     "aufgaben": [
-       {"titel": "Gastherme: Wartungstermin vereinbaren", "faellig": "2027-01-15", "status": "offen", "prioritaet": "normal", "mieter": "berg", "agent": "Hausmeister"},
-       {"titel": "Hausgeld-Abrechnung 2026 der WEG prüfen", "faellig": "2027-03-31", "status": "offen", "prioritaet": "normal", "agent": "Buchhalter"}],
-     "fristen": [{"titel": "Indexmiete prüfbar", "datum": "2027-02-01", "mieter": "berg"}],
-     "neue_belege": 2},
-    {"id": "markt12", "kurzname": "Am Markt 12", "ort": "Hannover", "nutzung": "Gewerbe", "einheiten": 3,
-     "mieter": [{"id": "cafe", "name": "Café Nord", "einheit": "EG links", "miete": 1800, "nk": 300, "beginn": "2021-01-01", "ende": "2031-12-31", "naechste_anpassung": "2027-01-01"},
-                {"id": "lenz", "name": "Praxis Dr. Lenz", "einheit": "1. OG", "miete": 3100, "nk": 500, "beginn": "2017-02-01", "ende": "2027-01-31", "naechste_anpassung": "–"},
-                {"id": "weber", "name": "Optik Weber", "einheit": "EG rechts", "miete": 1500, "nk": 250, "beginn": "2023-07-01", "ende": "2028-06-30", "naechste_anpassung": "2027-07-01"}],
-     "zahlungen": {"monat": "2026-12", "je_mieter": [
-       {"mieter": "cafe", "soll": 2100, "ist": 2100, "status": "bezahlt"},
-       {"mieter": "lenz", "soll": 3600, "ist": 3600, "status": "bezahlt"},
-       {"mieter": "weber", "soll": 1750, "ist": 500, "status": "teilweise"}]},
-     "aufgaben": [
-       {"titel": "Zahlungserinnerung Optik Weber freigeben", "faellig": "2026-12-18", "status": "offen", "prioritaet": "hoch", "mieter": "weber", "agent": "Kassenwart"},
-       {"titel": "Angebot Dachrinne vergleichen", "faellig": "2026-12-22", "status": "offen", "prioritaet": "normal", "agent": "Hausmeister"},
-       {"titel": "USt-Option im Mietvertrag Café Nord klären", "faellig": "2027-01-10", "status": "wartet", "prioritaet": "normal", "mieter": "cafe", "agent": "Buchhalter"}],
-     "fristen": [{"titel": "Zinsbindung Darlehen endet", "datum": "2027-06-30"}, {"titel": "Mietvertrag Praxis: Verlängerungsoption", "datum": "2027-01-31", "mieter": "lenz"}],
-     "neue_belege": 4}
-  ],
-  "quellen": [
-    {"name": "Postfach", "art": "mail", "status": "aktiv", "info": "Gmail · neue Mails täglich"},
-    {"name": "Ablage", "art": "ordner", "status": "aktiv", "info": "Google Drive · HusKI/"},
-    {"name": "Kontoauszüge", "art": "bank", "status": "aktiv", "info": "CSV-Import monatlich"},
-    {"name": "Kalender", "art": "kalender", "status": "ausstehend", "info": "noch nicht verbunden: Fristen als Termine"}
-  ],
-  "agenten": [
-    {"name": "Postbote", "rolle": "Posteingang", "aufgaben": ["liest täglich neue Mails, Scans und Fotos", "erkennt Rechnungen, Bescheide und Mieterpost", "legt alles im richtigen Objektordner ab"], "rhythmus": "täglich", "status": "aktiv", "letzter_lauf": "2026-12-16", "ergebnis": "6 Dokumente zugeordnet", "quellen": ["Postfach", "Ablage"], "liefert": ["belege"]},
-    {"name": "Buchhalter", "rolle": "Belege & Monatsabschluss", "aufgaben": ["erfasst Belege mit Betrag, Kostenart und Objekt", "ordnet Kontoumsätze den Belegen zu", "erstellt am 8. den Monatsabschluss"], "rhythmus": "laufend · am 8.", "status": "aktiv", "letzter_lauf": "2026-12-08", "ergebnis": "November abgeschlossen", "quellen": ["Ablage", "Kontoauszüge"], "liefert": ["belege", "monat"]},
-    {"name": "Kassenwart", "rolle": "Mieteingänge", "aufgaben": ["prüft am 6. Soll und Ist je Mieter", "erkennt Rückstände und Teilzahlungen", "entwirft freundliche Zahlungserinnerungen"], "rhythmus": "monatlich am 6.", "status": "aktiv", "letzter_lauf": "2026-12-06", "ergebnis": "1 Rückstand", "quellen": ["Kontoauszüge"], "liefert": ["entwuerfe", "monat"]},
-    {"name": "Fristenwächter", "rolle": "Fristen & Verträge", "aufgaben": ["überwacht Vertragsenden und Kündigungsfristen", "meldet Index- und Staffelanpassungen", "erinnert an das Ende der Zinsbindung"], "rhythmus": "montags", "status": "aktiv", "letzter_lauf": "2026-12-14", "ergebnis": "3 Fristen im Blick", "quellen": ["Ablage", "Kalender"], "liefert": ["entwuerfe"]},
-    {"name": "Hausmeister", "rolle": "Instandhaltung", "aufgaben": ["nimmt Schadensmeldungen auf", "plant Wartungen und Prüftermine", "vergleicht Angebote von Handwerkern"], "rhythmus": "bei Meldung", "status": "aktiv", "letzter_lauf": "2026-12-11", "ergebnis": "2 Vorgänge offen", "quellen": ["Postfach"], "liefert": ["instand"]},
-    {"name": "Mieterbetreuer", "rolle": "Korrespondenz", "aufgaben": ["entwirft Antworten auf Mieterpost", "achtet auf Ton und Mietrecht", "nichts geht ohne deine Freigabe raus"], "rhythmus": "bei Bedarf", "status": "aktiv", "letzter_lauf": "2026-12-12", "ergebnis": "1 Antwort versendet", "quellen": ["Postfach"], "liefert": ["entwuerfe"]},
-    {"name": "Rechtsblick", "rolle": "Mietrecht", "aufgaben": ["prüft monatlich Neuerungen im Mietrecht", "sagt dir, was davon deine Verträge betrifft", "markiert, was ein Anwalt prüfen sollte"], "rhythmus": "monatlich", "status": "aktiv", "letzter_lauf": "2026-12-01", "ergebnis": "keine Änderung", "quellen": ["Ablage"], "liefert": ["entwuerfe"]},
-    {"name": "Steuerfuchs", "rolle": "Jahresabschluss", "aufgaben": ["bereitet die Nebenkostenabrechnung vor", "stellt die Anlage V je Objekt zusammen", "übergibt das Paket an deinen Steuerberater"], "rhythmus": "jährlich ab 1. März", "status": "geplant", "letzter_lauf": "2026-03-22", "ergebnis": "startet am 1. März", "quellen": ["Ablage", "Kontoauszüge"], "liefert": ["nk", "anlagev"]}
-  ],
-  "ergebnisse": {
-    "entwuerfe": {"name": "Entwürfe", "unter": "Briefe & Mails zur Freigabe", "eintraege": [
-      {"objekt": "markt12", "mieter": "weber", "datum": "2026-12-16", "titel": "Zahlungserinnerung Optik Weber", "status": "Entwurf"},
-      {"objekt": "markt12", "mieter": "lenz", "datum": "2026-12-14", "titel": "Hinweis Verlängerungsoption an Praxis Dr. Lenz", "status": "Entwurf"},
-      {"objekt": "linden5", "mieter": "berg", "datum": "2026-12-12", "titel": "Antwort an Familie Berg: Heizung", "status": "versendet"}]},
-    "belege": {"name": "Belege Dezember", "unter": "erfasst und zugeordnet", "eintraege": [
-      {"objekt": "markt12", "datum": "2026-12-15", "titel": "Stadtwerke Hannover · Abschlag", "betrag": 640, "kostenart": "Versorgung (umlagefähig)", "status": "zugeordnet"},
-      {"objekt": "markt12", "datum": "2026-12-10", "titel": "Dachdecker Krause · Reparatur Rinne", "betrag": 410, "kostenart": "Instandhaltung", "status": "zugeordnet"},
-      {"objekt": "markt12", "datum": "2026-12-05", "titel": "Gebäudeversicherung · Jahresbeitrag", "betrag": 1280, "kostenart": "Versicherung (umlagefähig)", "status": "zugeordnet"},
-      {"objekt": "markt12", "datum": "2026-12-03", "titel": "Bank · Darlehenszinsen", "betrag": 1150, "kostenart": "Schuldzinsen", "status": "zugeordnet"},
-      {"objekt": "linden5", "datum": "2026-12-14", "titel": "Schornsteinfeger", "betrag": 84, "kostenart": "Wartung (umlagefähig)", "status": "zugeordnet"},
-      {"objekt": "linden5", "datum": "2026-12-02", "titel": "WEG · Hausgeld Dezember", "betrag": 310, "kostenart": "Hausgeld", "status": "zugeordnet"}]},
-    "monat": {"name": "Monatsabschluss November", "unter": "Einnahmen, Ausgaben, Überschuss", "eintraege": [
-      {"objekt": "linden5", "einnahmen": 980, "ausgaben": 395, "titel": "Lindenstraße 5"},
-      {"objekt": "markt12", "einnahmen": 7450, "ausgaben": 3480, "titel": "Am Markt 12"}]},
-    "instand": {"name": "Instandhaltung", "unter": "Schäden, Wartungen, Angebote", "eintraege": [
-      {"objekt": "markt12", "datum": "2026-12-11", "titel": "Dachrinne undicht · 2 Angebote", "status": "Angebote vergleichen"},
-      {"objekt": "linden5", "mieter": "berg", "datum": "2026-12-09", "titel": "Gastherme · Jahreswartung", "status": "Termin offen"}]},
-    "nk": {"name": "Nebenkosten 2025", "unter": "Abrechnung je Mieter", "eintraege": [
-      {"objekt": "markt12", "mieter": "cafe", "titel": "Café Nord", "kosten": 3780, "voraus": 3600, "status": "versendet"},
-      {"objekt": "markt12", "mieter": "lenz", "titel": "Praxis Dr. Lenz", "kosten": 5650, "voraus": 6000, "status": "versendet"},
-      {"objekt": "markt12", "mieter": "weber", "titel": "Optik Weber", "kosten": 3120, "voraus": 3000, "status": "versendet"},
-      {"objekt": "linden5", "mieter": "berg", "titel": "Familie Berg", "kosten": 1890, "voraus": 1920, "status": "versendet"}]},
-    "anlagev": {"name": "Anlage V 2025", "unter": "je Objekt, an Steuerberater", "eintraege": [
-      {"objekt": "linden5", "titel": "Lindenstraße 5", "einnahmen": 11640, "posten": [["AfA", 3200], ["Schuldzinsen", 0], ["Hausgeld (nicht umlagefähig)", 1150], ["Instandhaltung", 640]], "status": "an Steuerberater"},
-      {"objekt": "markt12", "titel": "Am Markt 12", "einnahmen": 88200, "posten": [["AfA", 14800], ["Schuldzinsen", 13900], ["Instandhaltung", 6200], ["Verwaltung & Sonstiges", 2100]], "status": "an Steuerberater"}]}
+ "stand": "2026-12-16",
+ "vermieter": "Tormod",
+ "objekte": [
+  {
+   "id": "linden5",
+   "kurzname": "Lindenstraße 5",
+   "ort": "Aachen",
+   "nutzung": "Wohnen",
+   "einheiten": 1,
+   "mieter": [
+    {
+     "id": "berg",
+     "name": "Familie Berg",
+     "einheit": "Whg. 2. OG",
+     "miete": 820,
+     "nk": 160,
+     "beginn": "2019-04-01",
+     "ende": "unbefristet",
+     "naechste_anpassung": "2027-02-01"
+    }
+   ],
+   "zahlungen": {
+    "monat": "2026-12",
+    "je_mieter": [
+     {
+      "mieter": "berg",
+      "soll": 980,
+      "ist": 980,
+      "status": "bezahlt"
+     }
+    ]
+   },
+   "aufgaben": [
+    {
+     "titel": "Gastherme: Wartungstermin vereinbaren",
+     "faellig": "2027-01-15",
+     "status": "offen",
+     "prioritaet": "normal",
+     "mieter": "berg",
+     "agent": "Halvor"
+    },
+    {
+     "titel": "Hausgeld-Abrechnung 2026 der WEG prüfen",
+     "faellig": "2027-03-31",
+     "status": "offen",
+     "prioritaet": "normal",
+     "agent": "Ingrid"
+    }
+   ],
+   "fristen": [
+    {
+     "titel": "Indexmiete prüfbar",
+     "datum": "2027-02-01",
+     "mieter": "berg"
+    }
+   ],
+   "neue_belege": 2
+  },
+  {
+   "id": "markt12",
+   "kurzname": "Am Markt 12",
+   "ort": "Hannover",
+   "nutzung": "Gewerbe",
+   "einheiten": 3,
+   "mieter": [
+    {
+     "id": "cafe",
+     "name": "Café Nord",
+     "einheit": "EG links",
+     "miete": 1800,
+     "nk": 300,
+     "beginn": "2021-01-01",
+     "ende": "2031-12-31",
+     "naechste_anpassung": "2027-01-01"
+    },
+    {
+     "id": "lenz",
+     "name": "Praxis Dr. Lenz",
+     "einheit": "1. OG",
+     "miete": 3100,
+     "nk": 500,
+     "beginn": "2017-02-01",
+     "ende": "2027-01-31",
+     "naechste_anpassung": "–"
+    },
+    {
+     "id": "weber",
+     "name": "Optik Weber",
+     "einheit": "EG rechts",
+     "miete": 1500,
+     "nk": 250,
+     "beginn": "2023-07-01",
+     "ende": "2028-06-30",
+     "naechste_anpassung": "2027-07-01"
+    }
+   ],
+   "zahlungen": {
+    "monat": "2026-12",
+    "je_mieter": [
+     {
+      "mieter": "cafe",
+      "soll": 2100,
+      "ist": 2100,
+      "status": "bezahlt"
+     },
+     {
+      "mieter": "lenz",
+      "soll": 3600,
+      "ist": 3600,
+      "status": "bezahlt"
+     },
+     {
+      "mieter": "weber",
+      "soll": 1750,
+      "ist": 500,
+      "status": "teilweise"
+     }
+    ]
+   },
+   "aufgaben": [
+    {
+     "titel": "Zahlungserinnerung Optik Weber freigeben",
+     "faellig": "2026-12-18",
+     "status": "offen",
+     "prioritaet": "hoch",
+     "mieter": "weber",
+     "agent": "Knut"
+    },
+    {
+     "titel": "Angebot Dachrinne vergleichen",
+     "faellig": "2026-12-22",
+     "status": "offen",
+     "prioritaet": "normal",
+     "agent": "Halvor"
+    },
+    {
+     "titel": "USt-Option im Mietvertrag Café Nord klären",
+     "faellig": "2027-01-10",
+     "status": "wartet",
+     "prioritaet": "normal",
+     "mieter": "cafe",
+     "agent": "Ingrid"
+    }
+   ],
+   "fristen": [
+    {
+     "titel": "Zinsbindung Darlehen endet",
+     "datum": "2027-06-30"
+    },
+    {
+     "titel": "Mietvertrag Praxis: Verlängerungsoption",
+     "datum": "2027-01-31",
+     "mieter": "lenz"
+    }
+   ],
+   "neue_belege": 4
   }
+ ],
+ "quellen": [
+  {
+   "name": "Postfach",
+   "art": "mail",
+   "status": "aktiv",
+   "info": "Gmail · neue Mails täglich"
+  },
+  {
+   "name": "Ablage",
+   "art": "ordner",
+   "status": "aktiv",
+   "info": "Google Drive · HusKI/"
+  },
+  {
+   "name": "Kontoauszüge",
+   "art": "bank",
+   "status": "aktiv",
+   "info": "CSV-Import monatlich"
+  },
+  {
+   "name": "Kalender",
+   "art": "kalender",
+   "status": "ausstehend",
+   "info": "noch nicht verbunden: Fristen als Termine"
+  }
+ ],
+ "agenten": [
+  {
+   "name": "Postbote",
+   "rolle": "Posteingang",
+   "aufgaben": [
+    "liest täglich neue Mails, Scans und Fotos",
+    "erkennt Rechnungen, Bescheide und Mieterpost",
+    "legt alles im richtigen Objektordner ab"
+   ],
+   "rhythmus": "täglich",
+   "status": "aktiv",
+   "letzter_lauf": "2026-12-16",
+   "ergebnis": "6 Dokumente zugeordnet",
+   "quellen": [
+    "Postfach",
+    "Ablage"
+   ],
+   "liefert": [
+    "belege"
+   ],
+   "vorname": "Ole",
+   "zuletzt": "vor 12 Min."
+  },
+  {
+   "name": "Buchhalter",
+   "rolle": "Belege & Monatsabschluss",
+   "aufgaben": [
+    "erfasst Belege mit Betrag, Kostenart und Objekt",
+    "ordnet Kontoumsätze den Belegen zu",
+    "erstellt am 8. den Monatsabschluss"
+   ],
+   "rhythmus": "laufend · am 8.",
+   "status": "aktiv",
+   "letzter_lauf": "2026-12-08",
+   "ergebnis": "November abgeschlossen",
+   "quellen": [
+    "Ablage",
+    "Kontoauszüge"
+   ],
+   "liefert": [
+    "belege",
+    "monat"
+   ],
+   "vorname": "Ingrid",
+   "zuletzt": "vor 40 Min."
+  },
+  {
+   "name": "Kassenwart",
+   "rolle": "Mieteingänge",
+   "aufgaben": [
+    "prüft am 6. Soll und Ist je Mieter",
+    "erkennt Rückstände und Teilzahlungen",
+    "entwirft freundliche Zahlungserinnerungen"
+   ],
+   "rhythmus": "monatlich am 6.",
+   "status": "aktiv",
+   "letzter_lauf": "2026-12-06",
+   "ergebnis": "1 Rückstand",
+   "quellen": [
+    "Kontoauszüge"
+   ],
+   "liefert": [
+    "entwuerfe",
+    "monat"
+   ],
+   "vorname": "Knut",
+   "zuletzt": "am 6. Dez."
+  },
+  {
+   "name": "Fristenwächter",
+   "rolle": "Fristen & Verträge",
+   "aufgaben": [
+    "überwacht Vertragsenden und Kündigungsfristen",
+    "meldet Index- und Staffelanpassungen",
+    "erinnert an das Ende der Zinsbindung"
+   ],
+   "rhythmus": "montags",
+   "status": "aktiv",
+   "letzter_lauf": "2026-12-14",
+   "ergebnis": "3 Fristen im Blick",
+   "quellen": [
+    "Ablage",
+    "Kalender"
+   ],
+   "liefert": [
+    "entwuerfe"
+   ],
+   "vorname": "Frida",
+   "zuletzt": "am Montag"
+  },
+  {
+   "name": "Hausmeister",
+   "rolle": "Instandhaltung",
+   "aufgaben": [
+    "nimmt Schadensmeldungen auf",
+    "plant Wartungen und Prüftermine",
+    "vergleicht Angebote von Handwerkern"
+   ],
+   "rhythmus": "bei Meldung",
+   "status": "aktiv",
+   "letzter_lauf": "2026-12-11",
+   "ergebnis": "2 Vorgänge offen",
+   "quellen": [
+    "Postfach"
+   ],
+   "liefert": [
+    "instand"
+   ],
+   "vorname": "Halvor",
+   "zuletzt": "gestern"
+  },
+  {
+   "name": "Mieterbetreuer",
+   "rolle": "Korrespondenz",
+   "aufgaben": [
+    "entwirft Antworten auf Mieterpost",
+    "achtet auf Ton und Mietrecht",
+    "nichts geht ohne deine Freigabe raus"
+   ],
+   "rhythmus": "bei Bedarf",
+   "status": "aktiv",
+   "letzter_lauf": "2026-12-12",
+   "ergebnis": "1 Antwort versendet",
+   "quellen": [
+    "Postfach"
+   ],
+   "liefert": [
+    "entwuerfe"
+   ],
+   "vorname": "Maja",
+   "zuletzt": "vor 4 Tagen"
+  },
+  {
+   "name": "Rechtsblick",
+   "rolle": "Mietrecht",
+   "aufgaben": [
+    "prüft monatlich Neuerungen im Mietrecht",
+    "sagt dir, was davon deine Verträge betrifft",
+    "markiert, was ein Anwalt prüfen sollte"
+   ],
+   "rhythmus": "monatlich",
+   "status": "aktiv",
+   "letzter_lauf": "2026-12-01",
+   "ergebnis": "keine Änderung",
+   "quellen": [
+    "Ablage"
+   ],
+   "liefert": [
+    "entwuerfe"
+   ],
+   "vorname": "Rune",
+   "zuletzt": "am 1. Dez."
+  },
+  {
+   "name": "Steuerfuchs",
+   "rolle": "Jahresabschluss",
+   "aufgaben": [
+    "bereitet die Nebenkostenabrechnung vor",
+    "stellt die Anlage V je Objekt zusammen",
+    "übergibt das Paket an deinen Steuerberater"
+   ],
+   "rhythmus": "jährlich ab 1. März",
+   "status": "geplant",
+   "letzter_lauf": "2026-03-22",
+   "ergebnis": "startet am 1. März",
+   "quellen": [
+    "Ablage",
+    "Kontoauszüge"
+   ],
+   "liefert": [
+    "nk",
+    "anlagev"
+   ],
+   "vorname": "Solveig",
+   "zuletzt": "im März"
+  }
+ ],
+ "ergebnisse": {
+  "entwuerfe": {
+   "name": "Entwürfe",
+   "unter": "Briefe & Mails zur Freigabe",
+   "eintraege": [
+    {
+     "objekt": "markt12",
+     "mieter": "weber",
+     "datum": "2026-12-16",
+     "titel": "Zahlungserinnerung Optik Weber",
+     "status": "Entwurf"
+    },
+    {
+     "objekt": "markt12",
+     "mieter": "lenz",
+     "datum": "2026-12-14",
+     "titel": "Hinweis Verlängerungsoption an Praxis Dr. Lenz",
+     "status": "Entwurf"
+    },
+    {
+     "objekt": "linden5",
+     "mieter": "berg",
+     "datum": "2026-12-12",
+     "titel": "Antwort an Familie Berg: Heizung",
+     "status": "versendet"
+    }
+   ]
+  },
+  "belege": {
+   "name": "Belege Dezember",
+   "unter": "erfasst und zugeordnet",
+   "eintraege": [
+    {
+     "objekt": "markt12",
+     "datum": "2026-12-15",
+     "titel": "Stadtwerke Hannover · Abschlag",
+     "betrag": 640,
+     "kostenart": "Versorgung (umlagefähig)",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "markt12",
+     "datum": "2026-12-10",
+     "titel": "Dachdecker Krause · Reparatur Rinne",
+     "betrag": 410,
+     "kostenart": "Instandhaltung",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "markt12",
+     "datum": "2026-12-05",
+     "titel": "Gebäudeversicherung · Jahresbeitrag",
+     "betrag": 1280,
+     "kostenart": "Versicherung (umlagefähig)",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "markt12",
+     "datum": "2026-12-03",
+     "titel": "Bank · Darlehenszinsen",
+     "betrag": 1150,
+     "kostenart": "Schuldzinsen",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "linden5",
+     "datum": "2026-12-14",
+     "titel": "Schornsteinfeger",
+     "betrag": 84,
+     "kostenart": "Wartung (umlagefähig)",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "linden5",
+     "datum": "2026-12-02",
+     "titel": "WEG · Hausgeld Dezember",
+     "betrag": 310,
+     "kostenart": "Hausgeld",
+     "status": "zugeordnet"
+    }
+   ]
+  },
+  "monat": {
+   "name": "Monatsabschluss November",
+   "unter": "Einnahmen, Ausgaben, Überschuss",
+   "eintraege": [
+    {
+     "objekt": "linden5",
+     "einnahmen": 980,
+     "ausgaben": 395,
+     "titel": "Lindenstraße 5"
+    },
+    {
+     "objekt": "markt12",
+     "einnahmen": 7450,
+     "ausgaben": 3480,
+     "titel": "Am Markt 12"
+    }
+   ]
+  },
+  "instand": {
+   "name": "Instandhaltung",
+   "unter": "Schäden, Wartungen, Angebote",
+   "eintraege": [
+    {
+     "objekt": "markt12",
+     "datum": "2026-12-11",
+     "titel": "Dachrinne undicht · 2 Angebote",
+     "status": "Angebote vergleichen"
+    },
+    {
+     "objekt": "linden5",
+     "mieter": "berg",
+     "datum": "2026-12-09",
+     "titel": "Gastherme · Jahreswartung",
+     "status": "Termin offen"
+    }
+   ]
+  },
+  "nk": {
+   "name": "Nebenkosten 2025",
+   "unter": "Abrechnung je Mieter",
+   "eintraege": [
+    {
+     "objekt": "markt12",
+     "mieter": "cafe",
+     "titel": "Café Nord",
+     "kosten": 3780,
+     "voraus": 3600,
+     "status": "versendet"
+    },
+    {
+     "objekt": "markt12",
+     "mieter": "lenz",
+     "titel": "Praxis Dr. Lenz",
+     "kosten": 5650,
+     "voraus": 6000,
+     "status": "versendet"
+    },
+    {
+     "objekt": "markt12",
+     "mieter": "weber",
+     "titel": "Optik Weber",
+     "kosten": 3120,
+     "voraus": 3000,
+     "status": "versendet"
+    },
+    {
+     "objekt": "linden5",
+     "mieter": "berg",
+     "titel": "Familie Berg",
+     "kosten": 1890,
+     "voraus": 1920,
+     "status": "versendet"
+    }
+   ]
+  },
+  "anlagev": {
+   "name": "Anlage V 2025",
+   "unter": "je Objekt, an Steuerberater",
+   "eintraege": [
+    {
+     "objekt": "linden5",
+     "titel": "Lindenstraße 5",
+     "einnahmen": 11640,
+     "posten": [
+      [
+       "AfA",
+       3200
+      ],
+      [
+       "Schuldzinsen",
+       0
+      ],
+      [
+       "Hausgeld (nicht umlagefähig)",
+       1150
+      ],
+      [
+       "Instandhaltung",
+       640
+      ]
+     ],
+     "status": "an Steuerberater"
+    },
+    {
+     "objekt": "markt12",
+     "titel": "Am Markt 12",
+     "einnahmen": 88200,
+     "posten": [
+      [
+       "AfA",
+       14800
+      ],
+      [
+       "Schuldzinsen",
+       13900
+      ],
+      [
+       "Instandhaltung",
+       6200
+      ],
+      [
+       "Verwaltung & Sonstiges",
+       2100
+      ]
+     ],
+     "status": "an Steuerberater"
+    }
+   ]
+  }
+ },
+ "bilanz": {
+  "zeitraum": "Dezember",
+  "dokumente": 23,
+  "buchungen": 31,
+  "entwuerfe": 4,
+  "minuten_gespart": 215
+ },
+ "protokoll": [
+  {
+   "zeit": "10:18",
+   "agent": "Ole",
+   "objekt": "markt12",
+   "text": "Rechnung Stadtwerke Hannover erkannt und Am Markt 12 zugeordnet"
+  },
+  {
+   "zeit": "09:51",
+   "agent": "Ingrid",
+   "objekt": "markt12",
+   "text": "Gebäudeversicherung als umlagefähig verbucht"
+  },
+  {
+   "zeit": "09:40",
+   "agent": "Ole",
+   "objekt": "linden5",
+   "text": "Foto der Schornsteinfeger-Rechnung gelesen und abgelegt"
+  },
+  {
+   "zeit": "gestern",
+   "agent": "Halvor",
+   "objekt": "markt12",
+   "text": "Zweites Angebot für die Dachrinne angefordert"
+  },
+  {
+   "zeit": "gestern",
+   "agent": "Frida",
+   "objekt": "markt12",
+   "mieter": "lenz",
+   "text": "Verlängerungsoption Praxis Dr. Lenz: Hinweis entworfen"
+  },
+  {
+   "zeit": "Sa.",
+   "agent": "Maja",
+   "objekt": "linden5",
+   "mieter": "berg",
+   "text": "Antwort an Familie Berg zur Heizung entworfen, von dir freigegeben"
+  },
+  {
+   "zeit": "6. Dez.",
+   "agent": "Knut",
+   "objekt": "markt12",
+   "mieter": "weber",
+   "text": "Teilzahlung Optik Weber erkannt, Erinnerung vorbereitet"
+  }
+ ]
 }
 </script>
 <div class="wrap" id="app"></div>
@@ -244,7 +814,7 @@ function render(){
   const title=mm?`<em>${esc(mm.name)}</em>`:obj!=='alle'?`<em>${esc(O(obj).kurzname)}</em>`:`${hour()}, <em>${esc(D.vermieter)}</em>.`;
   const brief=mm?`${esc(O(obj).kurzname)} · ${esc(mm.einheit)} · Mietvertrag seit ${dt(mm.beginn)}, ${mm.ende==='unbefristet'?'unbefristet':'bis '+dt(mm.ende)}`
     :obj!=='alle'?`${esc(O(obj).ort)} · ${esc(O(obj).nutzung)} · ${O(obj).mieter.length} Mietverträge · ${auf.length} offene Punkte`
-    :`${D.objekte.length} Objekte, ${D.objekte.reduce((a,o)=>a+o.mieter.length,0)} Mietverträge. ${aktiv} Agenten arbeiten für dich${rueck>0?', ein Mietrückstand von '+eur(rueck):''}.`;
+    :`${D.objekte.length} Objekte, ${D.objekte.reduce((a,o)=>a+o.mieter.length,0)} Mietverträge. Dein Team aus ${aktiv} Agenten arbeitet für dich${rueck>0?', ein Mietrückstand von '+eur(rueck):''}.`;
   const mon=(os[0]||{}).zahlungen?.monat||'';
 
   app.innerHTML=`
@@ -258,11 +828,13 @@ function render(){
       <div class="big"><small>Mieteingang ${mon.slice(5)}/${mon.slice(0,4)}</small><b>${eur(ist)}</b><span>von ${eur(soll)} Soll</span></div>
     </div>
   </header>
+  <section class="bil enter"><div class="h"><h2>${esc(D.bilanz.zeitraum)} · für dich erledigt</h2><div class="t">Dein Team hat ${D.bilanz.dokumente+D.bilanz.buchungen+D.bilanz.entwuerfe} Handgriffe übernommen.</div></div>
+    <div class="s"><b>${D.bilanz.dokumente}</b><span>Dokumente zugeordnet</span></div><div class="s"><b>${D.bilanz.buchungen}</b><span>Buchungen erfasst</span></div><div class="s"><b>${D.bilanz.entwuerfe}</b><span>Entwürfe geschrieben</span></div><div class="s"><b>${(D.bilanz.minuten_gespart/60).toLocaleString('de-DE',{maximumFractionDigits:1})} Std.</b><span>Zeit gespart (geschätzt)</span></div></section>
   <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für dich</h2><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small></div>
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
             <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span></span></button>`}).join('')}</div>
-            <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}"><div class="an">${esc(a.name)}</div><div class="ro">${esc(a.rolle)}</div><div class="as">${esc(a.aufgaben[0])}</div><div class="ar"><span class="dot ${a.status==='aktiv'?'good':'off'}"></span>${a.status==='aktiv'?esc(a.rhythmus)+' · '+esc(a.ergebnis):esc(a.ergebnis)}</div></button>`).join('')}</div>
+            <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}"><div class="hd"><span class="av">${esc(a.vorname[0])}</span><div><div class="an">${esc(a.vorname)}</div><div class="ro">${esc(a.name)}</div></div></div><div class="as">${esc(a.aufgaben[0])}</div><div class="ar"><span class="dot ${a.status==='aktiv'?'good':'off'}"></span>${a.status==='aktiv'?esc(a.zuletzt)+' · '+esc(a.ergebnis):esc(a.ergebnis)}</div></button>`).join('')}</div>
             <div class="colm"><div class="cap">Ergebnisse</div>${Object.entries(D.ergebnisse).map(([k,e])=>`<button class="node out" data-n="e:${k}">${icon('doc')}<span class="nl">${esc(e.name)}<small>${esc(e.unter)}</small></span><span class="cnt">${cnt(k)}</span></button>`).join('')}</div>
           </div>
           <p class="flowhint">Antippen zeigt Verbindungen und den Aufriss darunter.</p>
@@ -271,6 +843,7 @@ function render(){
     <div class="col">
       
       <section class="sec" id="det"><div class="sechead"><h2>Aufriss</h2><small>${esc(mm?mm.name:obj!=='alle'?O(obj).kurzname:'Alle Objekte')}</small></div><div class="card det">${detail()}</div></section>
+      <section class="sec feed"><div class="sechead"><h2>Gerade passiert</h2><span class="live">live</span></div><div class="list">${(D.protokoll||[]).filter(fit).map(p=>{const ag=D.agenten.find(x=>x.vorname===p.agent)||{};return `<div class="row"><span class="av">${esc(p.agent[0])}</span><div class="body"><div class="title">${esc(p.text)}</div><div class="meta">${esc(p.agent)} · ${esc(ag.name||'')}${where(p)?' · '+where(p):''}</div></div><div class="side">${esc(p.zeit)}</div></div>`}).join('')||'<div class="empty">Für diese Auswahl ist heute noch nichts passiert.</div>'}</div></section>
     </div>
     <div class="col">
       <section class="sec"><h2>Auf einen Blick</h2><div class="tiles">
@@ -282,7 +855,7 @@ function render(){
       ${obj==='alle'?`<section class="sec"><div class="sechead"><h2>Deine Objekte</h2><small>zum Öffnen antippen</small></div><div class="objs">${D.objekte.map(o=>{const s=o.zahlungen.je_mieter.reduce((a,p)=>a+p.soll,0),i=o.zahlungen.je_mieter.reduce((a,p)=>a+p.ist,0),n=o.aufgaben.filter(a=>a.status!=='erledigt').length;return `<button class="obj" data-obj="${o.id}"><span class="name"><span class="dot ${s>i?'crit':n?'warn':'good'}"></span>${esc(o.kurzname)}</span><span class="cnt">${n} offen</span><span class="sub">${esc(o.ort)} · ${esc(o.nutzung)} · ${o.mieter.length} Mietverträge · ${eur(i)} von ${eur(s)}</span><span class="bar"><i class="${s>i?'crit':''}" style="width:${s?i/s*100:100}%"></i></span></button>`}).join('')}</div></section>`
       :!mm?`<section class="sec"><div class="sechead"><h2>Mietverträge</h2><small>zum Öffnen antippen</small></div><div class="objs">${O(obj).mieter.map(m=>{const p=O(obj).zahlungen.je_mieter.find(x=>x.mieter===m.id)||{soll:0,ist:0};return `<button class="obj" data-mie="${m.id}"><span class="name"><span class="dot ${p.soll>p.ist?'crit':'good'}"></span>${esc(m.name)}</span><span class="cnt">${eur(m.miete+m.nk)}</span><span class="sub">${esc(m.einheit)} · ${m.ende==='unbefristet'?'unbefristet':'bis '+dt(m.ende)}</span><span class="bar"><i class="${p.soll>p.ist?'crit':''}" style="width:${p.soll?p.ist/p.soll*100:100}%"></i></span></button>`}).join('')}</div></section>`
       :`<section class="sec"><h2>Mietvertrag</h2><div class="card det" style="padding:6px 18px"><table class="tb">${[['Einheit',mm.einheit],['Beginn',dt(mm.beginn)],['Ende',mm.ende==='unbefristet'?'unbefristet':dt(mm.ende)],['Kaltmiete',eur(mm.miete)],['Nebenkosten-Vorauszahlung',eur(mm.nk)],['Nächste Anpassung',dt(mm.naechste_anpassung)]].map(([a,b],i)=>`<tr${i===0?' style="border:0"':''}><td>${a}</td><td>${esc(b)}</td></tr>`).join('')}</table></div><button class="tab" data-mie="alle" style="align-self:flex-start">← alle Mietverträge</button></section>`}
-      <section class="sec" id="auf"><div class="sechead"><h2>Offene Punkte</h2><small>${auf.length+fr.length} gesamt</small></div><div class="list">${[...auf.map(a=>({t:a.titel,d:a.faellig,w:where(a),c:days(a.faellig)<0?'crit':a.prioritaet==='hoch'?'warn':'',l:a.status==='wartet'?'wartet':a.prioritaet==='hoch'?'dringend':'offen',ag:a.agent})),...fr.map(f=>({t:f.titel,d:f.datum,w:where(f),c:'',l:'Frist',ag:'Fristenwächter'}))].sort((a,b)=>a.d.localeCompare(b.d)).map(x=>`<div class="row"><div class="body"><div class="title">${esc(x.t)}</div><div class="meta"><span class="chip ${x.c}">${x.l}</span>${x.w}${x.ag?' · '+esc(x.ag):''}</div></div><div class="side">${dt(x.d)}<br>${days(x.d)<0?'überfällig':'in '+days(x.d)+' T.'}</div></div>`).join('')||'<div class="empty">Nichts offen. Schön.</div>'}</div></section>
+      <section class="sec" id="auf"><div class="sechead"><h2>Offene Punkte</h2><small>${auf.length+fr.length} gesamt</small></div><div class="list">${[...auf.map(a=>({t:a.titel,d:a.faellig,w:where(a),c:days(a.faellig)<0?'crit':a.prioritaet==='hoch'?'warn':'',l:a.status==='wartet'?'wartet':a.prioritaet==='hoch'?'dringend':'offen',ag:a.agent})),...fr.map(f=>({t:f.titel,d:f.datum,w:where(f),c:'',l:'Frist',ag:'Frida'}))].sort((a,b)=>a.d.localeCompare(b.d)).map(x=>`<div class="row"><div class="body"><div class="title">${esc(x.t)}</div><div class="meta"><span class="chip ${x.c}">${x.l}</span>${x.w}${x.ag?' · bei '+esc(x.ag):''}</div></div><div class="side">${dt(x.d)}<br>${days(x.d)<0?'überfällig':'in '+days(x.d)+' T.'}</div></div>`).join('')||'<div class="empty">Nichts offen. Schön.</div>'}</div></section>
       <section class="sec" id="pay"><div class="sechead"><h2>Mieteingänge</h2><small>${eur(ist)} von ${eur(soll)}</small></div><div class="card pay">${pays.map(p=>`<div class="r"><span>${esc(M(p.mieter).name)}<small>${obj==='alle'?esc(O(p.objekt).kurzname)+' · ':''}${p.status==='bezahlt'?'bezahlt':p.status==='teilweise'?'teilweise bezahlt':'offen'}</small></span><span>${eur(p.ist)} / ${eur(p.soll)}</span><span class="bar"><i style="width:${p.soll?p.ist/p.soll*100:0}%;background:var(--${p.status==='bezahlt'?'good':'crit'})"></i></span></div>`).join('')}</div></section>
     </div>
   </div>
@@ -306,8 +879,8 @@ function detail(){
     return `<div class="eyebrow">Quelle</div><h3>${esc(k)}</h3><p class="lead">${esc(q.info)}</p><span class="qst ${ok?'':'pend'}" style="margin:0 0 12px">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span>
     <table class="tb">${ag.map(a=>`<tr><td>${esc(a.name)}<small>${esc(a.rolle)}</small></td><td>nutzt diese Quelle</td></tr>`).join('')}</table>
     ${ok?'':`<p class="lead" style="margin-top:12px">Sag einfach „HusKI, ${esc(k)} verbinden“. Dann ${ag.length===1?'kann der '+esc(ag[0].name):'können '+ag.map(a=>esc(a.name)).join(' und ')} damit arbeiten.</p>`}`}
-  if(t==='a'){const a=D.agenten.find(x=>x.name===k)||{};const offen=objs().flatMap(o=>o.aufgaben.map(x=>({...x,objekt:o.id}))).filter(x=>x.agent===k&&fit(x));
-    return `<div class="eyebrow">Agent · ${esc(a.rolle)}</div><h3>${esc(a.name)}</h3><p class="lead">${a.status==='aktiv'?'Aktiv':'Geplant'} · ${esc(a.rhythmus)} · zuletzt ${dt(a.letzter_lauf)} · ${esc(a.ergebnis)}</p>
+  if(t==='a'){const a=D.agenten.find(x=>x.name===k)||{};const offen=objs().flatMap(o=>o.aufgaben.map(x=>({...x,objekt:o.id}))).filter(x=>x.agent===a.vorname&&fit(x));
+    return `<div class="eyebrow">${esc(a.name)} · ${esc(a.rolle)}</div><h3>${esc(a.vorname)}</h3><p class="lead">${a.status==='aktiv'?'Aktiv':'Geplant'} · ${esc(a.rhythmus)} · zuletzt ${dt(a.letzter_lauf)} · ${esc(a.ergebnis)}</p>
     <div class="eyebrow" style="margin-top:6px">Routineaufgaben</div><ul class="steps">${a.aufgaben.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <div class="eyebrow" style="margin:16px 0 4px">Offene Vorgänge</div>${rows(offen.map(x=>({...x,datum:x.faellig})))}`}
   const E=D.ergebnisse[k],L=(E.eintraege||[]).filter(fit);

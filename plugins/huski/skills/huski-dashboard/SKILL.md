@@ -18,18 +18,24 @@ Das Beispiel in `templates/dashboard.html` ist die verbindliche Referenz. Kurzfo
   `aufgaben[]` (`titel`, `faellig`, `status` offen|wartet|erledigt, `prioritaet` hoch|normal, optional `mieter`, `agent`),
   `fristen[]` (`titel`, `datum`, optional `mieter`), `neue_belege`
 - `quellen[]`: `name`, `art` (mail|ordner|bank|kalender), `status` **aktiv|ausstehend**, `info`
-- `agenten[]`: `name`, `rolle`, `aufgaben[]` (2–3 Routinesätze), `rhythmus`, `status` aktiv|geplant|bereit, `letzter_lauf`, `ergebnis`, `quellen[]` (Namen), `liefert[]` (Ergebnis-Schlüssel)
+- `agenten[]`: `vorname` (nordischer Vorname, z. B. Ole, Ingrid, Knut, Frida, Halvor, Maja, Rune, Solveig), `name` (Funktion, z. B. Postbote), `zuletzt` (lesbar, z. B. „vor 12 Min.“), `rolle`, `aufgaben[]` (2–3 Routinesätze), `rhythmus`, `status` aktiv|geplant|bereit, `letzter_lauf`, `ergebnis`, `quellen[]` (Namen), `liefert[]` (Ergebnis-Schlüssel)
+- `bilanz`: `zeitraum`, `dokumente`, `buchungen`, `entwuerfe`, `minuten_gespart` (vorsichtig geschätzt: ca. 3 Min. je Dokument, 2 je Buchung, 10 je Entwurf; nie übertreiben)
+- `protokoll[]`: die letzten 5–10 echten Aktionen: `zeit`, `agent` (Vorname), `objekt`, optional `mieter`, `text` (ein Satz, was getan wurde)
 - `ergebnisse{}` mit festen Schlüsseln `entwuerfe`, `belege`, `monat`, `instand`, `nk`, `anlagev`; je `name` (mit Zeitraum, z. B. „Belege Dezember“), `unter`, `eintraege[]` mit `objekt`, optional `mieter`, und den Feldern aus dem Beispiel (z. B. `betrag`/`kostenart` bei Belegen, `kosten`/`voraus` bei Nebenkosten, `einnahmen`/`posten` bei Anlage V)
 
 Regeln: Jeder Eintrag trägt `objekt` (und `mieter`, wenn er einen Mietvertrag betrifft), damit die Auswahl filtern kann. Keine Konto-, Ausweis- oder Steuernummern. Beträge als Zahl in Euro.
 
 ## Was die Vorlage zeigt
 1. **Kopf** im True-Nordic-Stil (Nordlicht-Himmel, Berge, Logo, HusKI): Begrüßung, Kurzlage, Auswahl **Alle Objekte → Objekt → Mietvertrag**, Mieteingang des Monats
-2. **So arbeitet HusKI für dich:** animierter Fluss **Quellen** (aktiv grün / ausstehend mit roter Laterne) → **Agenten** (Name, Rolle, Routine, Status) → **Ergebnisse** (Name, Anzahl). Antippen hebt Verbindungen hervor und öffnet den Aufriss
-3. **Aufriss:** feine Aufschlüsselung des angetippten Elements (z. B. Belege nach Kostenart, Nebenkosten je Mieter mit Nachzahlung/Guthaben, Anlage V je Objekt, Routineaufgaben eines Agenten)
-4. **Auf einen Blick:** offene Punkte, Fristen 60 Tage, Rückstand, neue Belege – gefiltert nach Auswahl
-5. **Deine Objekte** bzw. **Mietverträge** bzw. **Mietvertrag** (je nach Auswahlebene)
-6. **Offene Punkte** und **Mieteingänge**
+2. **Monatsbilanz** (dunkles Band): was das Team diesen Monat erledigt hat und die geschätzte Zeitersparnis. Nur echte Zahlen aus `LOG.md`.
+3. **So arbeitet HusKI für dich:** animierter Fluss **Quellen** (aktiv grün / ausstehend mit roter Laterne) → **Agenten** (Name, Rolle, Routine, Status) → **Ergebnisse** (Name, Anzahl). Antippen hebt Verbindungen hervor und öffnet den Aufriss
+4. **Aufriss:** feine Aufschlüsselung des angetippten Elements (z. B. Belege nach Kostenart, Nebenkosten je Mieter mit Nachzahlung/Guthaben, Anlage V je Objekt, Routineaufgaben eines Agenten)
+5. **Gerade passiert:** Live-Protokoll der letzten Aktionen mit Agent und Zeit
+6. **Auf einen Blick:** offene Punkte, Fristen 60 Tage, Rückstand, neue Belege – gefiltert nach Auswahl
+7. **Deine Objekte** bzw. **Mietverträge** bzw. **Mietvertrag** (je nach Auswahlebene)
+8. **Offene Punkte** und **Mieteingänge**
 
 ## Gestaltung
 Corporate Design von True Nordic (wie truenordic.de): Schrift Schibsted Grotesk, Tinte `#0C1029`, Nordlicht-Mint `#04D9A6` / `#00876A`, Linien `#E2E7ED`, Flächen `#EEF4F7`, Himmelsverlauf mit Mint, Violett und Blau. Nicht abändern; Änderungen am Design nur im Plugin-Repository.
+
+Grundsatz: nordisch ehrlich. Nur zeigen, was wirklich passiert ist; keine erfundenen Aktivitäten, keine Agenten ohne echte Aufgabe.
