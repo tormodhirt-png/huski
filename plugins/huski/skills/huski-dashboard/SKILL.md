@@ -1,54 +1,35 @@
 ---
 name: huski-dashboard
-description: Erstellt und aktualisiert das HusKI-Dashboard eines Vermieters – immer im gleichen Aufbau mit Quellen, Agenten, Ergebnissen, To-dos und Fristen, Zahlungseingängen und Mieterübersicht. Verwenden bei „Dashboard“, „Wie steht es?“, „Übersicht“ und am Ende jeder HusKI-Aufgabe.
+description: Erstellt und aktualisiert das HusKI-Dashboard eines Vermieters – ein Dashboard für alle Objekte, im Corporate Design von True Nordic, mit Auswahl nach Objekt und Mietvertrag, animiertem Fluss Quellen → Agenten → Ergebnisse und Aufriss je Ergebnis. Verwenden bei „Dashboard“, „Wie steht es?“, „Übersicht“ und am Ende jeder HusKI-Aufgabe.
 ---
 
 # HusKI-Dashboard
 
-Das Dashboard sieht bei jedem Vermieter **gleich aus**. Inhalt und Darstellung sind getrennt:
-- **Daten:** `00_Steuerung/dashboard.json`. Jede HusKI-Aufgabe aktualisiert sie, siehe Grundregeln, Abschnitt 5.
-- **Darstellung:** wenn der HusKI-Dienst verbunden ist, dessen Dashboard-Ansicht. Sonst eine Seite nach der festen Vorlage unten, als Artefakt oder HTML-Datei.
+Das Dashboard sieht bei jedem Vermieter **gleich aus** und zeigt **alle Objekte** in einer Ansicht. Inhalt und Darstellung sind getrennt:
+- **Daten:** `HusKI/dashboard.json` (eine Datei für alle Objekte, im Wurzelordner der Ablage). Jede HusKI-Aufgabe aktualisiert sie, siehe Grundregeln, Abschnitt 5.
+- **Darstellung:** die feste Vorlage `templates/dashboard.html` aus diesem Plugin. **Nur den JSON-Inhalt im Block `<script id="data">` ersetzen**, nichts an Aufbau, CSS oder Skript ändern. Ergebnis als `HusKI/dashboard.html` speichern und als Seite (Artefakt) anzeigen. Wenn der HusKI-Dienst verbunden ist, stattdessen dessen Dashboard-Ansicht.
 
 ## Datenmodell `dashboard.json`
-```json
-{
-  "stand": "JJJJ-MM-TT",
-  "objekt": {"kurzname": "", "adresse": "", "nutzung": "Wohnen|Gewerbe|gemischt", "einheiten": 0},
-  "quellen": [
-    {"name": "Posteingang (Outlook)", "status": "verbunden|fehlt|Fehler", "zuletzt": "JJJJ-MM-TT", "neu": 0}
-  ],
-  "agenten": [
-    {"name": "Mieteingangs-Check", "rhythmus": "monatlich am 6.", "letzter_lauf": "JJJJ-MM-TT", "ergebnis": "ok|Hinweis|Fehler", "naechster_lauf": "JJJJ-MM-TT"}
-  ],
-  "ergebnisse": [
-    {"datum": "JJJJ-MM-TT", "art": "Entwurf|Abrechnung|Buchung|Bericht", "titel": "", "datei": "", "status": "Entwurf|freigegeben|versendet"}
-  ],
-  "aufgaben": [
-    {"titel": "", "faellig": "JJJJ-MM-TT", "status": "offen|wartet|erledigt", "prioritaet": "hoch|normal", "mieter": ""}
-  ],
-  "zahlungen": {
-    "monat": "JJJJ-MM",
-    "soll": 0.0, "ist": 0.0, "rueckstand": 0.0,
-    "je_mieter": [{"mieter": "", "soll": 0.0, "ist": 0.0, "status": "bezahlt|teilweise|offen", "kaution": 0.0}]
-  },
-  "mieter": [
-    {"name": "", "einheit": "", "nutzung": "", "beginn": "JJJJ-MM-TT", "ende": "JJJJ-MM-TT|unbefristet", "kuendigungsfrist": "", "miete_netto": 0.0, "nk_vorauszahlung": 0.0, "naechste_anpassung": "JJJJ-MM-TT"}
-  ],
-  "mietrecht": [{"datum": "JJJJ-MM-TT", "thema": "", "betrifft": "Wohnen|Gewerbe|beide", "quelle": ""}]
-}
-```
-Keine Konto-, Ausweis- oder Steuernummern im Dashboard.
+Das Beispiel in `templates/dashboard.html` ist die verbindliche Referenz. Kurzform:
+- `stand`, `vermieter` (Vorname für die Begrüßung)
+- `objekte[]`: `id`, `kurzname`, `ort`, `nutzung` (Wohnen|Gewerbe|gemischt), `einheiten`,
+  `mieter[]` (`id`, `name`, `einheit`, `miete`, `nk`, `beginn`, `ende`, `naechste_anpassung`),
+  `zahlungen` (`monat`, `je_mieter[]`: `mieter`, `soll`, `ist`, `status` bezahlt|teilweise|offen),
+  `aufgaben[]` (`titel`, `faellig`, `status` offen|wartet|erledigt, `prioritaet` hoch|normal, optional `mieter`, `agent`),
+  `fristen[]` (`titel`, `datum`, optional `mieter`), `neue_belege`
+- `quellen[]`: `name`, `art` (mail|ordner|bank|kalender), `status` **aktiv|ausstehend**, `info`
+- `agenten[]`: `name`, `rolle`, `aufgaben[]` (2–3 Routinesätze), `rhythmus`, `status` aktiv|geplant|bereit, `letzter_lauf`, `ergebnis`, `quellen[]` (Namen), `liefert[]` (Ergebnis-Schlüssel)
+- `ergebnisse{}` mit festen Schlüsseln `entwuerfe`, `belege`, `monat`, `instand`, `nk`, `anlagev`; je `name` (mit Zeitraum, z. B. „Belege Dezember“), `unter`, `eintraege[]` mit `objekt`, optional `mieter`, und den Feldern aus dem Beispiel (z. B. `betrag`/`kostenart` bei Belegen, `kosten`/`voraus` bei Nebenkosten, `einnahmen`/`posten` bei Anlage V)
 
-## Feste Darstellung (Reihenfolge nicht ändern)
-1. **Kopfzeile:** „HusKI · [Kurzname]“, Stand, Ampel (grün = nichts offen, gelb = Fristen in 14 Tagen, rot = überfällig oder Rückstand)
-2. **Fluss:** drei Spalten **Quellen → Agenten → Ergebnisse** mit Statuspunkten
-3. **To-dos:** Anzahl offen / überfällig / diese Woche, darunter die Liste nach Fälligkeit
-4. **Zahlungseingänge:** Soll, Ist, Rückstand des Monats, Balken je Mieter, Kautionen
-5. **Mieter:** Karte je Mieter mit Einheit, Laufzeit, Kündigungsfrist, Miete, nächster Anpassung. Antippen öffnet den Verlauf aus `LOG.md`.
-6. **Mietrecht aktuell:** die letzten Hinweise mit Quelle
+Regeln: Jeder Eintrag trägt `objekt` (und `mieter`, wenn er einen Mietvertrag betrifft), damit die Auswahl filtern kann. Keine Konto-, Ausweis- oder Steuernummern. Beträge als Zahl in Euro.
 
-## Gestaltung (Marke HusKI)
-- Farben: Nachtblau `#1B2A41` (Text, Kopf), Eisblau `#DCE8F2` (Flächen), Polarweiß `#FFFFFF`, Akzent Nordlicht-Grün `#2BB673`, Warnung Bernstein `#F2A541`, Alarm `#D64545`
-- Schrift: eine ruhige serifenlose Schrift, große Zahlen, viel Weißraum
-- Logo-Text „HusKI“ mit betontem „KI“. Ruhig, klar, nordisch, keine verspielten Effekte
-- Auf dem Handy einspaltig in derselben Reihenfolge
+## Was die Vorlage zeigt
+1. **Kopf** im True-Nordic-Stil (Nordlicht-Himmel, Berge, Logo, HusKI): Begrüßung, Kurzlage, Auswahl **Alle Objekte → Objekt → Mietvertrag**, Mieteingang des Monats
+2. **So arbeitet HusKI für dich:** animierter Fluss **Quellen** (aktiv grün / ausstehend mit roter Laterne) → **Agenten** (Name, Rolle, Routine, Status) → **Ergebnisse** (Name, Anzahl). Antippen hebt Verbindungen hervor und öffnet den Aufriss
+3. **Aufriss:** feine Aufschlüsselung des angetippten Elements (z. B. Belege nach Kostenart, Nebenkosten je Mieter mit Nachzahlung/Guthaben, Anlage V je Objekt, Routineaufgaben eines Agenten)
+4. **Auf einen Blick:** offene Punkte, Fristen 60 Tage, Rückstand, neue Belege – gefiltert nach Auswahl
+5. **Deine Objekte** bzw. **Mietverträge** bzw. **Mietvertrag** (je nach Auswahlebene)
+6. **Offene Punkte** und **Mieteingänge**
+
+## Gestaltung
+Corporate Design von True Nordic (wie truenordic.de): Schrift Schibsted Grotesk, Tinte `#0C1029`, Nordlicht-Mint `#04D9A6` / `#00876A`, Linien `#E2E7ED`, Flächen `#EEF4F7`, Himmelsverlauf mit Mint, Violett und Blau. Nicht abändern; Änderungen am Design nur im Plugin-Repository.

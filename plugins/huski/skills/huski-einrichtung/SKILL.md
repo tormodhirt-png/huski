@@ -66,7 +66,7 @@ Erkläre vorher in zwei Sätzen den Nutzen: Jede Unterlage hat einen festen Plat
 HusKI/[Kurzname]/
 ├── _Eingang/        ← neue Belege, Scans, Fotos
 ├── _Klärung/        ← unsichere Belege
-├── 00_Steuerung/    ← OBJEKTAKTE.md, FRISTEN.md, LOG.md, OFFENE_PUNKTE.md, dashboard.json
+├── 00_Steuerung/    ← OBJEKTAKTE.md, FRISTEN.md, LOG.md, OFFENE_PUNKTE.md
 ├── 01_Objekt/       ← Grundbuch, Kaufvertrag, Pläne, Grundrisse, Versicherungen, Bescheide
 ├── 02_Mieter/[Mieter]/  ← Vertrag, Kaution, Korrespondenz, Protokolle
 ├── 03_Finanzierung/
@@ -82,16 +82,22 @@ Bitte um: Mietverträge mit Nachträgen, Darlehensverträge, Grundsteuerbescheid
 Fülle daraus `OBJEKTAKTE.md`, `FRISTEN.md` und die Mieterordner. Alles Unsichere kommt nach `OFFENE_PUNKTE.md`.
 **Lies dem Vermieter die wichtigsten Eckdaten je Mieter vor und lass sie bestätigen.** Ein Fehler hier wirkt in allen späteren Schritten nach.
 
-## Schritt 7: Automatische Aufgaben (Nice-to-have) (nur nach Zustimmung)
-Erkläre zuerst die Idee: Diese Aufgaben laufen von selbst im Hintergrund und melden sich nur, wenn etwas zu tun ist – so musst du nicht an alles selbst denken. Stell jede Aufgabe mit ihrem Nutzen in einem Satz vor. Schlag vor und leg nach einem „Ja“ je Aufgabe an (Zeitzone Europe/Berlin, Uhrzeit nicht zur vollen Stunde):
-- **Fristen-Radar:** montags morgens, meldet die Fristen der nächsten 30 Tage
-- **Mieteingangs-Check:** monatlich am 6., Soll-Ist je Mieter, Entwurf einer Zahlungserinnerung bei Rückstand
-- **Posteingang:** täglich, liest neue Mails und Belege und ordnet sie zu (Skill `posteingang`). **Erst nach 2–4 Wochen Probebetrieb einschalten**, bis dahin als Erinnerung in `FRISTEN.md`.
-- **Monatsabschluss:** monatlich am 8.
-- **Finanzierungs-Check:** vierteljährlich
-- **Start Nebenkostenabrechnung:** jährlich am 1. März
+## Schritt 7: Dein HusKI-Team einschalten
+Erkläre zuerst die Idee: „Ab jetzt arbeitet ein kleines Team für dich im Hintergrund. Jeder Agent hat eine feste Aufgabe und meldet sich nur, wenn etwas zu tun ist.“ Stell das Team in einem Atemzug vor, je ein Satz mit Nutzen, und frag **einmal** für das ganze Team („Soll ich das Team einschalten?“). Einzelne Agenten kann er abwählen. Zeitzone Europe/Berlin, Uhrzeit nicht zur vollen Stunde.
 
-Jede Aufgabe bekommt einen vollständigen Auftragstext (Objekt, Ablagepfad, Skill-Name), weil sie ohne Erinnerung an diesen Chat startet. Sie meldet sich nur, wenn etwas zu tun ist. Sag dem Vermieter, ob sie mit oder ohne Rückfrage läuft und ob der Computer dafür an sein muss.
+| Agent | Rolle | Routine |
+|---|---|---|
+| **Postbote** | Posteingang | täglich: neue Mails, Scans, Fotos lesen und zuordnen (Skill `posteingang`). Startet im **Probebetrieb**: er sortiert vor und meldet, verschiebt aber erst nach 2–4 Wochen selbstständig |
+| **Buchhalter** | Belege & Monatsabschluss | laufend Belege erfassen; am 8. Monatsabschluss (Skills `belegerfassung`, `monatsabschluss`) |
+| **Kassenwart** | Mieteingänge | am 6.: Soll/Ist je Mieter, Entwurf einer Zahlungserinnerung bei Rückstand |
+| **Fristenwächter** | Fristen & Verträge | montags: Fristen der nächsten 30 Tage, Index-/Staffelanpassung, Zinsbindung |
+| **Hausmeister** | Instandhaltung | bei Meldung und monatlich: Schäden, Wartungen, Prüftermine (Skill `instandhaltung`) |
+| **Mieterbetreuer** | Korrespondenz | bei Mieterpost: Antwortentwurf (Skill `mieter-korrespondenz`), nie ohne Freigabe |
+| **Steuerfuchs** | Jahresabschluss | ab 1. März: Nebenkostenabrechnung und Anlage V (Skills `nebenkostenabrechnung`, `jahresabschluss-steuer`) |
+| **Rechtsblick** | Mietrecht | monatlich: Neuerungen im Mietrecht (Skill `mietrecht-aktuell`) |
+
+Ziel: Nach der Einrichtung stehen im Dashboard **aktive Agenten**, nicht „kein Agent aktiv“. Saisonale Agenten (Steuerfuchs) stehen auf „geplant“ mit Startdatum.
+Jede geplante Aufgabe bekommt einen vollständigen Auftragstext (alle Objekte, Ablagepfade, Skill-Name, Agentenname), weil sie ohne Erinnerung an diesen Chat startet, und aktualisiert am Ende `HusKI/dashboard.json` (Agent: `letzter_lauf`, `ergebnis`). Sag dem Vermieter, ob sie mit oder ohne Rückfrage laufen und ob der Computer dafür an sein muss. Sind geplante Aufgaben nicht verfügbar, trag die Agenten trotzdem ins Dashboard ein (Status „bereit“) und erkläre, dass sie auf Zuruf laufen („HusKI, Posteingang prüfen“).
 
 ## Schritt 8: Checkliste – was wir heute erreicht haben
 Bevor es ins Dashboard geht, zeig dem Vermieter eine Abschluss-Checkliste. Ton: anerkennend („Schau mal, das haben wir heute zusammen geschafft.“).
@@ -101,7 +107,7 @@ Bevor es ins Dashboard geht, zeig dem Vermieter eine Abschluss-Checkliste. Ton: 
 - Offene Punkte nach `OFFENE_PUNKTE.md` schreiben, die Checkliste in `LOG.md` festhalten.
 
 ## Schritt 9: Ins Dashboard
-Erzeuge `dashboard.json` nach Skill `huski-dashboard` und zeige das HusKI-Dashboard an. Erkläre in zwei Sätzen, was er dort sieht und wo die offenen Nice-to-haves auftauchen.
+Erzeuge bzw. ergänze `HusKI/dashboard.json` (ein Dashboard für **alle** Objekte des Vermieters; ein neues Objekt wird hinzugefügt, nicht ersetzt) und zeige das HusKI-Dashboard nach Skill `huski-dashboard` an. Erkläre in zwei Sätzen: oben die Auswahl für Objekt und Mietvertrag, darunter der Fluss von deinen Quellen über dein Team zu den Ergebnissen – antippen zeigt Details. Offene Nice-to-haves erscheinen als „ausstehende“ Quellen.
 
 ## Abschluss
 - Erster LOG-Eintrag „Einrichtung abgeschlossen“

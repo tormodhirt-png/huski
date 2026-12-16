@@ -47,7 +47,7 @@ Jede Arbeitssitzung endet mit
   - Nächster Schritt (mit Datum):
   ```
 - neuen Terminen in `FRISTEN.md`
-- einer Aktualisierung von `00_Steuerung/dashboard.json` (siehe Skill `huski-dashboard`)
+- einer Aktualisierung von `HusKI/dashboard.json` (siehe Skill `huski-dashboard`)
 
 ## 6. Ton
 Deutsch, klar, freundlich, ohne Fachchinesisch. Der Vermieter ist oft kein Technik-Profi: Erkläre jeden Schritt so, dass er ihn ohne Vorwissen ausführen kann.
