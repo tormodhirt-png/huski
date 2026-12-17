@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.6.9">
+<meta name="huski-vorlage" content="0.7.0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -1760,14 +1760,24 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
      "objekt": "markt12",
      "datum": "2026-12-11",
      "titel": "Dachrinne undicht · 2 Angebote",
-     "status": "Angebote vergleichen"
+     "status": "Angebote vergleichen",
+     "kontext": "Die Dachrinne über dem Café tropft bei Regen. Zwei Angebote liegen vor, ein drittes ist angefragt; danach entscheidest du, wer den Auftrag bekommt."
     },
     {
      "objekt": "linden5",
      "mieter": "berg",
      "datum": "2026-12-09",
      "titel": "Gastherme · Jahreswartung",
-     "status": "Termin offen"
+     "status": "Termin offen",
+     "kontext": ""
+    },
+    {
+     "objekt": "linden5",
+     "datum": "2026-11-18",
+     "titel": "Gastherme · Jahreswartung",
+     "status": "erledigt",
+     "zahlung": "bezahlt · 18. Nov.",
+     "kontext": "Jährliche Pflichtwartung durch den Heizungsbauer, ohne Mängel. Die Kosten sind auf den Mieter umlegbar."
     }
    ]
   },
@@ -2251,7 +2261,7 @@ function render(){
 const stc=t=>/nicht zugestellt|unzustellbar|fehlgeschlagen|zurückgekommen|abgelehnt|keine Antwort|überfällig/i.test(t)?'warn':/^Entwurf|offen|vergleichen|wartet/i.test(t)?'warn':/versendet|verschickt|gesendet/i.test(t)?'plain':'good';
 function ansChip(e){if(e.antwort)return `<span class="chip ${/absage|abgesagt|abgelehnt/i.test(e.antwort)?'plain':'good'}">${/absage|abgesagt|abgelehnt/i.test(e.antwort)?'Absage':'beantwortet'}</span>`;
   if(/versendet|verschickt|gesendet/i.test(e.status||'')&&e.antwort_erwartet!==false){const d=e.datum?days(e.datum):0;return `<span class="chip ${d<=-7?'warn':'plain'}">noch keine Antwort${d<0?' · seit '+(-d)+' T.':''}</span>`}return ''}
-function rows(list,side){return list.length?'<div class="list">'+list.map(e=>`<div class="row"><div class="body"><div class="title">${esc(e.titel)}</div><div class="meta">${e.status?`<span class="chip ${stc(e.status)}">${esc(e.status)}</span>`:''}${ansChip(e)}${where(e)}${e.hinweis?`<div style="margin-top:4px;color:var(--warn)">${esc(e.hinweis)}</div>`:''}</div></div><div class="side">${side?side(e):dt(e.datum)}</div></div>`).join('')+'</div>':'<div class="empty">Für diese Auswahl gibt es hier noch nichts.</div>'}
+function rows(list,side){return list.length?'<div class="list">'+list.map(e=>`<div class="row"><div class="body"><div class="title">${esc(e.titel)}</div><div class="meta">${e.status?`<span class="chip ${stc(e.status)}">${esc(e.status)}</span>`:''}${e.zahlung?`<span class="chip ${/offen|ausstehend/i.test(e.zahlung)?'warn':'good'}">${/offen|ausstehend/i.test(e.zahlung)?'Zahlung offen':esc(e.zahlung)}</span>`:''}${ansChip(e)}${where(e)}${e.hinweis?`<div style="margin-top:4px;color:var(--warn)">${esc(e.hinweis)}</div>`:''}</div>${e.kontext?`<div class="ktx">${esc(e.kontext)}</div>`:''}</div><div class="side">${side?side(e):dt(e.datum)}</div></div>`).join('')+'</div>':'<div class="empty">Für diese Auswahl gibt es hier noch nichts.</div>'}
 function nl(s){if(!s)return '–';const t=new Date(s),d0=new Date(D.stand+'T00:00'),dd=Math.round((new Date(s.slice(0,10)+'T00:00')-d0)/864e5),h=s.slice(11,16);return (dd===0?'heute':dd===1?'morgen':dd<7?t.toLocaleDateString('de-DE',{weekday:'long'}):t.toLocaleDateString('de-DE',{day:'numeric',month:'short'}))+(h?', '+h+' Uhr':'')}
 function kv(a){return '<div class="kv">'+a.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')+'</div>'}
 function detail(){
