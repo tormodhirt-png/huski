@@ -209,6 +209,22 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .ob:hover{border-color:var(--fjord)}.ob.pri{background:var(--fjord);border-color:var(--fjord);color:#fff}
 .chip.good{background:var(--good-soft);color:var(--good)}
 .big em.off{font-style:normal;color:var(--crit);font-weight:600}.big .lz{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.tasks{padding:4px 16px}.tk{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.tasks .tk:first-child{border-top:0}
+.cb{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b8c3cc;background:var(--surface);display:grid;place-items:center;padding:0;text-decoration:none;color:#fff;font-size:12px;font-weight:700;transition:.15s}
+.cb:hover{border-color:var(--fjord);background:var(--fjord-soft)}.cb.on{background:var(--fjord);border-color:var(--fjord)}
+.tt{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;color:inherit;text-decoration:none;cursor:pointer}
+.tt span{display:block;font-weight:500;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tt small{display:block;color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt:hover span{color:var(--fjord)}
+.due{flex:none;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}.due.crit{color:var(--crit)}.due.warn{color:var(--warn)}.due.good{color:var(--good)}
+.tk.done .tt span{text-decoration:line-through;color:var(--faint)}
+.more{align-self:flex-start;border:0;background:none;color:var(--fjord);font-weight:600;font-size:13.5px;padding:2px 0}
+#opm{display:none}#opm.on{display:block;position:fixed;inset:0;z-index:60}
+.opbg{position:absolute;inset:0;background:rgba(12,16,41,.38);backdrop-filter:blur(2px)}
+.opwin{position:absolute;right:0;top:0;bottom:0;width:min(520px,100%);background:var(--paper);padding:28px 24px 32px;overflow:auto;box-shadow:-20px 0 60px -20px rgba(12,16,41,.4)}
+.opwin h3{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.02em;margin:8px 0 14px;line-height:1.15}
+.opwin .tasks{background:var(--surface);border-radius:14px}
+.opx{position:absolute;top:14px;right:16px;border:0;background:var(--surface);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;box-shadow:var(--shadow)}
+.opwin .opd{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -1184,34 +1200,43 @@ function setMark(k,v){try{const m=marks();if(v)m[k]=D.stand;else delete m[k];loc
 function isDone(k){const m=marks();return m[k]&&m[k]===D.stand}
 const OPEN=new Set();
 const cl=q=>'https://claude.ai/new?q='+encodeURIComponent(q);
+const prio=x=>(isDone(x.k)?9:0)+(days(x.d)<0?0:x.c==='warn'?1:x.l==='Frist'&&days(x.d)<=14?1:2)+days(x.d)/10000;
+function opBtns(x){const obn=x.o&&O(x.o)?O(x.o).kurzname:'',ref=`„${x.t}“${obn?' ('+obn+')':''}`;return isDone(x.k)
+  ?`<button class="ob" data-undo="${esc(x.k)}">Rückgängig</button><span class="mut">HusKI trägt es beim nächsten Speichern ein.</span>`
+  :`<a class="ob pri" data-done="${esc(x.k)}" target="_blank" rel="noopener" href="${cl('HusKI: Offener Punkt erledigt – '+ref+'. Bitte in der Ablage als erledigt markieren, ins Logbuch eintragen und das Dashboard neu veröffentlichen.')}">✓ Erledigt</a><a class="ob" target="_blank" rel="noopener" href="${cl('HusKI: Offenen Punkt '+ref+' bitte verschieben. Frag mich, auf wann.')}">Später</a><a class="ob" target="_blank" rel="noopener" href="${cl('HusKI: Erklär mir den offenen Punkt '+ref+' und was ich jetzt tun soll.')}">Mit HusKI besprechen</a>`}
 function opRow(x){
-  const done=isDone(x.k),open=OPEN.has(x.k),obn=x.o&&O(x.o)?O(x.o).kurzname:'';
-  if(x.fb)return `<a href="${FBURL}" target="_blank" rel="noopener" class="row"><div class="body"><div class="title">${esc(x.t)} <b style="color:var(--fjord)">→ starten</b></div><div class="meta"><span class="chip ${x.c}">${x.l}</span></div></div><div class="side">${dt(x.d)}</div></a>`;
-  const meta=`<span class="chip ${done?'good':x.c}">${done?'abgehakt':x.l}</span>${x.z!=='ich'?`<span class="chip plain">${esc(ZL[x.z]||x.z)}</span>`:''}${x.w}${x.ag?' · bei '+esc(x.ag):''}${x.rem?' · <b style="color:var(--fjord)">Erinnerung entworfen</b>':''}`;
+  const done=isDone(x.k),obn=x.o&&O(x.o)?O(x.o).kurzname:'';
+  if(x.fb)return `<div class="tk"><a class="cb" href="${FBURL}" target="_blank" rel="noopener" title="Feedback starten"></a><a class="tt" href="${FBURL}" target="_blank" rel="noopener"><span>${esc(x.t)}</span><small>Testphase · ${dt(x.d)}</small></a></div>`;
   const ref=`„${x.t}“${obn?' ('+obn+')':''}`;
-  const q=x.q?`${esc(x.q.art)}: ${esc(x.q.titel)}${x.q.datum?' · '+dt(x.q.datum):''}`:'';
-  const det=open?`<div class="opd">
-    ${x.be?`<div><b>Worum es geht</b><p>${esc(x.be)}</p></div>`:`<div><b>Worum es geht</b><p class="mut">HusKI ergänzt die Erklärung beim nächsten Lauf. Du kannst auch direkt fragen.</p></div>`}
+  const due=done?'erledigt':days(x.d)<0?'überfällig':days(x.d)===0?'heute':'in '+days(x.d)+' T.';
+  return `<div class="tk${done?' done':''}">${done?`<button class="cb on" data-undo="${esc(x.k)}" title="Rückgängig">✓</button>`:`<a class="cb" data-done="${esc(x.k)}" target="_blank" rel="noopener" title="Als erledigt markieren" href="${cl('HusKI: Offener Punkt erledigt – '+ref+'. Bitte in der Ablage als erledigt markieren, ins Logbuch eintragen und das Dashboard neu veröffentlichen.')}"></a>`}<button class="tt" data-op="${esc(x.k)}"><span>${esc(x.t)}</span><small>${obn?esc(obn)+' · ':''}${x.z!=='ich'?esc(ZL[x.z]||x.z)+' · ':''}${esc(x.l)}</small></button><span class="due ${done?'good':days(x.d)<0?'crit':x.c}">${due}</span></div>`;
+}
+let OPALL=[];
+function opList(OP){
+  OPALL=OP;const act=OP.filter(x=>!isDone(x.k)).sort((a,b)=>prio(a)-prio(b)),dn=OP.filter(x=>isDone(x.k));
+  const top=act.slice(0,5),rest=act.length-top.length;
+  return `<div class="card tasks">${top.length?top.map(opRow).join(''):'<div class="empty">Nichts offen. Schön.</div>'}${dn.map(opRow).join('')}</div>${act.length?`<button class="more" data-all="1">${rest>0?`Alle ${act.length} offenen Punkte anzeigen`:'Alle offenen Punkte im Überblick'} →</button>`:''}`;
+}
+function opModal(html){let m=document.getElementById('opm');if(!m){m=document.createElement('div');m.id='opm';document.body.appendChild(m)}m.innerHTML=`<div class="opbg" data-close="1"></div><div class="opwin" role="dialog" aria-modal="true"><button class="opx" data-close="1" aria-label="Schließen">×</button>${html}</div>`;m.className='on';document.body.style.overflow='hidden'}
+function opClose(){const m=document.getElementById('opm');if(m){m.className='';m.innerHTML=''}document.body.style.overflow=''}
+function opDetail(k){const x=OPALL.find(y=>y.k===k);if(!x)return;const obn=x.o&&O(x.o)?O(x.o).kurzname:'';const q=x.q?`${esc(x.q.art)}: ${esc(x.q.titel)}${x.q.datum?' · '+dt(x.q.datum):''}`:'';
+  opModal(`<div class="eyebrow">${esc(x.l)}${obn?' · '+esc(obn):''}</div><h3>${esc(x.t)}</h3><div class="opd">
+    <div><b>Worum es geht</b><p>${x.be?esc(x.be):'<span class="mut">HusKI ergänzt die Erklärung beim nächsten Lauf.</span>'}</p></div>
     ${x.wa?`<div><b>Warum es wichtig ist</b><p>${esc(x.wa)}</p></div>`:''}
     ${q?`<div><b>Woher es kommt</b><p>${q}</p></div>`:''}
     ${x.ns?`<div><b>Nächster Schritt</b><p>${esc(x.ns)}</p></div>`:''}
-    <div><b>Zuständig · Fällig</b><p>${esc(ZL[x.z]||x.z)} · ${dt(x.d)} (${days(x.d)<0?'überfällig':'in '+days(x.d)+' Tagen'})</p></div>
-    <div class="opb">${done
-      ?`<button class="ob" data-undo="${esc(x.k)}">Rückgängig</button><span class="mut">HusKI trägt es beim nächsten Speichern ein.</span>`
-      :`<a class="ob pri" data-done="${esc(x.k)}" target="_blank" rel="noopener" href="${cl('HusKI: Offener Punkt erledigt – '+ref+'. Bitte in der Ablage als erledigt markieren, ins Logbuch eintragen und das Dashboard neu veröffentlichen.')}">✓ Erledigt</a><a class="ob" target="_blank" rel="noopener" href="${cl('HusKI: Offenen Punkt '+ref+' bitte verschieben. Frag mich, auf wann.')}">Später</a><a class="ob" target="_blank" rel="noopener" href="${cl('HusKI: Erklär mir den offenen Punkt '+ref+' und was ich jetzt tun soll.')}">Mit HusKI besprechen</a>`}</div>
-  </div>`:'';
-  return `<div class="row op${done?' done':''}${open?' open':''}" data-op="${esc(x.k)}"><div class="body"><div class="title">${esc(x.t)}<span class="chev">${open?'▴':'▾'}</span></div><div class="meta">${meta}</div>${det}</div><div class="side">${dt(x.d)}<br>${done?'<span style="color:var(--good)">erledigt</span>':days(x.d)<0?'<span style="color:var(--crit)">überfällig</span>':'in '+days(x.d)+' T.'}</div></div>`;
-}
-function opList(OP){
-  const act=OP.filter(x=>!isDone(x.k)),dn=OP.filter(x=>isDone(x.k));
-  const grp=[['ich','Bei dir'],['andere','Wartet auf andere']].map(([g,l])=>{const xs=act.filter(x=>(x.z==='ich')===(g==='ich'));return xs.length?`<div class="eyebrow" style="margin-top:4px">${l} · ${xs.length}</div><div class="list">${xs.map(opRow).join('')}</div>`:''}).join('');
-  return (grp||'<div class="empty">Nichts offen. Schön.</div>')+(dn.length?`<div class="eyebrow" style="margin-top:4px">Gerade abgehakt · ${dn.length}</div><div class="list">${dn.map(opRow).join('')}</div>`:'');
-}
+    <div><b>Zuständig · Fällig</b><p>${esc(ZL[x.z]||x.z)}${x.ag?' · Agent: '+esc(x.ag):''} · ${dt(x.d)} (${days(x.d)<0?'überfällig':'in '+days(x.d)+' Tagen'})</p></div>
+    <div class="opb">${opBtns(x)}</div></div>`)}
+function opAll(){const act=OPALL.filter(x=>!isDone(x.k)).sort((a,b)=>prio(a)-prio(b));
+  const g=[['ich','Bei dir'],['andere','Wartet auf andere']].map(([z,l])=>{const xs=act.filter(x=>(x.z==='ich')===(z==='ich'));return xs.length?`<div class="eyebrow" style="margin:14px 0 6px">${l} · ${xs.length}</div><div class="tasks">${xs.map(opRow).join('')}</div>`:''}).join('');
+  opModal(`<h3>Alle offenen Punkte</h3>${g||'<div class="empty">Nichts offen.</div>'}`)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')opClose()});
 document.addEventListener('click',e=>{
-  const d=e.target.closest('[data-done]');if(d){setMark(d.dataset.done,true);OPEN.delete(d.dataset.done);setTimeout(render,50);return}
-  const u=e.target.closest('[data-undo]');if(u){setMark(u.dataset.undo,false);render();return}
-  if(e.target.closest('.opd a,.opd button'))return;
-  const r=e.target.closest('.row.op');if(r){const k=r.dataset.op;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()}
+  if(e.target.closest('[data-close]')){opClose();return}
+  const d=e.target.closest('[data-done]');if(d){setMark(d.dataset.done,true);const inM=!!e.target.closest('#opm');setTimeout(()=>{render();if(inM){document.getElementById('opm')?.querySelector('h3')?.textContent==='Alle offenen Punkte'?opAll():opClose()}},50);return}
+  const u=e.target.closest('[data-undo]');if(u){setMark(u.dataset.undo,false);render();if(e.target.closest('#opm'))opClose();return}
+  if(e.target.closest('[data-all]')){opAll();return}
+  const r=e.target.closest('[data-op]');if(r){opDetail(r.dataset.op)}
 });
 function render(){
   const os=objs();
@@ -1281,7 +1306,7 @@ function render(){
         <div class="eyebrow">Letzte Versammlung · ${dt(O(obj).weg.letzte_versammlung)}</div><p class="lead" style="margin-top:6px">Protokoll liegt in <b>${esc(O(obj).weg.protokoll.split('/').slice(0,-1).join('/'))}</b>. Der Fristenwächter verfolgt jeden Beschluss bis zur Erledigung.</p>
         <table class="tb">${O(obj).weg.beschluesse.map(b=>{const late=b.status!=='erledigt'&&days(b.frist)<0;return `<tr><td>${esc(b.top)} · ${esc(b.titel)}<small>${b.zustaendig==='ich'?'deine Aufgabe':'Aufgabe der Verwaltung'} · Frist ${dt(b.frist)}</small></td><td><span class="chip ${b.status==='erledigt'?'good':late?'crit':''}">${b.status==='erledigt'?'erledigt':late?'überfällig':'offen'}</span></td></tr>`}).join('')}</table></div></section>`:''}
       ${obj!=='alle'&&mie==='alle'&&O(obj).beteiligte?`<section class="sec"><h2>Beteiligte</h2><div class="list">${O(obj).beteiligte.map(b=>`<div class="row"><span class="av" style="background:var(--panel);color:var(--ink)">${esc(b.name[0])}</span><div class="body"><div class="title">${esc(b.name)}</div><div class="meta"><span class="chip plain">${esc(b.rolle)}</span>${esc(b.zuletzt)}</div></div></div>`).join('')}</div></section>`:''}
-      <section class="sec" id="auf"><div class="sechead"><h2>Offene Punkte</h2><small>${OP.length} gesamt</small></div>
+      <section class="sec" id="auf"><div class="sechead"><h2>Dringend</h2><small>${OP.filter(x=>!isDone(x.k)).length} offen · Kreis antippen = erledigt</small></div>
         ${opList(OP)}
       </section>
       <section class="sec" id="pay"><div class="sechead"><h2>Mietkonto ${mon.slice(0,4)}</h2><small>Wirtschaftsjahr, kumuliert seit 1. Jan.</small></div><div class="card pay">${pays.map(p=>{const js=p.jahr_soll??p.soll,ji=p.jahr_ist??p.ist,sal=ji-js,lz=p.letzte_zahlung,cur=p.status==='bezahlt'?'bezahlt':p.status==='teilweise'?'teilweise bezahlt':'noch offen';return `<div class="r"><span>${esc(M(p.mieter).name)}<small>${obj==='alle'?esc(O(p.objekt).kurzname)+' · ':''}${lz?`Letzte Zahlung ${eur(lz.betrag)} am ${dt(lz.datum)} für ${MN(lz.fuer)}`:'Noch keine Zahlung erfasst'} · ${MN(mon)}: ${cur}</small></span><span style="text-align:right">${eur(ji)} / ${eur(js)}<small style="color:var(--${sal<0?'crit':'good'})">${sal<0?eur(-sal)+' Rückstand':'ausgeglichen'}</small></span><span class="bar"><i style="width:${js?Math.min(100,ji/js*100):0}%;background:var(--${sal<0?'crit':'good'})"></i></span></div>`}).join('')}</div></section>

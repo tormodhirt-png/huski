@@ -43,7 +43,7 @@ Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein k
 ## Mietkonto: kumuliert im laufenden Wirtschaftsjahr
 Die Hauptzahl im Dashboard ist das kumulierte Mietkonto des laufenden Wirtschaftsjahres (bei Vermietung = Kalenderjahr), nicht der Monat. Je Eintrag in `zahlungen.je_mieter` zusätzlich pflegen:
 - `jahr_soll`, `jahr_ist` – Soll- und Ist-Miete seit 1. Januar (aus Mietvertrag und Kontoauszügen)
-- `letzte_zahlung` – `{"datum": "JJJJ-MM-TT", "betrag": 980, "fuer": "JJJJ-MM"}`; `fuer` ist der Monat, für den die Zahlung gilt
+- `letzte_zahlung` – `{"datum": "JJJJ-MM-TT", "betrag": 980, "fuer": "JJJJ-MM"}`; `fuer` ist der Monat, für den die Zahlung gilt. Datum und Betrag immer aus den Kontoauszügen bzw. Umsätzen ablesen (Buchungstag, Verwendungszweck), nicht schätzen
 und auf Ebene `zahlungen`: `kumuliert_seit` (z. B. `2026-01-01`). `soll`, `ist` und `status` beziehen sich weiter auf den aktuellen Monat und erscheinen nur noch als Nebeninfo. Rückstände immer aus dem kumulierten Saldo ableiten, nicht aus dem laufenden Monat.
 
 ## Offene Punkte: immer erklärt, immer abhakbar
@@ -55,7 +55,7 @@ Jede Aufgabe, Frist und jeder WEG-Beschluss im Dashboard braucht neben Titel und
 - `naechster_schritt` – konkret, z. B. „Entwurf an die Verwaltung liegt bereit“
 Fehlt dir eine Angabe, formuliere sie aus Beleg, Mail oder Vertrag; erfinde nichts – schreibe dann ehrlich „Noch offen: …“.
 
-Im Dashboard klappt jeder Punkt auf und hat die Knöpfe **Erledigt**, **Später** und **Mit HusKI besprechen**. Sie öffnen Claude mit einem vorformulierten Satz („HusKI: Offener Punkt erledigt – „…“ (Objekt) …“). Kommt so ein Satz:
+Das Dashboard zeigt unter „Dringend“ nur die fünf wichtigsten Punkte als kurze Checkliste (überfällig zuerst, dann dringend, dann nach Datum); der Rest steht hinter „Alle offenen Punkte anzeigen“. Ein Kreis davor hakt ab, ein Klick auf den Titel öffnet die Erklärung in einem Seitenfenster mit den Knöpfen **Erledigt**, **Später** und **Mit HusKI besprechen**. Titel darum kurz halten (max. ca. 60 Zeichen), Details gehören in `beschreibung`. Sie öffnen Claude mit einem vorformulierten Satz („HusKI: Offener Punkt erledigt – „…“ (Objekt) …“). Kommt so ein Satz:
 1. Den Punkt in den Daten finden (Titel und Objekt), bei Unklarheit kurz nachfragen.
 2. `status` auf `erledigt` setzen, `erledigt_am` eintragen, LOG-Eintrag schreiben. Fragen, ob es einen Beleg dazu gibt, wenn das naheliegt (z. B. Rechnung des Handwerkers).
 3. Bei „Später“: nach dem neuen Datum fragen und `faellig` ändern.
