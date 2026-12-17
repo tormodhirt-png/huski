@@ -127,3 +127,9 @@ HusKI versendet nichts selbst. Statt „versendet“ immer „von dir versendet�
 Corporate Design von True Nordic (wie truenordic.de): Schrift Schibsted Grotesk, Tinte `#0C1029`, Nordlicht-Mint `#04D9A6` / `#00876A`, Linien `#E2E7ED`, Flächen `#EEF4F7`, Himmelsverlauf mit Mint, Violett und Blau. Nicht abändern; Änderungen am Design nur im Plugin-Repository.
 
 Grundsatz: nordisch ehrlich. Nur zeigen, was wirklich passiert ist; keine erfundenen Aktivitäten, keine Agenten ohne echte Aufgabe.
+
+
+## Auf einen Blick (ab 0.8.0)
+- Nur zwei Kacheln: **Offene Punkte** (öffnet die Gesamtliste) und **Offene Forderungen** (Summe aller nicht bezahlten `forderungen` im Mietkonto; darunter „Mieten: alle eingegangen“ oder der Mietrückstand im Jahr; Klick springt zum Forderungskasten im Mietkonto).
+- Darunter die Liste **Anstehende Termine**: die nächsten sechs Einträge aus `fristen` ab heute, mit Datum, „Termin“ oder „Frist“ und aufklappbaren Details (beschreibung, naechster_schritt, quelle). Echte Termine (Besichtigung, Versammlung, Wartung, Ablesung) mit `"art": "termin"` kennzeichnen.
+- Der Testphasen-Punkt „Feedback an True Nordic geben“ hat Details und einen Knopf „Feedback starten“.
