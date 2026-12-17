@@ -40,6 +40,21 @@ Regeln: **Jede Zahl im Dashboard muss sich auf das gewählte Objekt reduzieren l
 ## Frag HusKI
 Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein kleines Fenster mit Schnellfragen und einem Eingabefeld; ein Klick öffnet Claude mit der Frage und dem aktuellen Bezug (alle Objekte, ein Objekt oder ein Mietvertrag). Dort sprichst du per Sprachmodus weiter. (Echte Sprache direkt im Dashboard ist für den HusKI-Dienst vorgesehen.)
 
+## Offene Punkte: immer erklärt, immer abhakbar
+Jede Aufgabe, Frist und jeder WEG-Beschluss im Dashboard braucht neben Titel und Datum diese Felder – sonst ist der Punkt für den Vermieter wertlos:
+- `id` – stabil und eindeutig (z. B. `a-therme-2027`), damit „Erledigt“ den richtigen Punkt trifft
+- `beschreibung` – worum es geht, zwei bis drei Sätze in Klartext
+- `warum` – Folge, wenn nichts passiert (Frist, Geld, Rechtsfolge)
+- `quelle` – `{"art": "Rechnung|Mail|Protokoll|Mietvertrag|Bescheid|…", "titel": "…", "datum": "JJJJ-MM-TT"}`, ohne Personen- oder Kontonummern
+- `naechster_schritt` – konkret, z. B. „Entwurf an die Verwaltung liegt bereit“
+Fehlt dir eine Angabe, formuliere sie aus Beleg, Mail oder Vertrag; erfinde nichts – schreibe dann ehrlich „Noch offen: …“.
+
+Im Dashboard klappt jeder Punkt auf und hat die Knöpfe **Erledigt**, **Später** und **Mit HusKI besprechen**. Sie öffnen Claude mit einem vorformulierten Satz („HusKI: Offener Punkt erledigt – „…“ (Objekt) …“). Kommt so ein Satz:
+1. Den Punkt in den Daten finden (Titel und Objekt), bei Unklarheit kurz nachfragen.
+2. `status` auf `erledigt` setzen, `erledigt_am` eintragen, LOG-Eintrag schreiben. Fragen, ob es einen Beleg dazu gibt, wenn das naheliegt (z. B. Rechnung des Handwerkers).
+3. Bei „Später“: nach dem neuen Datum fragen und `faellig` ändern.
+4. Das Dashboard neu veröffentlichen (gleiches Artefakt).
+
 ## Testphase: Feedback-Aufgabe
 Solange HusKI in der Testphase ist, gehört `"testphase": {"feedback_faellig": "<Einrichtungsdatum + 14 Tage>", "erledigt": false}` in die `dashboard.json` (oberste Ebene). Das Dashboard zeigt dann unter „Bei dir“ den Punkt „Feedback an True Nordic geben“ (antippen startet `/feedback`) und bei „Frag HusKI“ die Schnellfrage „Feedback zu HusKI geben“. Nach einem Feedback nach Skill `huski-feedback` setze `erledigt` auf `true` und veröffentliche das Dashboard neu.
 

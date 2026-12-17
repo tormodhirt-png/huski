@@ -200,6 +200,14 @@ header .mtn path:first-child{fill:#cfdbe4}
 .bil .s{text-align:center}
 .flow .cap{text-align:center}
 a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:var(--panel)}
+.row.op{cursor:pointer}.row.op:hover{background:var(--panel)}.row.op .chev{color:var(--faint);font-size:11px;margin-left:8px}
+.row.op.done .title{text-decoration:line-through;color:var(--faint)}.row.op.done{opacity:.75}
+.opd{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--panel);display:grid;gap:10px;cursor:default}
+.opd b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}.opd p{margin:3px 0 0;font-size:14px;line-height:1.5}.opd .mut,.opb .mut{color:var(--muted)}
+.opb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.opb .mut{font-size:12.5px}
+.ob{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
+.ob:hover{border-color:var(--fjord)}.ob.pri{background:var(--fjord);border-color:var(--fjord);color:#fff}
+.chip.good{background:var(--good-soft);color:var(--good)}
 </style>
 </head>
 <body>
@@ -241,21 +249,31 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
    },
    "aufgaben": [
     {
+     "id": "a-therme-2027",
      "titel": "Gastherme: Wartungstermin vereinbaren",
      "faellig": "2027-01-15",
      "status": "offen",
      "prioritaet": "normal",
      "mieter": "berg",
      "agent": "Hausmeister",
-     "zustaendig": "ich"
+     "zustaendig": "ich",
+     "beschreibung": "Die jährliche Wartung der Gastherme ist im Januar fällig. Die letzte Wartung war im Januar 2026.",
+     "warum": "Ohne regelmäßige Wartung drohen Ausfälle im Winter, und der Versicherungsschutz kann leiden. Die Kosten sind als Betriebskosten umlagefähig.",
+     "quelle": {"art": "Rechnung", "titel": "Wartungsrechnung Heizungsbau, Januar 2026", "datum": "2026-01-20"},
+     "naechster_schritt": "Entwurf einer Terminanfrage an den Heizungsbauer liegt bereit, mit zwei Terminvorschlägen der Mieterin."
     },
     {
+     "id": "a-hausgeld-2026",
      "titel": "Hausgeld-Abrechnung 2026 der WEG prüfen",
      "faellig": "2027-03-31",
      "status": "offen",
      "prioritaet": "normal",
      "agent": "Buchhalter",
-     "zustaendig": "ich"
+     "zustaendig": "ich",
+     "beschreibung": "Die Verwaltung schickt die Jahresabrechnung 2026 für das Hausgeld. HusKI gleicht sie mit deinen Zahlungen ab und markiert, welche Posten auf die Mieter umlegbar sind.",
+     "warum": "Sie ist die Grundlage für deine Nebenkostenabrechnung an die Mieter. Fehler fallen sonst erst auf, wenn es zu spät ist.",
+     "quelle": {"art": "Protokoll", "titel": "Eigentümerversammlung 2026, TOP 3", "datum": "2026-06-12"},
+     "naechster_schritt": "Abwarten, bis die Abrechnung kommt. HusKI meldet sich dann mit dem Prüfergebnis."
     },
     {
      "titel": "Rauchwarnmelder: jährliche Funktionsprüfung",
@@ -270,7 +288,11 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
     {
      "titel": "Indexmiete prüfbar",
      "datum": "2027-02-01",
-     "mieter": "berg"
+     "mieter": "berg",
+     "beschreibung": "Die letzte Anpassung der Indexmiete liegt dann zwölf Monate zurück. Eine neue Erhöhung ist ab diesem Tag möglich.",
+     "warum": "Jeder Monat ohne Anpassung ist entgangene Miete, denn rückwirkend darf man nicht erhöhen.",
+     "quelle": {"art": "Mietvertrag", "titel": "Mietvertrag, § 4 Indexmiete", "datum": ""},
+     "naechster_schritt": "HusKI rechnet mit dem aktuellen Verbraucherpreisindex nach und entwirft das Erhöhungsschreiben."
     }
    ],
    "neue_belege": 2,
@@ -1109,6 +1131,42 @@ const where=e=>[obj==='alle'&&e.objekt&&e.objekt!=='alle'?O(e.objekt).kurzname:'
 const cnt=k=>(D.ergebnisse[k].eintraege||[]).filter(fit).length;
 
 const FBURL='https://claude.ai/new?q='+encodeURIComponent('/feedback – Ich möchte HusKI Feedback geben.');
+
+const DK='huski-erledigt';
+function marks(){try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return {}}}
+function setMark(k,v){try{const m=marks();if(v)m[k]=D.stand;else delete m[k];localStorage.setItem(DK,JSON.stringify(m))}catch(e){}}
+function isDone(k){const m=marks();return m[k]&&m[k]===D.stand}
+const OPEN=new Set();
+const cl=q=>'https://claude.ai/new?q='+encodeURIComponent(q);
+function opRow(x){
+  const done=isDone(x.k),open=OPEN.has(x.k),obn=x.o&&O(x.o)?O(x.o).kurzname:'';
+  if(x.fb)return `<a href="${FBURL}" target="_blank" rel="noopener" class="row"><div class="body"><div class="title">${esc(x.t)} <b style="color:var(--fjord)">→ starten</b></div><div class="meta"><span class="chip ${x.c}">${x.l}</span></div></div><div class="side">${dt(x.d)}</div></a>`;
+  const meta=`<span class="chip ${done?'good':x.c}">${done?'abgehakt':x.l}</span>${x.z!=='ich'?`<span class="chip plain">${esc(ZL[x.z]||x.z)}</span>`:''}${x.w}${x.ag?' · bei '+esc(x.ag):''}${x.rem?' · <b style="color:var(--fjord)">Erinnerung entworfen</b>':''}`;
+  const ref=`„${x.t}“${obn?' ('+obn+')':''}`;
+  const q=x.q?`${esc(x.q.art)}: ${esc(x.q.titel)}${x.q.datum?' · '+dt(x.q.datum):''}`:'';
+  const det=open?`<div class="opd">
+    ${x.be?`<div><b>Worum es geht</b><p>${esc(x.be)}</p></div>`:`<div><b>Worum es geht</b><p class="mut">HusKI ergänzt die Erklärung beim nächsten Lauf. Du kannst auch direkt fragen.</p></div>`}
+    ${x.wa?`<div><b>Warum es wichtig ist</b><p>${esc(x.wa)}</p></div>`:''}
+    ${q?`<div><b>Woher es kommt</b><p>${q}</p></div>`:''}
+    ${x.ns?`<div><b>Nächster Schritt</b><p>${esc(x.ns)}</p></div>`:''}
+    <div><b>Zuständig · Fällig</b><p>${esc(ZL[x.z]||x.z)} · ${dt(x.d)} (${days(x.d)<0?'überfällig':'in '+days(x.d)+' Tagen'})</p></div>
+    <div class="opb">${done
+      ?`<button class="ob" data-undo="${esc(x.k)}">Rückgängig</button><span class="mut">HusKI trägt es beim nächsten Speichern ein.</span>`
+      :`<a class="ob pri" data-done="${esc(x.k)}" target="_blank" rel="noopener" href="${cl('HusKI: Offener Punkt erledigt – '+ref+'. Bitte in der Ablage als erledigt markieren, ins Logbuch eintragen und das Dashboard neu veröffentlichen.')}">✓ Erledigt</a><a class="ob" target="_blank" rel="noopener" href="${cl('HusKI: Offenen Punkt '+ref+' bitte verschieben. Frag mich, auf wann.')}">Später</a><a class="ob" target="_blank" rel="noopener" href="${cl('HusKI: Erklär mir den offenen Punkt '+ref+' und was ich jetzt tun soll.')}">Mit HusKI besprechen</a>`}</div>
+  </div>`:'';
+  return `<div class="row op${done?' done':''}${open?' open':''}" data-op="${esc(x.k)}"><div class="body"><div class="title">${esc(x.t)}<span class="chev">${open?'▴':'▾'}</span></div><div class="meta">${meta}</div>${det}</div><div class="side">${dt(x.d)}<br>${done?'<span style="color:var(--good)">erledigt</span>':days(x.d)<0?'<span style="color:var(--crit)">überfällig</span>':'in '+days(x.d)+' T.'}</div></div>`;
+}
+function opList(OP){
+  const act=OP.filter(x=>!isDone(x.k)),dn=OP.filter(x=>isDone(x.k));
+  const grp=[['ich','Bei dir'],['andere','Wartet auf andere']].map(([g,l])=>{const xs=act.filter(x=>(x.z==='ich')===(g==='ich'));return xs.length?`<div class="eyebrow" style="margin-top:4px">${l} · ${xs.length}</div><div class="list">${xs.map(opRow).join('')}</div>`:''}).join('');
+  return (grp||'<div class="empty">Nichts offen. Schön.</div>')+(dn.length?`<div class="eyebrow" style="margin-top:4px">Gerade abgehakt · ${dn.length}</div><div class="list">${dn.map(opRow).join('')}</div>`:'');
+}
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-done]');if(d){setMark(d.dataset.done,true);OPEN.delete(d.dataset.done);setTimeout(render,50);return}
+  const u=e.target.closest('[data-undo]');if(u){setMark(u.dataset.undo,false);render();return}
+  if(e.target.closest('.opd a,.opd button'))return;
+  const r=e.target.closest('.row.op');if(r){const k=r.dataset.op;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()}
+});
 function render(){
   const os=objs();
   const pays=os.flatMap(o=>o.zahlungen.je_mieter.map(p=>({...p,objekt:o.id}))).filter(fit);
@@ -1120,9 +1178,9 @@ function render(){
   const aktiv=D.agenten.filter(a=>a.status==='aktiv').length;
   const mon=(os[0]||{}).zahlungen?.monat||'';
   const wegs=os.filter(o=>o.weg).flatMap(o=>o.weg.beschluesse.filter(b=>b.status!=='erledigt').map(b=>({...b,objekt:o.id,vw:o.weg.verwaltung})));
-  const OP=[...auf.map(a=>({t:a.titel,d:a.faellig,w:where(a),z:a.zustaendig||'ich',c:days(a.faellig)<0?'crit':a.prioritaet==='hoch'?'warn':'',l:a.status==='wartet'?'wartet':a.prioritaet==='hoch'?'dringend':'offen',ag:a.agent})),
-    ...fr.map(f=>({t:f.titel,d:f.datum,w:where(f),z:'ich',c:'',l:'Frist',ag:'Fristenwächter'})),
-    ...(mie==='alle'?wegs:[]).map(b=>({t:b.top+': '+b.titel,d:b.frist,w:where(b),z:b.zustaendig==='ich'?'ich':'verwaltung',c:days(b.frist)<0?'crit':'',l:'WEG-Beschluss',ag:b.zustaendig==='ich'?'':'Fristenwächter',rem:b.zustaendig!=='ich'&&days(b.frist)<0}))].sort((a,b)=>a.d.localeCompare(b.d));
+  const OP=[...auf.map(a=>({k:a.id||('a|'+a.objekt+'|'+a.titel),o:a.objekt,t:a.titel,d:a.faellig,w:where(a),z:a.zustaendig||'ich',c:days(a.faellig)<0?'crit':a.prioritaet==='hoch'?'warn':'',l:a.status==='wartet'?'wartet':a.prioritaet==='hoch'?'dringend':'offen',ag:a.agent,be:a.beschreibung,wa:a.warum,q:a.quelle,ns:a.naechster_schritt})),
+    ...fr.map(f=>({k:f.id||('f|'+f.objekt+'|'+f.titel+'|'+f.datum),o:f.objekt,t:f.titel,d:f.datum,w:where(f),z:'ich',c:'',l:'Frist',ag:'Fristenwächter',be:f.beschreibung,wa:f.warum,q:f.quelle,ns:f.naechster_schritt})),
+    ...(mie==='alle'?wegs:[]).map(b=>({k:b.id||('w|'+b.objekt+'|'+b.top+'|'+b.titel),o:b.objekt,be:b.beschreibung,wa:b.warum,q:b.quelle||{art:'Protokoll',titel:'Eigentümerversammlung, '+b.top,datum:''},ns:b.naechster_schritt,t:b.top+': '+b.titel,d:b.frist,w:where(b),z:b.zustaendig==='ich'?'ich':'verwaltung',c:days(b.frist)<0?'crit':'',l:'WEG-Beschluss',ag:b.zustaendig==='ich'?'':'Fristenwächter',rem:b.zustaendig!=='ich'&&days(b.frist)<0}))].sort((a,b)=>a.d.localeCompare(b.d));
   const TP=D.testphase;if(TP&&!TP.erledigt&&mie==='alle')OP.push({t:'Feedback an True Nordic geben – drei Minuten, per Sprache',d:TP.feedback_faellig,w:'',z:'ich',c:'warn',l:'Testphase',ag:'',fb:true});OP.sort((a,b)=>a.d.localeCompare(b.d));
   const B=os.reduce((s,o)=>{const x=(D.bilanz.je_objekt||{})[o.id]||{};['dokumente','buchungen','entwuerfe','minuten_gespart'].forEach(k=>s[k]+=x[k]||0);return s},{dokumente:0,buchungen:0,entwuerfe:0,minuten_gespart:0});
   const mm=mie!=='alle'?M(mie):null;
@@ -1174,7 +1232,7 @@ function render(){
         <table class="tb">${O(obj).weg.beschluesse.map(b=>{const late=b.status!=='erledigt'&&days(b.frist)<0;return `<tr><td>${esc(b.top)} · ${esc(b.titel)}<small>${b.zustaendig==='ich'?'deine Aufgabe':'Aufgabe der Verwaltung'} · Frist ${dt(b.frist)}</small></td><td><span class="chip ${b.status==='erledigt'?'good':late?'crit':''}">${b.status==='erledigt'?'erledigt':late?'überfällig':'offen'}</span></td></tr>`}).join('')}</table></div></section>`:''}
       ${obj!=='alle'&&mie==='alle'&&O(obj).beteiligte?`<section class="sec"><h2>Beteiligte</h2><div class="list">${O(obj).beteiligte.map(b=>`<div class="row"><span class="av" style="background:var(--panel);color:var(--ink)">${esc(b.name[0])}</span><div class="body"><div class="title">${esc(b.name)}</div><div class="meta"><span class="chip plain">${esc(b.rolle)}</span>${esc(b.zuletzt)}</div></div></div>`).join('')}</div></section>`:''}
       <section class="sec" id="auf"><div class="sechead"><h2>Offene Punkte</h2><small>${OP.length} gesamt</small></div>
-        ${[['ich','Bei dir'],['andere','Wartet auf andere']].map(([g,l])=>{const xs=OP.filter(x=>(x.z==='ich')===(g==='ich'));return xs.length?`<div class="eyebrow" style="margin-top:4px">${l} · ${xs.length}</div><div class="list">${xs.map(x=>`<${x.fb?'a href="'+FBURL+'" target="_blank" rel="noopener"':'div'} class="row"><div class="body"><div class="title">${esc(x.t)}${x.fb?' <b style="color:var(--fjord)">→ starten</b>':''}</div><div class="meta"><span class="chip ${x.c}">${x.l}</span>${x.z!=='ich'?`<span class="chip plain">${esc(ZL[x.z]||x.z)}</span>`:''}${x.w}${x.ag?' · bei '+esc(x.ag):''}${x.rem?' · <b style="color:var(--fjord)">Erinnerung entworfen</b>':''}</div></div><div class="side">${dt(x.d)}<br>${days(x.d)<0?'<span style="color:var(--crit)">überfällig</span>':'in '+days(x.d)+' T.'}</div></${x.fb?'a':'div'}>`).join('')}</div>`:''}).join('')||'<div class="empty">Nichts offen. Schön.</div>'}
+        ${opList(OP)}
       </section>
       <section class="sec" id="pay"><div class="sechead"><h2>Mieteingänge</h2><small>${eur(ist)} von ${eur(soll)}</small></div><div class="card pay">${pays.map(p=>`<div class="r"><span>${esc(M(p.mieter).name)}<small>${obj==='alle'?esc(O(p.objekt).kurzname)+' · ':''}${p.status==='bezahlt'?'bezahlt':p.status==='teilweise'?'teilweise bezahlt':'offen'}</small></span><span>${eur(p.ist)} / ${eur(p.soll)}</span><span class="bar"><i style="width:${p.soll?p.ist/p.soll*100:0}%;background:var(--${p.status==='bezahlt'?'good':'crit'})"></i></span></div>`).join('')}</div></section>
     </div>
