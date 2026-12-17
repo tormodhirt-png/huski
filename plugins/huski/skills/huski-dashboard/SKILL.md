@@ -45,8 +45,9 @@ Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein k
 ## Belege: Monat oder ganzes Jahr
 `ergebnisse.belege.eintraege` enthält alle Belege des Wirtschaftsjahres (nicht nur den laufenden Monat). Das Dashboard zeigt standardmäßig den laufenden Monat und schaltet auf „Ganzes Jahr“ um, gruppiert nach Monaten. Die Zahl im Fluss ist die des laufenden Monats.
 
-## Nebenkosten: laufendes Jahr statt Nullen
-`ergebnisse.nk` hat im laufenden Jahr eine Liste `laufend` je Mieter:
+## Betriebskosten: laufendes Jahr statt Nullen
+Im Dashboard heißt das Ergebnis immer **„Betriebskosten <Jahr>“** (wie in Mietvertrag und Gesetz), nicht „Nebenkosten“. Sieht der Mietvertrag keine Vorauszahlung vor, sondern trägt der Mieter die Kosten direkt, setze `voraus_monat` auf 0 und trage vorgestreckte Kosten als `voraus_gefordert` bzw. als Forderung im Mietkonto ein – keine Vorauszahlung erfinden.
+`ergebnisse.nk` (Anzeige: „Betriebskosten <Jahr>“) hat im laufenden Jahr eine Liste `laufend` je Mieter:
 `{"objekt": "...", "mieter": "...", "titel": "...", "plan_umlagefaehig": 1800, "voraus_monat": 150, "voraus_seit": "JJJJ-MM", "voraus_ist": 300, "quelle": "Wirtschaftsplan 2026 der WEG"}`
 - Eigentumswohnung: `plan_umlagefaehig` aus dem Wirtschaftsplan (umlagefähige Positionen des Hausgelds, ohne Instandhaltungsrücklage und Verwaltung), anteilig für die Wohnung.
 - Andere Objekte: Kosten des Vorjahres als Schätzung.

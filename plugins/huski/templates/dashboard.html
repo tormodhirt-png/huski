@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.7.0">
+<meta name="huski-vorlage" content="0.7.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -320,7 +320,7 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
      "agent": "Buchhalter",
      "zustaendig": "ich",
      "beschreibung": "Die Verwaltung schickt die Jahresabrechnung 2026 für das Hausgeld. HusKI gleicht sie mit deinen Zahlungen ab und markiert, welche Posten auf die Mieter umlegbar sind.",
-     "warum": "Sie ist die Grundlage für deine Nebenkostenabrechnung an die Mieter. Fehler fallen sonst erst auf, wenn es zu spät ist.",
+     "warum": "Sie ist die Grundlage für deine Betriebskostenabrechnung an die Mieter. Fehler fallen sonst erst auf, wenn es zu spät ist.",
      "quelle": {
       "art": "Protokoll",
       "titel": "Eigentümerversammlung 2026, TOP 3",
@@ -844,7 +844,7 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
    "name": "Steuerfuchs",
    "rolle": "Jahresabschluss",
    "aufgaben": [
-    "bereitet die Nebenkostenabrechnung vor",
+    "bereitet die Betriebskostenabrechnung vor",
     "stellt die Anlage V je Objekt zusammen",
     "übergibt das Paket an deinen Steuerberater"
    ],
@@ -1782,7 +1782,7 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
    ]
   },
   "nk": {
-   "name": "Nebenkosten 2026",
+   "name": "Betriebskosten 2026",
    "unter": "laufendes Jahr, vorläufig",
    "laufend": [
     {
@@ -1920,7 +1920,7 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
        "Kontoauszüge Jan–Dez"
       ],
       [
-       "Nebenkosten-Vorauszahlungen",
+       "Betriebskosten-Vorauszahlungen",
        300,
        "Kontoauszüge Nov–Dez"
       ]
@@ -1957,9 +1957,9 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
      ],
      "ausblick": [
       [
-       "Nebenkosten-Nachzahlung 2026 (Prognose)",
+       "Betriebskosten-Nachzahlung 2026 (Prognose)",
        1500,
-       "aus Nebenkosten 2026 – Einnahme im Jahr der Zahlung, voraussichtlich 2027"
+       "aus Betriebskosten 2026 – Einnahme im Jahr der Zahlung, voraussichtlich 2027"
       ]
      ]
     },
@@ -1973,7 +1973,7 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
        "Kontoauszüge Jan–Dez"
       ],
       [
-       "Nebenkosten-Vorauszahlungen",
+       "Betriebskosten-Vorauszahlungen",
        13200,
        "Kontoauszüge Jan–Dez"
       ]
@@ -2311,10 +2311,10 @@ function detail(){
      +rows_.map(e=>`<div class="nkr"><div class="nkh"><b>${esc(e.titel)}</b><span class="chip ${e.prog>0?'warn':'good'}">${Math.abs(e.prog)<1?'voraussichtlich ausgeglichen':e.prog>0?'Nachzahlung ca. '+eur(e.prog):'Guthaben ca. '+eur(-e.prog)}</span></div>
        <small>${eur(e.plan_umlagefaehig)} umlagefähig laut ${esc(e.quelle||'Plan')} · ${eur(e.voraus_monat)}/Monat Vorauszahlung${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''}</small>
        <div class="nkm">${Array.from({length:12},(_,i)=>`<i class="${i+1<e.sm?'no':i+1<=curMo?'ok':'fut'}" title="${MN(yr+'-'+String(i+1).padStart(2,'0'))}"></i>`).join('')}</div>
-       ${e.miss&&e.voraus_gefordert?`<div class="nkw" style="background:var(--fjord-soft)">Für Januar bis ${MN(yr+'-'+String(e.sm-1).padStart(2,'0'))} fehlen ${eur(e.voraus_gefordert)} Vorauszahlungen. Sie sind als Forderung an den Mieter im Mietkonto eingetragen und in der Prognose schon berücksichtigt.</div>`:''}${e.miss&&!e.voraus_gefordert?`<div class="nkw">Vorauszahlung erst seit ${MN(e.voraus_seit)}: Für Januar bis ${MN(yr+'-'+String(e.sm-1).padStart(2,'0'))} fehlen rund ${eur(e.miss*e.voraus_monat)}. Nachfordern lässt sich das mit der Abrechnung, wenn der Mietvertrag die Umlage der Betriebskosten vorsieht – HusKI prüft das. Die Abrechnung muss bis 31.12.${+yr+1} beim Mieter sein.</div>`:''}</div>`).join('')
+       ${e.miss&&e.voraus_gefordert?`<div class="nkw" style="background:var(--fjord-soft)">Für Januar bis ${MN(yr+'-'+String(e.sm-1).padStart(2,'0'))} sind ${eur(e.voraus_gefordert)} Betriebskosten offen. Sie sind als Forderung an den Mieter im Mietkonto eingetragen und in der Prognose schon berücksichtigt.</div>`:''}${e.miss&&!e.voraus_gefordert?`<div class="nkw">Vorauszahlung erst seit ${MN(e.voraus_seit)}: Für Januar bis ${MN(yr+'-'+String(e.sm-1).padStart(2,'0'))} fehlen rund ${eur(e.miss*e.voraus_monat)}. Nachfordern lässt sich das mit der Abrechnung, wenn der Mietvertrag die Umlage der Betriebskosten vorsieht – HusKI prüft das. Die Abrechnung muss bis 31.12.${+yr+1} beim Mieter sein.</div>`:''}</div>`).join('')
      +`<details class="calc"><summary>So ist gerechnet</summary><ul>
         <li><b>Umlagefähig (Plan):</b> der auf den Mieter umlegbare Teil der Kosten für ${yr}${rows_.some(e=>/Wirtschaftsplan/.test(e.quelle||''))?' – bei der Eigentumswohnung aus dem Wirtschaftsplan der WEG (Hausgeld ohne Instandhaltungsrücklage und Verwaltung)':''}; bei anderen Objekten die Kosten des Vorjahres als Schätzung. Die Quelle steht je Mieter dabei.</li>
-        <li><b>Vorauszahlungen bis heute:</b> die Nebenkostenanteile, die laut Kontoauszug mit der Miete eingegangen sind.</li>
+        <li><b>Vorauszahlungen bis heute:</b> die Betriebskostenanteile, die laut Kontoauszug mit der Miete eingegangen sind.</li>
         <li><b>Prognose:</b> umlagefähige Kosten minus Vorauszahlungen bis Jahresende (bisher erhalten plus noch ausstehende Monate × Monatsbetrag).</li>
         <li><b>Fehlende Monate:</b> Monate ohne Vorauszahlung × aktueller Monatsbetrag – ein Anhaltspunkt, keine Rechnung.</li>
         <li>Endgültig wird es erst mit der Hausgeld- bzw. Kostenabrechnung; dann rechnet HusKI die Abrechnung nach den Umlageschlüsseln im Mietvertrag.</li></ul></details>`
@@ -2329,9 +2329,9 @@ function detail(){
       +(gs?`<div class="nkw" style="background:var(--${erg<0?'good':'warn'}-soft)">Grobe Steuerwirkung bei ${gs} % Grenzsteuersatz: etwa ${eur(Math.abs(erg)*gs/100)} ${erg<0?'weniger':'mehr'} Einkommensteuer.</div>`:`<div class="nkw" style="background:var(--panel)">${erg<0?'Ein Verlust aus Vermietung mindert deine übrigen steuerpflichtigen Einkünfte.':'Der Überschuss erhöht deine steuerpflichtigen Einkünfte.'} Für eine Euro-Schätzung der Steuer nennt HusKI auf Wunsch deinen ungefähren Grenzsteuersatz.</div>`)
       +P.map(e=>`<table class="tb" style="margin-top:14px"><tr><td><b style="font-weight:600">${esc(O(e.objekt).kurzname)}</b><small>Stand ${dt(e.stand)} · hochgerechnet bis 31.12.</small></td><td></td></tr>${tbl(e,'einnahmen')}${tbl(e,'werbungskosten',true)}<tr class="sum"><td>${S(e,'einnahmen')-S(e,'werbungskosten')<0?'Verlust':'Überschuss'}</td><td>${eur(S(e,'einnahmen')-S(e,'werbungskosten'))}</td></tr></table>${(e.ausblick||[]).length?`<div class="ausb"><b>Noch offen, fließt später zu</b>${e.ausblick.map(a=>`<div><span>${esc(a[0])}<small>${esc(a[2]||'')}</small></span><span>+ ${eur(a[1])}</span></div>`).join('')}</div>`:''}${(e.hinweise||[]).map(x=>`<div class="nkw">${esc(x)}</div>`).join('')}`).join('')
       +`<details class="calc"><summary>So ist gerechnet</summary><ul>
-        <li><b>Einnahmen:</b> Kaltmiete und Nebenkosten-Vorauszahlungen, die laut Kontoauszug im Jahr eingegangen sind (Zuflussprinzip); fehlende Monate bis Dezember hochgerechnet.</li>
+        <li><b>Einnahmen:</b> Kaltmiete und Betriebskosten-Vorauszahlungen, die laut Kontoauszug im Jahr eingegangen sind (Zuflussprinzip); fehlende Monate bis Dezember hochgerechnet.</li>
         <li><b>Werbungskosten:</b> im Jahr gezahlte Kosten laut Belegen und Kontoauszügen – Schuldzinsen (nicht die Tilgung), Hausgeld ohne Instandhaltungsrücklage, Grundbesitzabgaben, Reparaturen, Versicherungen.</li>
-        <li><b>Noch offene Forderungen</b> wie eine Nebenkosten-Nachzahlung zählen steuerlich erst im Jahr, in dem das Geld eingeht (Zuflussprinzip). Sie stehen deshalb gesondert und nicht in der Summe für dieses Jahr.</li>
+        <li><b>Noch offene Forderungen</b> wie eine Betriebskosten-Nachzahlung zählen steuerlich erst im Jahr, in dem das Geld eingeht (Zuflussprinzip). Sie stehen deshalb gesondert und nicht in der Summe für dieses Jahr.</li>
         <li><b>AfA:</b> in der Regel 2 % des Gebäudeanteils am Kaufpreis pro Jahr (Grund und Boden wird nicht abgeschrieben).</li>
         <li>Vorläufig. Die endgültige Anlage V erstellt HusKI nach Jahresende aus allen Belegen für deinen Steuerberater.</li></ul></details>
       <div class="nkw" style="background:var(--panel)">Wichtig bei Vermietung an Angehörige: Liegt die Miete unter 66 % der ortsüblichen Miete, sind die Werbungskosten nur eingeschränkt oder anteilig absetzbar. HusKI prüft das mit dir. Keine Steuerberatung – bitte mit deinem Steuerberater abstimmen.</div>`}
