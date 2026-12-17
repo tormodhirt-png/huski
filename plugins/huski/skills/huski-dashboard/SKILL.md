@@ -51,7 +51,7 @@ Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein k
 - Eigentumswohnung: `plan_umlagefaehig` aus dem Wirtschaftsplan (umlagefähige Positionen des Hausgelds, ohne Instandhaltungsrücklage und Verwaltung), anteilig für die Wohnung.
 - Andere Objekte: Kosten des Vorjahres als Schätzung.
 - `voraus_seit` und `voraus_ist` aus den Kontoauszügen (Nebenkostenanteil der Mietzahlungen).
-Fehlen Vorauszahlungen für einen Teil des Jahres, zeigt das Dashboard den fehlenden Betrag. Prüfe dann im Mietvertrag, ob die Umlage der Betriebskosten vereinbart ist, und lege einen offenen Punkt an („Nachforderung Betriebskosten Jan–Okt prüfen“). Die abgeschlossene Abrechnung des Vorjahres kommt nach `vorjahr`.
+Fehlen Vorauszahlungen, die laut Mietvertrag geschuldet waren, sind sie eine **Forderung an den Mieter**: als Eintrag in `forderungen` des Mietkontos (z. B. „Betriebskosten-Vorauszahlung Jan–Okt (10 × 150 €)“) und als `voraus_gefordert` beim Mieter in `nk.laufend`, damit die Prognose nicht doppelt zählt. Einfordern lassen sie sich, solange die Abrechnung für das Jahr noch nicht fällig ist (bis Ende der Abrechnungsfrist); danach nur noch über die Abrechnung selbst. Wurde die Vorauszahlung erst später vereinbart, gibt es für die Monate davor keine Forderung – nur das Ergebnis der Abrechnung. Fehlen Vorauszahlungen für einen Teil des Jahres, zeigt das Dashboard den fehlenden Betrag. Prüfe dann im Mietvertrag, ob die Umlage der Betriebskosten vereinbart ist, und lege einen offenen Punkt an („Nachforderung Betriebskosten Jan–Okt prüfen“). Die abgeschlossene Abrechnung des Vorjahres kommt nach `vorjahr`.
 
 ## Anlage V: Prognose im laufenden Jahr
 `ergebnisse.anlagev.prognose` je Objekt:

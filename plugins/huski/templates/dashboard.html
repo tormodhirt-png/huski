@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.6.8">
+<meta name="huski-vorlage" content="0.6.9">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -1585,7 +1585,15 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
        "aus"
       ]
      ],
-     "status": "belegt"
+     "status": "belegt",
+     "forderungen": [
+      {
+       "titel": "Betriebskosten-Vorauszahlung Jan–Okt (10 × 150 €) – laut Mietvertrag geschuldet, nicht gezahlt",
+       "betrag": 1500,
+       "mieter": "berg",
+       "status": "offen"
+      }
+     ]
     },
     {
      "objekt": "markt12",
@@ -1775,7 +1783,8 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
      "voraus_monat": 150,
      "voraus_seit": "2026-11",
      "voraus_ist": 300,
-     "quelle": "Wirtschaftsplan 2026 der WEG"
+     "quelle": "Wirtschaftsplan 2026 der WEG",
+     "voraus_gefordert": 1500
     },
     {
      "objekt": "markt12",
@@ -2285,14 +2294,14 @@ function detail(){
   if(k==='monat'){const ei=L.reduce((a,e)=>a+e.einnahmen,0),au=L.reduce((a,e)=>a+e.ausgaben,0);
     return h+kv([['Einnahmen',eur(ei)],['Ausgaben',eur(au)],['Überschuss',eur(ei-au)]])+`<table class="tb">${L.map(e=>`<tr><td>${esc(e.titel)}<small>${eur(e.einnahmen)} Einnahmen · ${eur(e.ausgaben)} Ausgaben</small></td><td>${eur(e.einnahmen-e.ausgaben)}</td></tr>`).join('')}<tr class="sum"><td>Überschuss</td><td>${eur(ei-au)}</td></tr></table>`}
   if(k==='nk'&&E.laufend){const LL=E.laufend.filter(fit),yr=D.stand.slice(0,4),curMo=+D.stand.slice(5,7);
-    const rows_=LL.map(e=>{const sm=+e.voraus_seit.slice(5,7),miss=Math.max(0,sm-1),endV=e.voraus_ist+Math.max(0,12-curMo)*e.voraus_monat,prog=e.plan_umlagefaehig-endV;return {...e,sm,miss,endV,prog}});
+    const rows_=LL.map(e=>{const sm=+e.voraus_seit.slice(5,7),miss=Math.max(0,sm-1),endV=e.voraus_ist+(e.voraus_gefordert||0)+Math.max(0,12-curMo)*e.voraus_monat,prog=e.plan_umlagefaehig-endV;return {...e,sm,miss,endV,prog}});
     const pl=rows_.reduce((a,e)=>a+e.plan_umlagefaehig,0),vi=rows_.reduce((a,e)=>a+e.voraus_ist,0),pr=rows_.reduce((a,e)=>a+e.prog,0);
     const vj=E.vorjahr?(E.vorjahr.eintraege||[]).filter(fit):[];
     return h+kv([['Umlagefähig (Plan)',eur(pl)],['Vorauszahlungen bis heute',eur(vi)],[pr>0?'Prognose Nachzahlung':'Prognose Guthaben',eur(Math.abs(pr))]])
      +rows_.map(e=>`<div class="nkr"><div class="nkh"><b>${esc(e.titel)}</b><span class="chip ${e.prog>0?'warn':'good'}">${e.prog>0?'Nachzahlung ca. '+eur(e.prog):'Guthaben ca. '+eur(-e.prog)}</span></div>
        <small>${eur(e.plan_umlagefaehig)} umlagefähig laut ${esc(e.quelle||'Plan')} · ${eur(e.voraus_monat)}/Monat Vorauszahlung${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''}</small>
        <div class="nkm">${Array.from({length:12},(_,i)=>`<i class="${i+1<e.sm?'no':i+1<=curMo?'ok':'fut'}" title="${MN(yr+'-'+String(i+1).padStart(2,'0'))}"></i>`).join('')}</div>
-       ${e.miss?`<div class="nkw">Vorauszahlung erst seit ${MN(e.voraus_seit)}: Für Januar bis ${MN(yr+'-'+String(e.sm-1).padStart(2,'0'))} fehlen rund ${eur(e.miss*e.voraus_monat)}. Nachfordern lässt sich das mit der Abrechnung, wenn der Mietvertrag die Umlage der Betriebskosten vorsieht – HusKI prüft das. Die Abrechnung muss bis 31.12.${+yr+1} beim Mieter sein.</div>`:''}</div>`).join('')
+       ${e.miss&&e.voraus_gefordert?`<div class="nkw" style="background:var(--fjord-soft)">Für Januar bis ${MN(yr+'-'+String(e.sm-1).padStart(2,'0'))} fehlen ${eur(e.voraus_gefordert)} Vorauszahlungen. Sie sind als Forderung an den Mieter im Mietkonto eingetragen und in der Prognose schon berücksichtigt.</div>`:''}${e.miss&&!e.voraus_gefordert?`<div class="nkw">Vorauszahlung erst seit ${MN(e.voraus_seit)}: Für Januar bis ${MN(yr+'-'+String(e.sm-1).padStart(2,'0'))} fehlen rund ${eur(e.miss*e.voraus_monat)}. Nachfordern lässt sich das mit der Abrechnung, wenn der Mietvertrag die Umlage der Betriebskosten vorsieht – HusKI prüft das. Die Abrechnung muss bis 31.12.${+yr+1} beim Mieter sein.</div>`:''}</div>`).join('')
      +`<details class="calc"><summary>So ist gerechnet</summary><ul>
         <li><b>Umlagefähig (Plan):</b> der auf den Mieter umlegbare Teil der Kosten für ${yr}${rows_.some(e=>/Wirtschaftsplan/.test(e.quelle||''))?' – bei der Eigentumswohnung aus dem Wirtschaftsplan der WEG (Hausgeld ohne Instandhaltungsrücklage und Verwaltung)':''}; bei anderen Objekten die Kosten des Vorjahres als Schätzung. Die Quelle steht je Mieter dabei.</li>
         <li><b>Vorauszahlungen bis heute:</b> die Nebenkostenanteile, die laut Kontoauszug mit der Miete eingegangen sind.</li>
