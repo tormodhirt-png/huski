@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.8.2">
+<meta name="huski-vorlage" content="0.8.3">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2268,7 +2268,7 @@ function renderMain(){
       <section class="sec" id="pay"><div class="sechead"><h2>Mietkonto ${mon.slice(0,4)}</h2><small>Wirtschaftsjahr, kumuliert seit 1. Jan.</small></div><div class="card pay">${pays.map(p=>{const js=p.jahr_soll??p.soll,ji=p.jahr_ist??p.ist,sal=ji-js,lz=p.letzte_zahlung,cur=p.status==='bezahlt'?'bezahlt':p.status==='teilweise'?'teilweise bezahlt':'noch offen';return `<div class="r"><span>${esc(M(p.mieter).name)}<small>${obj==='alle'?esc(O(p.objekt).kurzname)+' · ':''}${lz?`Letzte Zahlung ${eur(lz.betrag)} am ${dt(lz.datum)} für ${MN(lz.fuer)}`:'Noch keine Zahlung erfasst'} · ${MN(mon)}: ${cur}</small></span><span style="text-align:right">${eur(ji)} / ${eur(js)}<small style="color:var(--${sal<0?'crit':'good'})">${sal<0?eur(-sal)+' Rückstand':'ausgeglichen'}</small></span><span class="bar"><i style="width:${js?Math.min(100,ji/js*100):0}%;background:var(--${sal<0?'crit':'good'})"></i></span></div>`}).join('')}</div></section>
     </div>
   </div>
-  <div class="foot"><span>HusKI erstellt Entwürfe. Versenden, Bezahlen und Unterschreiben bleibt bei dir.<br>Tipp: Leg dir diese Seite als Lesezeichen an (⌘D bzw. Strg+D), auf dem Handy über „Zum Home-Bildschirm“. Der Link bleibt immer gleich.</span><span>Hus<b style="color:var(--nord)">KI</b> · True Nordic</span></div>`;
+  <div class="foot"><span>HusKI erstellt Entwürfe. Versenden, Bezahlen und Unterschreiben bleibt bei dir.<br>Tipp: Leg dir diese Seite als Lesezeichen an (⌘D bzw. Strg+D), auf dem Handy über „Zum Home-Bildschirm“. Der Link bleibt immer gleich.</span><span>Hus<b style="color:var(--nord)">KI</b> ${esc(document.querySelector('meta[name="huski-vorlage"]')?.content?'Version '+document.querySelector('meta[name="huski-vorlage"]').content:'')} · True Nordic</span></div>`;
 
   const sO=document.getElementById('selO');sO.onchange=e=>{obj=e.target.value;mie='alle';render()};
   const sM=document.getElementById('selM');if(sM)sM.onchange=e=>{mie=e.target.value;render()};
