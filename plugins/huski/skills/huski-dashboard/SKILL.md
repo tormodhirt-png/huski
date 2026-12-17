@@ -40,6 +40,13 @@ Regeln: **Jede Zahl im Dashboard muss sich auf das gewählte Objekt reduzieren l
 ## Frag HusKI
 Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein kleines Fenster mit Schnellfragen und einem Eingabefeld; ein Klick öffnet Claude mit der Frage und dem aktuellen Bezug (alle Objekte, ein Objekt oder ein Mietvertrag). Dort sprichst du per Sprachmodus weiter. (Echte Sprache direkt im Dashboard ist für den HusKI-Dienst vorgesehen.)
 
+## Entwürfe: Status ehrlich und mit Kontext
+Jeder Eintrag in `ergebnisse.entwuerfe` hat einen `status`:
+- „Entwurf“ – wartet auf deine Freigabe (gelb)
+- „von dir versendet“ – neutral; dazu `antwort`: z. B. „Antwort erhalten · 13. Dez.“ oder „bestätigt“ (grün). Fehlt `antwort`, zeigt das Dashboard automatisch „noch keine Antwort · seit X T.“, ab sieben Tagen gelb. Bei Mails ohne erwartete Antwort `antwort_erwartet: false` setzen.
+- „nicht zugestellt“ – wenn eine Mail zurückkommt (Unzustellbar-Meldung, falsche Adresse). Immer gelb, nie grün; dazu `hinweis` mit dem Grund und dem nächsten Schritt (z. B. „Adresse unbekannt – bitte richtige Mailadresse prüfen“) und einen offenen Punkt anlegen.
+Den Antwortstatus prüft der Postbote bei jedem Lauf im Posteingang nach.
+
 ## Mietkonto: kumuliert im laufenden Wirtschaftsjahr
 Die Hauptzahl im Dashboard ist das kumulierte Mietkonto des laufenden Wirtschaftsjahres (bei Vermietung = Kalenderjahr), nicht der Monat. Je Eintrag in `zahlungen.je_mieter` zusätzlich pflegen:
 - `jahr_soll`, `jahr_ist` – Soll- und Ist-Miete seit 1. Januar (aus Mietvertrag und Kontoauszügen)
