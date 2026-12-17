@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.7.7">
+<meta name="huski-vorlage" content="0.7.8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2133,6 +2133,8 @@ const cnt=k=>{if(k==='entwuerfe'){return (D.ergebnisse.entwuerfe.eintraege||[]).
 
 const FBURL='https://claude.ai/new?q='+encodeURIComponent('/feedback – Ich möchte HusKI Feedback geben.');
 
+const belCm=()=>(D.objekte[0]?.zahlungen?.monat)||D.stand.slice(0,7);
+const belCnt=()=>{const L=(D.ergebnisse.belege.eintraege||[]).filter(fit);return {m:L.filter(e=>(e.datum||'').startsWith(belCm())).length,j:L.length}};
 const MN=k=>k?new Date(k+'-15').toLocaleDateString('de-DE',{month:'long'}):'';
 const DK='huski-erledigt';
 function marks(){try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return {}}}
@@ -2235,7 +2237,7 @@ function renderMain(){
           <div class="cols" id="cols">
             <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span></span></button>`}).join('')}</div>
             <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}"><div class="an">${aic(a.icon)}${esc(a.name)}${a.braucht_computer?'<span class="pcb" title="läuft nur, wenn dein Computer an ist"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span>':''}</div><div class="ar"><span class="dot ${a.status==='aktiv'?'good':'off'}"></span>${a.status==='aktiv'?esc(AS(a).zuletzt)+' · '+esc(AS(a).ergebnis):esc(AS(a).ergebnis)}</div></button>`).join('')}</div>
-            <div class="colm"><div class="cap">Ergebnisse</div>${Object.entries(D.ergebnisse).map(([k,e])=>`<button class="node out" data-n="e:${k}">${icon('doc')}<span class="nl">${esc(e.name)}<small>${esc(e.unter)}</small></span><span class="cnt">${cnt(k)}</span></button>`).join('')}</div>
+            <div class="colm"><div class="cap">Ergebnisse</div>${Object.entries(D.ergebnisse).map(([k,e])=>`<button class="node out" data-n="e:${k}">${icon('doc')}<span class="nl">${k==='belege'?'Belege':esc(e.name)}<small>${k==='belege'?MN(belCm())+' · '+belCnt().j+' im Jahr':esc(e.unter)}</small></span><span class="cnt">${cnt(k)}</span></button>`).join('')}</div>
           </div>
           <p class="flowhint">Antippen zeigt Verbindungen und den Aufriss darunter. ${D.agenten.some(a=>a.braucht_computer)?`<span class="pcb"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span> Diese Agenten greifen auf deinen Computer zu und laufen nur, wenn er an ist und die Claude-App geöffnet ist. Alle anderen arbeiten in der Cloud, auch wenn dein Computer aus ist.`:''}</p>
         </div></section>
@@ -2250,7 +2252,7 @@ function renderMain(){
         <button class="card tile ${OP.some(x=>days(x.d)<0)?'att crit':hoch?'att':''}" data-all="1"><span class="k">Offene Punkte <span class="dot ${OP.some(x=>days(x.d)<0)?'crit':hoch?'warn':'good'}"></span></span><span class="v">${OP.length}</span><span class="h">${OP.filter(x=>days(x.d)<0).length?OP.filter(x=>days(x.d)<0).length+' überfällig, davon '+OP.filter(x=>days(x.d)<0&&x.z!=='ich').length+' bei anderen':hoch?hoch+' dringend':'alles im Plan'}</span></button>
         <button class="card tile ${fr.some(f=>days(f.datum)<=30)?'att':''}" data-go="auf"><span class="k">Fristen 60 Tage <span class="dot ${fr.length?'warn':'good'}"></span></span><span class="v">${fr.length}</span><span class="h">${fr[0]?'nächste: '+esc(fr[0].titel):'keine'}</span></button>
         <button class="card tile ${rueck>0?'att crit':''}" data-go="pay"><span class="k">Rückstand <span class="dot ${rueck>0?'crit':'good'}"></span></span><span class="v">${rueck>0?eur(rueck).replace(/\s?€/,''):'0'}</span><span class="h">${rueck>0?'Euro offen diesen Monat':'alle Mieten da'}</span></button>
-        <button class="card tile" data-f="e:belege"><span class="k">Neue Belege <span class="dot good"></span></span><span class="v">${bel.length}</span><span class="h">automatisch zugeordnet</span></button>
+        <button class="card tile" data-f="e:belege"><span class="k">Belege ${MN(belCm())} <span class="dot good"></span></span><span class="v">${belCnt().m}</span><span class="h">${belCnt().j} seit Januar · alle zugeordnet</span></button>
       </div></section>
       ${obj==='alle'?`<section class="sec"><div class="sechead"><h2>Deine Objekte</h2><small>zum Öffnen antippen</small></div><div class="objs">${D.objekte.map(o=>{const s=o.zahlungen.je_mieter.reduce((a,p)=>a+p.soll,0),i=o.zahlungen.je_mieter.reduce((a,p)=>a+p.ist,0),n=o.aufgaben.filter(a=>a.status!=='erledigt').length;return `<button class="obj" data-obj="${o.id}"><span class="name"><span class="dot ${s>i?'crit':n?'warn':'good'}"></span>${esc(o.kurzname)}</span><span class="cnt">${n} offen</span><span class="sub">${esc(o.ort)} · ${esc(o.nutzung)} · ${o.mieter.length} ${o.mieter.length===1?'Mietvertrag':'Mietverträge'} · ${eur(i)} von ${eur(s)}</span><span class="bar"><i class="${s>i?'crit':''}" style="width:${s?i/s*100:100}%"></i></span></button>`}).join('')}</div></section>`
       :!mm?`<section class="sec"><div class="sechead"><h2>Mietverträge</h2><small>zum Öffnen antippen</small></div><div class="objs">${O(obj).mieter.map(m=>{const p=O(obj).zahlungen.je_mieter.find(x=>x.mieter===m.id)||{soll:0,ist:0};return `<button class="obj" data-mie="${m.id}"><span class="name"><span class="dot ${p.soll>p.ist?'crit':'good'}"></span>${esc(m.name)}</span><span class="cnt">${eur(m.miete+m.nk)}</span><span class="sub">${esc(m.einheit)} · ${m.ende==='unbefristet'?'unbefristet':'bis '+dt(m.ende)}</span><span class="bar"><i class="${p.soll>p.ist?'crit':''}" style="width:${p.soll?p.ist/p.soll*100:100}%"></i></span></button>`}).join('')}</div></section>`
