@@ -69,6 +69,12 @@ Zu jeder errechneten Zahl gehört eine kurze, aufklappbare Erklärung „So ist 
 `{"objekt": "...", "monat": "JJJJ-MM", "status": "belegt|erwartet", "posten": [["Miete Familie Berg", 980, "ein"], ["Hausgeld", 213, "aus"], …], "zu_klaeren": [{"titel": "…", "betrag": 412.30}]}`
 Alle Beträge aus den Kontoauszügen; `erwartet`, solange Zahlungen des Monats noch fehlen. Unklare Posten nicht in `posten`, sondern in `zu_klaeren`. Das Dashboard zeigt daraus drei Kacheln (Einnahmen, Ausgaben, Überschuss), die Posten „Zu klären“, ein Balkendiagramm über zwölf Monate und erst nach Antippen eines Monats dessen Posten – keine lange Monatsliste mehr.
 
+## Korrespondenz: nur Offenes, mit Kontext und Inhalt der Antwort
+`ergebnisse.entwuerfe` heißt im Dashboard „Korrespondenz“ und zeigt nur, was noch offen ist (Entwurf zur Freigabe, nicht zugestellt, versendet ohne Antwort). Beantwortetes rutscht zugeklappt unter „Erledigt“.
+- `kontext`: **ein Satz in Klartext**, worum es geht und was als Nächstes passiert – verständlich ohne Vorwissen. Bei Unzustellbarkeit den Grund erklären (z. B. „Adresse leitet an eine andere Firma weiter, deren Server hat abgelehnt – anrufen und richtige Adresse erfragen“), keine Kürzel, keine Firmennamen ohne Erklärung.
+- `antwort`: **was in der Antwort steht**, nicht nur dass eine kam – z. B. „Keldenich: Besichtigung am 20.01. bestätigt“ oder „Dormanns: Absage, keine Kapazität“.
+- `offen: true` nur, wenn trotz Antwort noch etwas zu tun ist (dann bleibt der Eintrag oben).
+
 ## Entwürfe: Status ehrlich und mit Kontext
 Jeder Eintrag in `ergebnisse.entwuerfe` hat einen `status`:
 - „Entwurf“ – wartet auf deine Freigabe (gelb)
