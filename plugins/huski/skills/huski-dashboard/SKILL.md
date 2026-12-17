@@ -40,6 +40,11 @@ Regeln: **Jede Zahl im Dashboard muss sich auf das gewählte Objekt reduzieren l
 ## Frag HusKI
 Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein kleines Fenster mit Schnellfragen und einem Eingabefeld; ein Klick öffnet Claude mit der Frage und dem aktuellen Bezug (alle Objekte, ein Objekt oder ein Mietvertrag). Dort sprichst du per Sprachmodus weiter. (Echte Sprache direkt im Dashboard ist für den HusKI-Dienst vorgesehen.)
 
+## Ergebnis „Mietkonto“ (Schlüssel `monat`): kompakt statt Monatsliste
+`ergebnisse.monat` heißt „Mietkonto <Jahr>“ und enthält je Objekt und Monat einen Eintrag:
+`{"objekt": "...", "monat": "JJJJ-MM", "status": "belegt|erwartet", "posten": [["Miete Familie Berg", 980, "ein"], ["Hausgeld", 213, "aus"], …], "zu_klaeren": [{"titel": "…", "betrag": 412.30}]}`
+Alle Beträge aus den Kontoauszügen; `erwartet`, solange Zahlungen des Monats noch fehlen. Unklare Posten nicht in `posten`, sondern in `zu_klaeren`. Das Dashboard zeigt daraus drei Kacheln (Einnahmen, Ausgaben, Überschuss), die Posten „Zu klären“, ein Balkendiagramm über zwölf Monate und erst nach Antippen eines Monats dessen Posten – keine lange Monatsliste mehr.
+
 ## Entwürfe: Status ehrlich und mit Kontext
 Jeder Eintrag in `ergebnisse.entwuerfe` hat einen `status`:
 - „Entwurf“ – wartet auf deine Freigabe (gelb)

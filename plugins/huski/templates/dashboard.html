@@ -225,6 +225,13 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .opwin .tasks{background:var(--surface);border-radius:14px}
 .opx{position:absolute;top:14px;right:16px;border:0;background:var(--surface);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;box-shadow:var(--shadow)}
 .opwin .opd{background:var(--surface)}
+.klar{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--warn-soft)}.klar b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--warn);margin-bottom:4px}.klar div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}.klar span{color:var(--muted);white-space:nowrap}
+.mbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:16px 0 4px;height:120px;align-items:end}
+.mb{border:0;background:none;padding:4px 0 0;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}.mb:hover,.mb.on{background:var(--panel)}
+.mb .bb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.mb i{display:block;width:34%;border-radius:3px 3px 0 0;min-height:2px}
+.mb i.in,.mleg i.in{background:var(--fjord)}.mb i.out,.mleg i.out{background:#b8c3cc}.mb.erw i{opacity:.45}
+.mb small{font-size:10.5px;color:var(--muted)}.mb.on small{color:var(--ink);font-weight:600}
+.mleg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:10px}.mleg span{display:flex;align-items:center;gap:5px}.mleg i{display:inline-block;width:10px;height:10px;border-radius:2px}
 </style>
 </head>
 <body>
@@ -963,20 +970,712 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
    ]
   },
   "monat": {
-   "name": "Monatsabschluss November",
-   "unter": "Einnahmen, Ausgaben, Überschuss",
+   "name": "Mietkonto 2026",
+   "unter": "Wirtschaftsjahr Januar bis Dezember, laut Kontoauszug",
    "eintraege": [
     {
      "objekt": "linden5",
-     "einnahmen": 980,
-     "ausgaben": 395,
-     "titel": "Lindenstraße 5"
+     "monat": "2026-01",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
     },
     {
      "objekt": "markt12",
-     "einnahmen": 7450,
-     "ausgaben": 3480,
-     "titel": "Am Markt 12"
+     "monat": "2026-01",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-02",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ],
+      [
+       "Grundbesitzabgaben",
+       86.5,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-02",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ],
+      [
+       "Grundbesitzabgaben",
+       640,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-03",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-03",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-04",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-04",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-05",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ],
+      [
+       "Grundbesitzabgaben",
+       86.5,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-05",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ],
+      [
+       "Grundbesitzabgaben",
+       640,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-06",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-06",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ],
+      [
+       "Dachrinne Reparatur",
+       1380,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-07",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-07",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-08",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ],
+      [
+       "Grundbesitzabgaben",
+       86.5,
+       "aus"
+      ]
+     ],
+     "status": "belegt",
+     "zu_klaeren": [
+      {
+       "titel": "Stadtwerke: zwei Rechnungen ohne Zuordnung",
+       "betrag": 412.3
+      }
+     ]
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-08",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ],
+      [
+       "Grundbesitzabgaben",
+       640,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-09",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-09",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-10",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-10",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-11",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ],
+      [
+       "Grundbesitzabgaben",
+       86.5,
+       "aus"
+      ],
+      [
+       "Wartung Gastherme",
+       132.66,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-11",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       1750,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ],
+      [
+       "Grundbesitzabgaben",
+       640,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
+    },
+    {
+     "objekt": "linden5",
+     "monat": "2026-12",
+     "posten": [
+      [
+       "Miete Familie Berg",
+       980,
+       "ein"
+      ],
+      [
+       "Hausgeld",
+       310,
+       "aus"
+      ],
+      [
+       "Darlehensrate",
+       420,
+       "aus"
+      ]
+     ],
+     "status": "erwartet"
+    },
+    {
+     "objekt": "markt12",
+     "monat": "2026-12",
+     "posten": [
+      [
+       "Miete Café Nord",
+       2100,
+       "ein"
+      ],
+      [
+       "Miete Praxis Dr. Lenz",
+       3600,
+       "ein"
+      ],
+      [
+       "Miete Optik Weber",
+       500,
+       "ein"
+      ],
+      [
+       "Darlehensrate",
+       2150,
+       "aus"
+      ],
+      [
+       "Versicherungen",
+       180,
+       "aus"
+      ]
+     ],
+     "status": "belegt"
     }
    ]
   },
@@ -1178,7 +1877,7 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 (function(){
 const D=JSON.parse(document.getElementById('data').textContent);
 const app=document.getElementById('app');
-let obj='alle',mie='alle',focus=null,shown='e:entwuerfe';
+let obj='alle',mie='alle',focus=null,shown='e:entwuerfe',selMon=null;
 const eur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0);
 const dt=s=>s&&/^\d{4}-/.test(s)?new Date(s+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'short',year:s.slice(0,4)!==D.stand.slice(0,4)?'numeric':undefined}):(s||'–');
 const today=new Date(D.stand+'T12:00');const days=s=>Math.round((new Date(s+'T12:00')-today)/864e5);
@@ -1204,10 +1903,11 @@ const fit=e=>(obj==='alle'||e.objekt===obj||e.objekt==='alle')&&(mie==='alle'||e
 const AS=a=>{const x=obj!=='alle'&&a.je_objekt&&a.je_objekt[obj];return x?{zuletzt:x.zuletzt||a.zuletzt,ergebnis:x.ergebnis}:{zuletzt:a.zuletzt,ergebnis:a.ergebnis}};
 const hour=()=>{const h=new Date().getHours();return h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend'};
 const where=e=>[obj==='alle'&&e.objekt&&e.objekt!=='alle'?O(e.objekt).kurzname:'',mie==='alle'&&e.mieter?M(e.mieter).name:''].filter(Boolean).map(esc).join(' · ');
-const cnt=k=>(D.ergebnisse[k].eintraege||[]).filter(fit).length;
+const cnt=k=>{const L=(D.ergebnisse[k].eintraege||[]).filter(fit);return L.length&&L[0].monat?new Set(L.map(e=>e.monat)).size:L.length};
 
 const FBURL='https://claude.ai/new?q='+encodeURIComponent('/feedback – Ich möchte HusKI Feedback geben.');
 
+const MN=k=>k?new Date(k+'-15').toLocaleDateString('de-DE',{month:'long'}):'';
 const DK='huski-erledigt';
 function marks(){try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return {}}}
 function setMark(k,v){try{const m=marks();if(v)m[k]=D.stand;else delete m[k];localStorage.setItem(DK,JSON.stringify(m))}catch(e){}}
@@ -1245,6 +1945,7 @@ function opAll(){const act=OPALL.filter(x=>!isDone(x.k)).sort((a,b)=>prio(a)-pri
   const g=[['ich','Bei dir'],['andere','Wartet auf andere']].map(([z,l])=>{const xs=act.filter(x=>(x.z==='ich')===(z==='ich'));return xs.length?`<div class="eyebrow" style="margin:14px 0 6px">${l} · ${xs.length}</div><div class="tasks">${xs.map(opRow).join('')}</div>`:''}).join('');
   opModal(`<h3>Alle offenen Punkte</h3>${g||'<div class="empty">Nichts offen.</div>'}`)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')opClose()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mon]');if(b){selMon=b.dataset.mon;render()}});
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){opClose();return}
   const d=e.target.closest('[data-done]');if(d){setMark(d.dataset.done,true);const inM=!!e.target.closest('#opm');setTimeout(()=>{render();if(inM){document.getElementById('opm')?.querySelector('h3')?.textContent==='Alle offenen Punkte'?opAll():opClose()}},50);return}
@@ -1257,7 +1958,6 @@ function render(){
   const pays=os.flatMap(o=>o.zahlungen.je_mieter.map(p=>({...p,objekt:o.id}))).filter(fit);
   const soll=pays.reduce((a,p)=>a+p.soll,0),ist=pays.reduce((a,p)=>a+p.ist,0),rueck=soll-ist;
   const jsoll=pays.reduce((a,p)=>a+(p.jahr_soll??p.soll),0),jist=pays.reduce((a,p)=>a+(p.jahr_ist??p.ist),0);
-  const MN=k=>k?new Date(k+'-15').toLocaleDateString('de-DE',{month:'long'}):'';
   const lzs=pays.filter(p=>p.letzte_zahlung);
   const monK=(os[0]||{}).zahlungen?.monat||'';const lzLine=lzs.length===1?`Letzte Zahlung: ${eur(lzs[0].letzte_zahlung.betrag)} am ${dt(lzs[0].letzte_zahlung.datum)} für ${MN(lzs[0].letzte_zahlung.fuer)}`:lzs.length?(()=>{const cur=pays.filter(p=>p.status==='bezahlt').length;return cur===lzs.length?`Alle ${pays.length} Mieten für ${MN(monK)} eingegangen`:`${MN(monK)}: ${cur} von ${pays.length} Mieten vollständig eingegangen`})():'';
   const auf=os.flatMap(o=>o.aufgaben.map(a=>({...a,objekt:o.id}))).filter(a=>a.status!=='erledigt'&&fit(a));
@@ -1358,6 +2058,18 @@ function detail(){
   let h=`<div class="eyebrow">Ergebnis</div><h3>${esc(E.name)}</h3><p class="lead">${esc(E.unter)}</p>`;
   if(k==='belege'){const sum=L.reduce((a,e)=>a+e.betrag,0),um=L.filter(e=>/umlagefähig/.test(e.kostenart)).reduce((a,e)=>a+e.betrag,0);const g={};L.forEach(e=>(g[e.kostenart]=g[e.kostenart]||[]).push(e));
     return h+kv([['Belege',L.length],['Summe',eur(sum)],['umlagefähig',eur(um)]])+`<table class="tb">${Object.entries(g).map(([ka,es])=>`<tr><td><b style="font-weight:600">${esc(ka)}</b>${es.map(e=>`<small>${dt(e.datum)} · ${esc(e.titel)}${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''}</small>`).join('')}</td><td>${eur(es.reduce((a,e)=>a+e.betrag,0))}</td></tr>`).join('')}<tr class="sum"><td>Gesamt</td><td>${eur(sum)}</td></tr></table>`}
+  if(k==='monat'&&L.length&&L[0].monat){
+    const ms=[...new Set(L.map(e=>e.monat))].sort(),sum=(e,t)=>(e.posten||[]).filter(p=>p[2]===t).reduce((a,p)=>a+p[1],0);
+    const per=ms.map(mk=>{const es=L.filter(e=>e.monat===mk);return {mk,es,ein:es.reduce((a,e)=>a+sum(e,'ein'),0),aus:es.reduce((a,e)=>a+sum(e,'aus'),0),erw:es.some(e=>e.status==='erwartet')}});
+    const ei=per.reduce((a,x)=>a+x.ein,0),au=per.reduce((a,x)=>a+x.aus,0),mx=Math.max(1,...per.map(x=>Math.max(x.ein,x.aus)));
+    if(!selMon||!ms.includes(selMon))selMon=ms[ms.length-1];
+    const kl=L.flatMap(e=>(e.zu_klaeren||[]).map(z=>({...z,monat:e.monat,objekt:e.objekt})));
+    const cur=per.find(x=>x.mk===selMon),MNs=mk=>new Date(mk+'-15').toLocaleDateString('de-DE',{month:'short'}).replace('.','');
+    const pl=t=>cur.es.flatMap(e=>(e.posten||[]).filter(p=>p[2]===t).map(p=>`<tr><td>${esc(p[0])}${obj==='alle'?`<small>${esc(O(e.objekt).kurzname)}</small>`:''}</td><td>${t==='aus'?'− ':''}${eur(p[1])}</td></tr>`)).join('');
+    return h+kv([['Einnahmen',eur(ei)],['Ausgaben',eur(au)],['Überschuss',eur(ei-au)]])
+      +(kl.length?`<div class="klar"><b>Zu klären · ${kl.length}</b>${kl.map(z=>`<div>${esc(z.titel)}<span>${MN(z.monat)}${obj==='alle'?' · '+esc(O(z.objekt).kurzname):''} · ${eur(z.betrag)}</span></div>`).join('')}</div>`:'')
+      +`<div class="mbars" role="list">${per.map(x=>`<button class="mb${x.mk===selMon?' on':''}${x.erw?' erw':''}" data-mon="${x.mk}" title="${MN(x.mk)}: ${eur(x.ein)} ein, ${eur(x.aus)} aus"><span class="bb"><i class="in" style="height:${x.ein/mx*100}%"></i><i class="out" style="height:${x.aus/mx*100}%"></i></span><small>${MNs(x.mk)}</small></button>`).join('')}</div><div class="mleg"><span><i class="in"></i>Einnahmen</span><span><i class="out"></i>Ausgaben</span><span>Monat antippen für Details</span></div>`
+      +`<table class="tb"><tr><td><b style="font-weight:600">${MN(selMon)} ${selMon.slice(0,4)}</b><small>${cur.erw?'noch nicht vollständig auf dem Konto':'laut Kontoauszug belegt'}</small></td><td></td></tr>${pl('ein')}${pl('aus')}<tr class="sum"><td>Saldo ${MN(selMon)}</td><td style="color:var(--${cur.ein-cur.aus<0?'crit':'good'})">${eur(cur.ein-cur.aus)}</td></tr></table>`}
   if(k==='monat'){const ei=L.reduce((a,e)=>a+e.einnahmen,0),au=L.reduce((a,e)=>a+e.ausgaben,0);
     return h+kv([['Einnahmen',eur(ei)],['Ausgaben',eur(au)],['Überschuss',eur(ei-au)]])+`<table class="tb">${L.map(e=>`<tr><td>${esc(e.titel)}<small>${eur(e.einnahmen)} Einnahmen · ${eur(e.ausgaben)} Ausgaben</small></td><td>${eur(e.einnahmen-e.ausgaben)}</td></tr>`).join('')}<tr class="sum"><td>Überschuss</td><td>${eur(ei-au)}</td></tr></table>`}
   if(k==='nk'){const ko=L.reduce((a,e)=>a+e.kosten,0),vo=L.reduce((a,e)=>a+e.voraus,0);
