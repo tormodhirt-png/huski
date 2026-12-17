@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.7.6">
+<meta name="huski-vorlage" content="0.7.7">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2247,7 +2247,7 @@ function renderMain(){
     </div>
     <div class="col">
       <section class="sec"><h2>Auf einen Blick</h2><div class="tiles">
-        <button class="card tile ${OP.some(x=>days(x.d)<0)?'att crit':hoch?'att':''}" data-go="auf"><span class="k">Offene Punkte <span class="dot ${OP.some(x=>days(x.d)<0)?'crit':hoch?'warn':'good'}"></span></span><span class="v">${OP.length}</span><span class="h">${OP.filter(x=>days(x.d)<0).length?OP.filter(x=>days(x.d)<0).length+' überfällig, davon '+OP.filter(x=>days(x.d)<0&&x.z!=='ich').length+' bei anderen':hoch?hoch+' dringend':'alles im Plan'}</span></button>
+        <button class="card tile ${OP.some(x=>days(x.d)<0)?'att crit':hoch?'att':''}" data-all="1"><span class="k">Offene Punkte <span class="dot ${OP.some(x=>days(x.d)<0)?'crit':hoch?'warn':'good'}"></span></span><span class="v">${OP.length}</span><span class="h">${OP.filter(x=>days(x.d)<0).length?OP.filter(x=>days(x.d)<0).length+' überfällig, davon '+OP.filter(x=>days(x.d)<0&&x.z!=='ich').length+' bei anderen':hoch?hoch+' dringend':'alles im Plan'}</span></button>
         <button class="card tile ${fr.some(f=>days(f.datum)<=30)?'att':''}" data-go="auf"><span class="k">Fristen 60 Tage <span class="dot ${fr.length?'warn':'good'}"></span></span><span class="v">${fr.length}</span><span class="h">${fr[0]?'nächste: '+esc(fr[0].titel):'keine'}</span></button>
         <button class="card tile ${rueck>0?'att crit':''}" data-go="pay"><span class="k">Rückstand <span class="dot ${rueck>0?'crit':'good'}"></span></span><span class="v">${rueck>0?eur(rueck).replace(/\s?€/,''):'0'}</span><span class="h">${rueck>0?'Euro offen diesen Monat':'alle Mieten da'}</span></button>
         <button class="card tile" data-f="e:belege"><span class="k">Neue Belege <span class="dot good"></span></span><span class="v">${bel.length}</span><span class="h">automatisch zugeordnet</span></button>
