@@ -51,6 +51,14 @@ Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein k
 - `voraus_seit` und `voraus_ist` aus den Kontoauszügen (Nebenkostenanteil der Mietzahlungen).
 Fehlen Vorauszahlungen für einen Teil des Jahres, zeigt das Dashboard den fehlenden Betrag. Prüfe dann im Mietvertrag, ob die Umlage der Betriebskosten vereinbart ist, und lege einen offenen Punkt an („Nachforderung Betriebskosten Jan–Okt prüfen“). Die abgeschlossene Abrechnung des Vorjahres kommt nach `vorjahr`.
 
+## Anlage V: Prognose im laufenden Jahr
+`ergebnisse.anlagev.prognose` je Objekt:
+`{"objekt": "...", "stand": "JJJJ-MM-TT", "einnahmen": [["Kaltmiete", 11760, "Kontoauszüge Jan–Dez"], …], "werbungskosten": [["Schuldzinsen Darlehen", 2140, "Zinsanteil laut Darlehenskonto"], ["AfA Gebäude (2 %)", 3180, "Kaufvertrag"], …], "ausblick": [["Nebenkosten-Nachzahlung 2026 (Prognose)", 1500, "Zufluss voraussichtlich 2027"]], "hinweise": ["…"]}`
+- Zuflussprinzip: Einnahmen und Kosten zählen im Jahr der Zahlung. Offene Forderungen (z. B. Nebenkosten-Nachzahlung) gehören in `ausblick`, nicht in die Summe.
+- Werbungskosten: Schuldzinsen (keine Tilgung), AfA (meist 2 % des Gebäudeanteils), Hausgeld ohne Instandhaltungsrücklage, Grundbesitzabgaben, Reparaturen, Versicherungen. Jede Zeile mit Quelle.
+- Optional `grenzsteuersatz` (nur wenn der Vermieter ihn nennt) für eine grobe Euro-Schätzung der Steuerwirkung.
+- Bei Vermietung an Angehörige die 66-%-Grenze der ortsüblichen Miete prüfen und als offenen Punkt anlegen, wenn unklar. Immer „Prognose, keine Steuerberatung“.
+
 ## Jede Zahl erklärt
 Zu jeder errechneten Zahl gehört eine kurze, aufklappbare Erklärung „So ist gerechnet“: woher die Werte stammen (Kontoauszug, Wirtschaftsplan, Mietvertrag, Beleg) und wie gerechnet wurde. Lieber „vorläufig“ dazuschreiben als eine Scheingenauigkeit erzeugen.
 

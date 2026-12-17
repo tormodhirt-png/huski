@@ -237,6 +237,7 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .nkm{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:8px}.nkm i{height:8px;border-radius:2px;background:var(--line)}.nkm i.ok{background:var(--fjord)}.nkm i.no{background:var(--warn)}
 .nkw{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--warn-soft);font-size:13px;line-height:1.45}
 details.calc{margin:14px 0 8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}details.calc summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--fjord)}details.calc ul{margin:10px 0 2px;padding-left:18px;font-size:13px;line-height:1.5;color:var(--muted)}details.calc li{margin:4px 0}details.calc b{color:var(--ink);font-weight:600}
+.ausb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--fjord-soft)}.ausb b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fjord);margin-bottom:4px}.ausb div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}.ausb small{display:block;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -1826,8 +1827,8 @@ details.calc{margin:14px 0 8px;padding:10px 14px;border:1px solid var(--line);bo
    "eintraege": []
   },
   "anlagev": {
-   "name": "Anlage V 2025",
-   "unter": "je Objekt, an Steuerberater",
+   "name": "Anlage V 2026",
+   "unter": "Prognose Einkünfte aus Vermietung",
    "eintraege": [
     {
      "objekt": "linden5",
@@ -1877,7 +1878,107 @@ details.calc{margin:14px 0 8px;padding:10px 14px;border:1px solid var(--line);bo
      ],
      "status": "an Steuerberater"
     }
-   ]
+   ],
+   "prognose": [
+    {
+     "objekt": "linden5",
+     "stand": "2026-12-16",
+     "einnahmen": [
+      [
+       "Kaltmiete",
+       11760,
+       "Kontoauszüge Jan–Dez"
+      ],
+      [
+       "Nebenkosten-Vorauszahlungen",
+       300,
+       "Kontoauszüge Nov–Dez"
+      ]
+     ],
+     "werbungskosten": [
+      [
+       "Schuldzinsen Darlehen",
+       2140,
+       "Zinsanteil laut Darlehenskonto"
+      ],
+      [
+       "AfA Gebäude (2 %)",
+       3180,
+       "Kaufpreisanteil Gebäude laut Kaufvertrag"
+      ],
+      [
+       "Hausgeld ohne Rücklage",
+       2580,
+       "Wirtschaftsplan 2026"
+      ],
+      [
+       "Grundbesitzabgaben",
+       346,
+       "Bescheid 2026"
+      ],
+      [
+       "Wartung Gastherme",
+       132.66,
+       "Rechnung November"
+      ]
+     ],
+     "hinweise": [
+      "Instandhaltungsrücklage im Hausgeld ist erst absetzbar, wenn die WEG sie tatsächlich ausgibt."
+     ],
+     "ausblick": [
+      [
+       "Nebenkosten-Nachzahlung 2026 (Prognose)",
+       1500,
+       "aus Nebenkosten 2026 – Einnahme im Jahr der Zahlung, voraussichtlich 2027"
+      ]
+     ]
+    },
+    {
+     "objekt": "markt12",
+     "stand": "2026-12-16",
+     "einnahmen": [
+      [
+       "Kaltmiete",
+       88150,
+       "Kontoauszüge Jan–Dez"
+      ],
+      [
+       "Nebenkosten-Vorauszahlungen",
+       13200,
+       "Kontoauszüge Jan–Dez"
+      ]
+     ],
+     "werbungskosten": [
+      [
+       "Schuldzinsen Darlehen",
+       13800,
+       "Zinsanteil laut Darlehenskonto"
+      ],
+      [
+       "AfA Gebäude (2 %)",
+       18400,
+       "Anlageverzeichnis"
+      ],
+      [
+       "Umlagefähige Betriebskosten",
+       11300,
+       "Belege 2026"
+      ],
+      [
+       "Reparatur Dachrinne",
+       1380,
+       "Rechnung Juni"
+      ],
+      [
+       "Versicherungen",
+       2160,
+       "Belege 2026"
+      ]
+     ],
+     "hinweise": []
+    }
+   ],
+   "grenzsteuersatz": null
   }
  },
  "bilanz": {
@@ -1992,7 +2093,7 @@ const fit=e=>(obj==='alle'||e.objekt===obj||e.objekt==='alle')&&(mie==='alle'||e
 const AS=a=>{const x=obj!=='alle'&&a.je_objekt&&a.je_objekt[obj];return x?{zuletzt:x.zuletzt||a.zuletzt,ergebnis:x.ergebnis}:{zuletzt:a.zuletzt,ergebnis:a.ergebnis}};
 const hour=()=>{const h=new Date().getHours();return h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend'};
 const where=e=>[obj==='alle'&&e.objekt&&e.objekt!=='alle'?O(e.objekt).kurzname:'',mie==='alle'&&e.mieter?M(e.mieter).name:''].filter(Boolean).map(esc).join(' · ');
-const cnt=k=>{if(k==='nk'&&D.ergebnisse.nk.laufend)return D.ergebnisse.nk.laufend.filter(fit).length;if(k==='belege'){const cm=(D.objekte[0]?.zahlungen?.monat)||D.stand.slice(0,7);return (D.ergebnisse.belege.eintraege||[]).filter(fit).filter(e=>(e.datum||'').startsWith(cm)).length}const L=(D.ergebnisse[k].eintraege||[]).filter(fit);return L.length&&L[0].monat?new Set(L.map(e=>e.monat)).size:L.length};
+const cnt=k=>{if(k==='nk'&&D.ergebnisse.nk.laufend)return D.ergebnisse.nk.laufend.filter(fit).length;if(k==='anlagev'&&D.ergebnisse.anlagev.prognose){const P=D.ergebnisse.anlagev.prognose.filter(fit);const r=P.reduce((a,e)=>a+e.einnahmen.reduce((x,p)=>x+p[1],0)-e.werbungskosten.reduce((x,p)=>x+p[1],0),0);return P.length?(r<0?'−':'+')+Math.round(Math.abs(r)/1000)+'k':0}if(k==='belege'){const cm=(D.objekte[0]?.zahlungen?.monat)||D.stand.slice(0,7);return (D.ergebnisse.belege.eintraege||[]).filter(fit).filter(e=>(e.datum||'').startsWith(cm)).length}const L=(D.ergebnisse[k].eintraege||[]).filter(fit);return L.length&&L[0].monat?new Set(L.map(e=>e.monat)).size:L.length};
 
 const FBURL='https://claude.ai/new?q='+encodeURIComponent('/feedback – Ich möchte HusKI Feedback geben.');
 
@@ -2187,6 +2288,19 @@ function detail(){
      +(vj.length?`<div class="eyebrow" style="margin:16px 0 4px">${esc(E.vorjahr.name)}</div><table class="tb">${vj.map(e=>{const d=e.kosten-e.voraus;return `<tr><td>${esc(e.titel)}<small>${esc(e.status||'')}</small></td><td style="color:var(--${d>0?'warn':'good'})">${d>0?'Nachzahlung '+eur(d):'Guthaben '+eur(-d)}</td></tr>`}).join('')}</table>`:'')}
   if(k==='nk'){const ko=L.reduce((a,e)=>a+e.kosten,0),vo=L.reduce((a,e)=>a+e.voraus,0);
     return h+kv([['Kosten',eur(ko)],['Vorauszahlungen',eur(vo)],[ko>vo?'Nachzahlungen':'Guthaben',eur(Math.abs(ko-vo))]])+`<table class="tb">${L.map(e=>{const d=e.kosten-e.voraus;return `<tr><td>${esc(e.titel)}<small>${eur(e.kosten)} Kosten · ${eur(e.voraus)} vorausgezahlt${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''}</small></td><td style="color:var(--${d>0?'warn':'good'})">${d>0?'Nachzahlung '+eur(d):'Guthaben '+eur(-d)}</td></tr>`}).join('')}</table>`}
+  if(k==='anlagev'&&E.prognose){const P=E.prognose.filter(fit);if(!P.length)return h+'<div class="empty">Für diese Auswahl liegt noch keine Prognose vor.</div>';
+    const S=(e,t)=>e[t].reduce((a,p)=>a+p[1],0),ein=P.reduce((a,e)=>a+S(e,'einnahmen'),0),wk=P.reduce((a,e)=>a+S(e,'werbungskosten'),0),erg=ein-wk,gs=E.grenzsteuersatz;
+    const tbl=(e,t,neg)=>e[t].map(p=>`<tr><td>${esc(p[0])}<small>${esc(p[2]||'')}</small></td><td>${neg?'− ':''}${eur(p[1])}</td></tr>`).join('');
+    return h+kv([['Einnahmen',eur(ein)],['Werbungskosten',eur(wk)],[erg<0?'Verlust':'Überschuss',eur(Math.abs(erg))]])
+      +(gs?`<div class="nkw" style="background:var(--${erg<0?'good':'warn'}-soft)">Grobe Steuerwirkung bei ${gs} % Grenzsteuersatz: etwa ${eur(Math.abs(erg)*gs/100)} ${erg<0?'weniger':'mehr'} Einkommensteuer.</div>`:`<div class="nkw" style="background:var(--panel)">${erg<0?'Ein Verlust aus Vermietung mindert deine übrigen steuerpflichtigen Einkünfte.':'Der Überschuss erhöht deine steuerpflichtigen Einkünfte.'} Für eine Euro-Schätzung der Steuer nennt HusKI auf Wunsch deinen ungefähren Grenzsteuersatz.</div>`)
+      +P.map(e=>`<table class="tb" style="margin-top:14px"><tr><td><b style="font-weight:600">${esc(O(e.objekt).kurzname)}</b><small>Stand ${dt(e.stand)} · hochgerechnet bis 31.12.</small></td><td></td></tr>${tbl(e,'einnahmen')}${tbl(e,'werbungskosten',true)}<tr class="sum"><td>${S(e,'einnahmen')-S(e,'werbungskosten')<0?'Verlust':'Überschuss'}</td><td>${eur(S(e,'einnahmen')-S(e,'werbungskosten'))}</td></tr></table>${(e.ausblick||[]).length?`<div class="ausb"><b>Noch offen, fließt später zu</b>${e.ausblick.map(a=>`<div><span>${esc(a[0])}<small>${esc(a[2]||'')}</small></span><span>+ ${eur(a[1])}</span></div>`).join('')}</div>`:''}${(e.hinweise||[]).map(x=>`<div class="nkw">${esc(x)}</div>`).join('')}`).join('')
+      +`<details class="calc"><summary>So ist gerechnet</summary><ul>
+        <li><b>Einnahmen:</b> Kaltmiete und Nebenkosten-Vorauszahlungen, die laut Kontoauszug im Jahr eingegangen sind (Zuflussprinzip); fehlende Monate bis Dezember hochgerechnet.</li>
+        <li><b>Werbungskosten:</b> im Jahr gezahlte Kosten laut Belegen und Kontoauszügen – Schuldzinsen (nicht die Tilgung), Hausgeld ohne Instandhaltungsrücklage, Grundbesitzabgaben, Reparaturen, Versicherungen.</li>
+        <li><b>Noch offene Forderungen</b> wie eine Nebenkosten-Nachzahlung zählen steuerlich erst im Jahr, in dem das Geld eingeht (Zuflussprinzip). Sie stehen deshalb gesondert und nicht in der Summe für dieses Jahr.</li>
+        <li><b>AfA:</b> in der Regel 2 % des Gebäudeanteils am Kaufpreis pro Jahr (Grund und Boden wird nicht abgeschrieben).</li>
+        <li>Vorläufig. Die endgültige Anlage V erstellt HusKI nach Jahresende aus allen Belegen für deinen Steuerberater.</li></ul></details>
+      <div class="nkw" style="background:var(--panel)">Wichtig bei Vermietung an Angehörige: Liegt die Miete unter 66 % der ortsüblichen Miete, sind die Werbungskosten nur eingeschränkt oder anteilig absetzbar. HusKI prüft das mit dir. Keine Steuerberatung – bitte mit deinem Steuerberater abstimmen.</div>`}
   if(k==='anlagev'){return h+L.map(e=>{const wk=e.posten.reduce((a,p)=>a+p[1],0);return `<table class="tb" style="margin-bottom:14px"><tr><td><b style="font-weight:600">${esc(e.titel)}</b><small>${esc(e.status)}</small></td><td></td></tr><tr><td>Mieteinnahmen</td><td>${eur(e.einnahmen)}</td></tr>${e.posten.map(p=>`<tr><td>${esc(p[0])}</td><td>− ${eur(p[1])}</td></tr>`).join('')}<tr class="sum"><td>Überschuss</td><td>${eur(e.einnahmen-wk)}</td></tr></table>`}).join('')||'<div class="empty">Für diese Auswahl gibt es hier noch nichts.</div>'}
   return h+rows(L.sort((a,b)=>(b.datum||'').localeCompare(a.datum||'')));
 }
