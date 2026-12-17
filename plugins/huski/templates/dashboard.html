@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.6.7">
+<meta name="huski-vorlage" content="0.6.8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -241,6 +241,7 @@ details.calc{margin:14px 0 8px;padding:10px 14px;border:1px solid var(--line);bo
 .ausb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--fjord-soft)}.ausb b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fjord);margin-bottom:4px}.ausb div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}.ausb small{display:block;color:var(--muted);font-size:12px}
 .ktx{margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink)}.ktx.ans{color:var(--muted)}.ktx.ans::before{content:"↩ ";color:var(--fjord)}
 details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);padding:6px 0}
+.ford{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--fjord-soft)}.ford b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fjord);margin-bottom:4px}.ford div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}.ford span{color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1464,10 +1465,12 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
       ]
      ],
      "status": "belegt",
-     "zu_klaeren": [
+     "forderungen": [
       {
-       "titel": "Stadtwerke: zwei Rechnungen ohne Zuordnung",
-       "betrag": 412.3
+       "titel": "Stadtwerke-Abrechnung Strom/Gas – laut Mietvertrag vom Mieter zu tragen",
+       "betrag": 412.3,
+       "mieter": "berg",
+       "status": "offen"
       }
      ]
     },
@@ -2271,10 +2274,11 @@ function detail(){
     const per=ms.map(mk=>{const es=L.filter(e=>e.monat===mk);return {mk,es,ein:es.reduce((a,e)=>a+sum(e,'ein'),0),aus:es.reduce((a,e)=>a+sum(e,'aus'),0),erw:es.some(e=>e.status==='erwartet')}});
     const ei=per.reduce((a,x)=>a+x.ein,0),au=per.reduce((a,x)=>a+x.aus,0),mx=Math.max(1,...per.map(x=>Math.max(x.ein,x.aus)));
     if(!selMon||!ms.includes(selMon))selMon=ms[ms.length-1];
-    const kl=L.flatMap(e=>(e.zu_klaeren||[]).map(z=>({...z,monat:e.monat,objekt:e.objekt})));
+    const kl=L.flatMap(e=>(e.zu_klaeren||[]).map(z=>({...z,monat:e.monat,objekt:e.objekt}))),fo=L.flatMap(e=>(e.forderungen||[]).map(z=>({...z,monat:e.monat,objekt:e.objekt}))).filter(z=>z.status!=='bezahlt');
     const cur=per.find(x=>x.mk===selMon),MNs=mk=>new Date(mk+'-15').toLocaleDateString('de-DE',{month:'short'}).replace('.','');
     const pl=t=>cur.es.flatMap(e=>(e.posten||[]).filter(p=>p[2]===t).map(p=>`<tr><td>${esc(p[0])}${obj==='alle'?`<small>${esc(O(e.objekt).kurzname)}</small>`:''}</td><td>${t==='aus'?'− ':''}${eur(p[1])}</td></tr>`)).join('');
     return h+kv([['Einnahmen',eur(ei)],['Ausgaben',eur(au)],['Überschuss',eur(ei-au)]])
+      +(fo.length?`<div class="ford"><b>Weiterberechnen an Mieter · ${eur(fo.reduce((a,z)=>a+z.betrag,0))}</b>${fo.map(z=>`<div>${esc(z.titel)}<span>${MN(z.monat)}${z.mieter?' · '+esc(M(z.mieter).name):''} · ${eur(z.betrag)} · ${z.status==='bezahlt'?'bezahlt':z.status==='gestellt'?'in Rechnung gestellt':'noch nicht berechnet'}</span></div>`).join('')}</div>`:'')
       +(kl.length?`<div class="klar"><b>Zu klären · ${kl.length}</b>${kl.map(z=>`<div>${esc(z.titel)}<span>${MN(z.monat)}${obj==='alle'?' · '+esc(O(z.objekt).kurzname):''} · ${eur(z.betrag)}</span></div>`).join('')}</div>`:'')
       +`<div class="mbars" role="list">${per.map(x=>`<button class="mb${x.mk===selMon?' on':''}${x.erw?' erw':''}" data-mon="${x.mk}" title="${MN(x.mk)}: ${eur(x.ein)} ein, ${eur(x.aus)} aus"><span class="bb"><i class="in" style="height:${x.ein/mx*100}%"></i><i class="out" style="height:${x.aus/mx*100}%"></i></span><small>${MNs(x.mk)}</small></button>`).join('')}</div><div class="mleg"><span><i class="in"></i>Einnahmen</span><span><i class="out"></i>Ausgaben</span><span>Monat antippen für Details</span></div>`
       +`<table class="tb"><tr><td><b style="font-weight:600">${MN(selMon)} ${selMon.slice(0,4)}</b><small>${cur.erw?'noch nicht vollständig auf dem Konto':'laut Kontoauszug belegt'}</small></td><td></td></tr>${pl('ein')}${pl('aus')}<tr class="sum"><td>Saldo ${MN(selMon)}</td><td style="color:var(--${cur.ein-cur.aus<0?'crit':'good'})">${eur(cur.ein-cur.aus)}</td></tr></table>`}
