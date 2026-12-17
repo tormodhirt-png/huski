@@ -62,6 +62,13 @@ Fehlen Vorauszahlungen, die laut Mietvertrag geschuldet waren, sind sie eine **F
 - Optional `grenzsteuersatz` (nur wenn der Vermieter ihn nennt) für eine grobe Euro-Schätzung der Steuerwirkung.
 - Bei Vermietung an Angehörige die 66-%-Grenze der ortsüblichen Miete prüfen und als offenen Punkt anlegen, wenn unklar. Immer „Prognose, keine Steuerberatung“.
 
+## Einheitliche Begriffe für Forderungen
+Überall gleich formulieren – in Daten, Kontext-Sätzen, Entwürfen und Erklärungen:
+- **offene Forderung** – der Mieter schuldet es, die Rechnung ist noch nicht raus
+- **in Rechnung gestellt** – Rechnung ist verschickt, Zahlung steht aus
+- **bezahlt** – Geld ist laut Kontoauszug eingegangen
+Nicht verwenden: „weiterberechnen“, „noch nicht berechnet“, „als Forderung gestellt“, „Nachforderung“ für denselben Sachverhalt.
+
 ## Jede Zahl erklärt
 Zu jeder errechneten Zahl gehört eine kurze, aufklappbare Erklärung „So ist gerechnet“: woher die Werte stammen (Kontoauszug, Wirtschaftsplan, Mietvertrag, Beleg) und wie gerechnet wurde. Lieber „vorläufig“ dazuschreiben als eine Scheingenauigkeit erzeugen.
 
