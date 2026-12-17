@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.7.4">
+<meta name="huski-vorlage" content="0.7.5">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -244,6 +244,9 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
 .ford{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--fjord-soft)}.ford b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fjord);margin-bottom:4px}.ford div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0}.ford span{color:var(--muted);white-space:nowrap}
 .kv4 .kv{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:600px){.kv4 .kv{grid-template-columns:1fr 1fr}}
 .eq{margin-top:6px;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}.eq b{font-weight:600}
+.tkw.open{background:var(--panel);margin:0 -16px;padding:0 16px;border-radius:12px}.tkw+.tkw .tk{border-top:1px solid var(--line)}.tasks .tkw:first-child .tk{border-top:0}
+.chev2{flex:none;color:var(--faint);font-size:11px;width:12px;text-align:center}.opd.inl{margin:0 0 12px 34px;background:var(--surface)}
+.allv{display:flex;flex-direction:column;gap:18px}.back{align-self:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:600;font-size:13.5px;box-shadow:var(--shadow)}.allv .tasks{padding:4px 16px}
 </style>
 </head>
 <body>
@@ -2145,9 +2148,20 @@ function opRow(x){
   if(x.fb)return `<div class="tk"><a class="cb" href="${FBURL}" target="_blank" rel="noopener" title="Feedback starten"></a><a class="tt" href="${FBURL}" target="_blank" rel="noopener"><span>${esc(x.t)}</span><small>Testphase · ${dt(x.d)}</small></a></div>`;
   const ref=`„${x.t}“${obn?' ('+obn+')':''}`;
   const due=done?'erledigt':days(x.d)<0?'überfällig':days(x.d)===0?'heute':'in '+days(x.d)+' T.';
-  return `<div class="tk${done?' done':''}">${done?`<button class="cb on" data-undo="${esc(x.k)}" title="Rückgängig">✓</button>`:`<a class="cb" data-done="${esc(x.k)}" target="_blank" rel="noopener" title="Als erledigt markieren" href="${cl('HusKI: Offener Punkt erledigt – '+ref+'. Bitte in der Ablage als erledigt markieren, ins Logbuch eintragen und das Dashboard neu veröffentlichen.')}"></a>`}<button class="tt" data-op="${esc(x.k)}"><span>${esc(x.t)}</span><small>${obn?esc(obn)+' · ':''}${x.z!=='ich'?esc(ZL[x.z]||x.z)+' · ':''}${esc(x.l)}</small></button><span class="due ${done?'good':days(x.d)<0?'crit':x.c}">${due}</span></div>`;
+  return `<div class="tkw${OPEN.has(x.k)?' open':''}"><div class="tk${done?' done':''}">${done?`<button class="cb on" data-undo="${esc(x.k)}" title="Rückgängig">✓</button>`:`<a class="cb" data-done="${esc(x.k)}" target="_blank" rel="noopener" title="Als erledigt markieren" href="${cl('HusKI: Offener Punkt erledigt – '+ref+'. Bitte in der Ablage als erledigt markieren, ins Logbuch eintragen und das Dashboard neu veröffentlichen.')}"></a>`}<button class="tt" data-op="${esc(x.k)}"><span>${esc(x.t)}</span><small>${obn?esc(obn)+' · ':''}${x.z!=='ich'?esc(ZL[x.z]||x.z)+' · ':''}${esc(x.l)}</small></button><span class="due ${done?'good':days(x.d)<0?'crit':x.c}">${due}</span><span class="chev2">${OPEN.has(x.k)?'▴':'▾'}</span></div>${OPEN.has(x.k)?opInline(x):''}</div>`;
 }
-let OPALL=[];
+let OPALL=[],allView=false;
+function opInline(x){const q=x.q?`${esc(x.q.art)}: ${esc(x.q.titel)}${x.q.datum?' · '+dt(x.q.datum):''}`:'';
+  return `<div class="opd inl">
+    <div><b>Worum es geht</b><p>${x.be?esc(x.be):'<span class="mut">HusKI ergänzt die Erklärung beim nächsten Lauf.</span>'}</p></div>
+    ${x.wa?`<div><b>Warum es wichtig ist</b><p>${esc(x.wa)}</p></div>`:''}
+    ${q?`<div><b>Woher es kommt</b><p>${q}</p></div>`:''}
+    ${x.ns?`<div><b>Nächster Schritt</b><p>${esc(x.ns)}</p></div>`:''}
+    <div><b>Zuständig · Fällig</b><p>${esc(ZL[x.z]||x.z)}${x.ag?' · Agent: '+esc(x.ag):''} · ${dt(x.d)} (${days(x.d)<0?'überfällig':'in '+days(x.d)+' Tagen'})</p></div>
+    <div class="opb">${opBtns(x)}</div></div>`}
+function allHtml(){const act=OPALL.filter(x=>!isDone(x.k)).sort((a,b)=>prio(a)-prio(b)),dn=OPALL.filter(x=>isDone(x.k));
+  const g=[['ich','Bei dir'],['andere','Wartet auf andere']].map(([z,l])=>{const xs=act.filter(x=>(x.z==='ich')===(z==='ich'));return xs.length?`<section class="sec"><div class="sechead"><h2>${l} · ${xs.length}</h2></div><div class="card tasks">${xs.map(opRow).join('')}</div></section>`:''}).join('');
+  return `<div class="allv"><button class="back" data-back="1">← Zurück zur Übersicht</button><h1 style="font-size:clamp(30px,4vw,44px)">Alle offenen Punkte</h1><p class="brief">${act.length} offen · Kreis antippen = erledigt · Punkt antippen = Details</p>${g||'<div class="empty">Nichts offen. Schön.</div>'}${dn.length?`<section class="sec"><div class="sechead"><h2>Gerade abgehakt · ${dn.length}</h2></div><div class="card tasks">${dn.map(opRow).join('')}</div></section>`:''}</div>`}
 function opList(OP){
   OPALL=OP;const act=OP.filter(x=>!isDone(x.k)).sort((a,b)=>prio(a)-prio(b)),dn=OP.filter(x=>isDone(x.k));
   const top=act.slice(0,5),rest=act.length-top.length;
@@ -2172,10 +2186,12 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){opClose();return}
   const d=e.target.closest('[data-done]');if(d){setMark(d.dataset.done,true);const inM=!!e.target.closest('#opm');setTimeout(()=>{render();if(inM){document.getElementById('opm')?.querySelector('h3')?.textContent==='Alle offenen Punkte'?opAll():opClose()}},50);return}
   const u=e.target.closest('[data-undo]');if(u){setMark(u.dataset.undo,false);render();if(e.target.closest('#opm'))opClose();return}
-  if(e.target.closest('[data-all]')){opAll();return}
-  const r=e.target.closest('[data-op]');if(r){opDetail(r.dataset.op)}
+  if(e.target.closest('[data-all]')){allView=true;render();window.scrollTo(0,0);return}
+  if(e.target.closest('[data-back]')){allView=false;render();document.getElementById('auf')?.scrollIntoView();return}
+  const r=e.target.closest('[data-op]');if(r&&!e.target.closest('.opd')){const k=r.dataset.op;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render()}
 });
-function render(){
+function render(){renderMain();if(allView){app.innerHTML=allHtml()}}
+function renderMain(){
   const os=objs();
   const pays=os.flatMap(o=>o.zahlungen.je_mieter.map(p=>({...p,objekt:o.id}))).filter(fit);
   const soll=pays.reduce((a,p)=>a+p.soll,0),ist=pays.reduce((a,p)=>a+p.ist,0),rueck=soll-ist;
