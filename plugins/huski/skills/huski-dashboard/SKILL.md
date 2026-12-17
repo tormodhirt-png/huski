@@ -40,6 +40,20 @@ Regeln: **Jede Zahl im Dashboard muss sich auf das gewählte Objekt reduzieren l
 ## Frag HusKI
 Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein kleines Fenster mit Schnellfragen und einem Eingabefeld; ein Klick öffnet Claude mit der Frage und dem aktuellen Bezug (alle Objekte, ein Objekt oder ein Mietvertrag). Dort sprichst du per Sprachmodus weiter. (Echte Sprache direkt im Dashboard ist für den HusKI-Dienst vorgesehen.)
 
+## Belege: Monat oder ganzes Jahr
+`ergebnisse.belege.eintraege` enthält alle Belege des Wirtschaftsjahres (nicht nur den laufenden Monat). Das Dashboard zeigt standardmäßig den laufenden Monat und schaltet auf „Ganzes Jahr“ um, gruppiert nach Monaten. Die Zahl im Fluss ist die des laufenden Monats.
+
+## Nebenkosten: laufendes Jahr statt Nullen
+`ergebnisse.nk` hat im laufenden Jahr eine Liste `laufend` je Mieter:
+`{"objekt": "...", "mieter": "...", "titel": "...", "plan_umlagefaehig": 1800, "voraus_monat": 150, "voraus_seit": "JJJJ-MM", "voraus_ist": 300, "quelle": "Wirtschaftsplan 2026 der WEG"}`
+- Eigentumswohnung: `plan_umlagefaehig` aus dem Wirtschaftsplan (umlagefähige Positionen des Hausgelds, ohne Instandhaltungsrücklage und Verwaltung), anteilig für die Wohnung.
+- Andere Objekte: Kosten des Vorjahres als Schätzung.
+- `voraus_seit` und `voraus_ist` aus den Kontoauszügen (Nebenkostenanteil der Mietzahlungen).
+Fehlen Vorauszahlungen für einen Teil des Jahres, zeigt das Dashboard den fehlenden Betrag. Prüfe dann im Mietvertrag, ob die Umlage der Betriebskosten vereinbart ist, und lege einen offenen Punkt an („Nachforderung Betriebskosten Jan–Okt prüfen“). Die abgeschlossene Abrechnung des Vorjahres kommt nach `vorjahr`.
+
+## Jede Zahl erklärt
+Zu jeder errechneten Zahl gehört eine kurze, aufklappbare Erklärung „So ist gerechnet“: woher die Werte stammen (Kontoauszug, Wirtschaftsplan, Mietvertrag, Beleg) und wie gerechnet wurde. Lieber „vorläufig“ dazuschreiben als eine Scheingenauigkeit erzeugen.
+
 ## Ergebnis „Mietkonto“ (Schlüssel `monat`): kompakt statt Monatsliste
 `ergebnisse.monat` heißt „Mietkonto <Jahr>“ und enthält je Objekt und Monat einen Eintrag:
 `{"objekt": "...", "monat": "JJJJ-MM", "status": "belegt|erwartet", "posten": [["Miete Familie Berg", 980, "ein"], ["Hausgeld", 213, "aus"], …], "zu_klaeren": [{"titel": "…", "betrag": 412.30}]}`

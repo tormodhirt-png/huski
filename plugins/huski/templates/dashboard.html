@@ -232,6 +232,11 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .mb i.in,.mleg i.in{background:var(--fjord)}.mb i.out,.mleg i.out{background:#b8c3cc}.mb.erw i{opacity:.45}
 .mb small{font-size:10.5px;color:var(--muted)}.mb.on small{color:var(--ink);font-weight:600}
 .mleg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:10px}.mleg span{display:flex;align-items:center;gap:5px}.mleg i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.seg{display:inline-flex;background:var(--panel);border-radius:999px;padding:3px;margin:12px 0 4px}.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.nkr{padding:14px 0;border-top:1px solid var(--line)}.nkr:first-of-type{margin-top:12px}.nkh{display:flex;justify-content:space-between;align-items:center;gap:10px}.nkh b{font-weight:600}.nkr>small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.nkm{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:8px}.nkm i{height:8px;border-radius:2px;background:var(--line)}.nkm i.ok{background:var(--fjord)}.nkm i.no{background:var(--warn)}
+.nkw{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--warn-soft);font-size:13px;line-height:1.45}
+details.calc{margin:14px 0 8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}details.calc summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--fjord)}details.calc ul{margin:10px 0 2px;padding-left:18px;font-size:13px;line-height:1.5;color:var(--muted)}details.calc li{margin:4px 0}details.calc b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -916,7 +921,7 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
    ]
   },
   "belege": {
-   "name": "Belege Dezember",
+   "name": "Belege",
    "unter": "erfasst und zugeordnet",
    "eintraege": [
     {
@@ -965,6 +970,54 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
      "titel": "WEG · Hausgeld Dezember",
      "betrag": 310,
      "kostenart": "Hausgeld",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "linden5",
+     "datum": "2026-11-18",
+     "titel": "Heizungsbau · Wartung Gastherme",
+     "betrag": 132.66,
+     "kostenart": "Wartung (umlagefähig)",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "linden5",
+     "datum": "2026-08-14",
+     "titel": "Stadtwerke · Abrechnung",
+     "betrag": 412.3,
+     "kostenart": "Versorgung (umlagefähig)",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "markt12",
+     "datum": "2026-06-22",
+     "titel": "Dachdecker · Reparatur Dachrinne",
+     "betrag": 1380,
+     "kostenart": "Instandhaltung",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "linden5",
+     "datum": "2026-02-15",
+     "titel": "Stadt · Grundbesitzabgaben Q1",
+     "betrag": 86.5,
+     "kostenart": "Grundsteuer (umlagefähig)",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "markt12",
+     "datum": "2026-02-15",
+     "titel": "Stadt · Grundbesitzabgaben Q1",
+     "betrag": 640,
+     "kostenart": "Grundsteuer (umlagefähig)",
+     "status": "zugeordnet"
+    },
+    {
+     "objekt": "markt12",
+     "datum": "2026-01-10",
+     "titel": "Versicherung · Haftpflicht",
+     "betrag": 180,
+     "kostenart": "Versicherung (umlagefähig)",
      "status": "zugeordnet"
     }
    ]
@@ -1699,42 +1752,78 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
    ]
   },
   "nk": {
-   "name": "Nebenkosten 2025",
-   "unter": "Abrechnung je Mieter",
-   "eintraege": [
+   "name": "Nebenkosten 2026",
+   "unter": "laufendes Jahr, vorläufig",
+   "laufend": [
+    {
+     "objekt": "linden5",
+     "mieter": "berg",
+     "titel": "Familie Berg",
+     "plan_umlagefaehig": 1800,
+     "voraus_monat": 150,
+     "voraus_seit": "2026-11",
+     "voraus_ist": 300,
+     "quelle": "Wirtschaftsplan 2026 der WEG"
+    },
     {
      "objekt": "markt12",
      "mieter": "cafe",
      "titel": "Café Nord",
-     "kosten": 3780,
-     "voraus": 3600,
-     "status": "von dir versendet"
+     "plan_umlagefaehig": 3700,
+     "voraus_monat": 300,
+     "voraus_seit": "2026-01",
+     "voraus_ist": 3600,
+     "quelle": "Kostenschätzung aus Vorjahr"
     },
     {
      "objekt": "markt12",
      "mieter": "lenz",
      "titel": "Praxis Dr. Lenz",
-     "kosten": 5650,
-     "voraus": 6000,
-     "status": "von dir versendet"
-    },
-    {
-     "objekt": "markt12",
-     "mieter": "weber",
-     "titel": "Optik Weber",
-     "kosten": 3120,
-     "voraus": 3000,
-     "status": "von dir versendet"
-    },
-    {
-     "objekt": "linden5",
-     "mieter": "berg",
-     "titel": "Familie Berg",
-     "kosten": 1890,
-     "voraus": 1920,
-     "status": "von dir versendet"
+     "plan_umlagefaehig": 5800,
+     "voraus_monat": 500,
+     "voraus_seit": "2026-01",
+     "voraus_ist": 6000,
+     "quelle": "Kostenschätzung aus Vorjahr"
     }
-   ]
+   ],
+   "vorjahr": {
+    "name": "Abrechnung 2025",
+    "eintraege": [
+     {
+      "objekt": "markt12",
+      "mieter": "cafe",
+      "titel": "Café Nord",
+      "kosten": 3780,
+      "voraus": 3600,
+      "status": "von dir versendet"
+     },
+     {
+      "objekt": "markt12",
+      "mieter": "lenz",
+      "titel": "Praxis Dr. Lenz",
+      "kosten": 5650,
+      "voraus": 6000,
+      "status": "von dir versendet"
+     },
+     {
+      "objekt": "markt12",
+      "mieter": "weber",
+      "titel": "Optik Weber",
+      "kosten": 3120,
+      "voraus": 3000,
+      "status": "von dir versendet"
+     },
+     {
+      "objekt": "linden5",
+      "mieter": "berg",
+      "titel": "Familie Berg",
+      "kosten": 1890,
+      "voraus": 1920,
+      "status": "von dir versendet"
+     }
+    ]
+   },
+   "eintraege": []
   },
   "anlagev": {
    "name": "Anlage V 2025",
@@ -1877,7 +1966,7 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 (function(){
 const D=JSON.parse(document.getElementById('data').textContent);
 const app=document.getElementById('app');
-let obj='alle',mie='alle',focus=null,shown='e:entwuerfe',selMon=null;
+let obj='alle',mie='alle',focus=null,shown='e:entwuerfe',selMon=null,belJahr=false;
 const eur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0);
 const dt=s=>s&&/^\d{4}-/.test(s)?new Date(s+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'short',year:s.slice(0,4)!==D.stand.slice(0,4)?'numeric':undefined}):(s||'–');
 const today=new Date(D.stand+'T12:00');const days=s=>Math.round((new Date(s+'T12:00')-today)/864e5);
@@ -1903,7 +1992,7 @@ const fit=e=>(obj==='alle'||e.objekt===obj||e.objekt==='alle')&&(mie==='alle'||e
 const AS=a=>{const x=obj!=='alle'&&a.je_objekt&&a.je_objekt[obj];return x?{zuletzt:x.zuletzt||a.zuletzt,ergebnis:x.ergebnis}:{zuletzt:a.zuletzt,ergebnis:a.ergebnis}};
 const hour=()=>{const h=new Date().getHours();return h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend'};
 const where=e=>[obj==='alle'&&e.objekt&&e.objekt!=='alle'?O(e.objekt).kurzname:'',mie==='alle'&&e.mieter?M(e.mieter).name:''].filter(Boolean).map(esc).join(' · ');
-const cnt=k=>{const L=(D.ergebnisse[k].eintraege||[]).filter(fit);return L.length&&L[0].monat?new Set(L.map(e=>e.monat)).size:L.length};
+const cnt=k=>{if(k==='nk'&&D.ergebnisse.nk.laufend)return D.ergebnisse.nk.laufend.filter(fit).length;if(k==='belege'){const cm=(D.objekte[0]?.zahlungen?.monat)||D.stand.slice(0,7);return (D.ergebnisse.belege.eintraege||[]).filter(fit).filter(e=>(e.datum||'').startsWith(cm)).length}const L=(D.ergebnisse[k].eintraege||[]).filter(fit);return L.length&&L[0].monat?new Set(L.map(e=>e.monat)).size:L.length};
 
 const FBURL='https://claude.ai/new?q='+encodeURIComponent('/feedback – Ich möchte HusKI Feedback geben.');
 
@@ -1945,7 +2034,7 @@ function opAll(){const act=OPALL.filter(x=>!isDone(x.k)).sort((a,b)=>prio(a)-pri
   const g=[['ich','Bei dir'],['andere','Wartet auf andere']].map(([z,l])=>{const xs=act.filter(x=>(x.z==='ich')===(z==='ich'));return xs.length?`<div class="eyebrow" style="margin:14px 0 6px">${l} · ${xs.length}</div><div class="tasks">${xs.map(opRow).join('')}</div>`:''}).join('');
   opModal(`<h3>Alle offenen Punkte</h3>${g||'<div class="empty">Nichts offen.</div>'}`)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')opClose()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mon]');if(b){selMon=b.dataset.mon;render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mon]');if(b){selMon=b.dataset.mon;render()}const g=e.target.closest('[data-bel]');if(g){belJahr=g.dataset.bel==='j';render()}});
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){opClose();return}
   const d=e.target.closest('[data-done]');if(d){setMark(d.dataset.done,true);const inM=!!e.target.closest('#opm');setTimeout(()=>{render();if(inM){document.getElementById('opm')?.querySelector('h3')?.textContent==='Alle offenen Punkte'?opAll():opClose()}},50);return}
@@ -2056,6 +2145,13 @@ function detail(){
     <div class="eyebrow" style="margin:16px 0 4px">Offene Vorgänge</div>${rows(offen.map(x=>({...x,datum:x.faellig})))}<div class="eyebrow" style="margin:16px 0 4px">Terminierung</div><p class="lead" style="margin:0">${esc(a.zeitplan||a.rhythmus)} · nächster Lauf ${nl(a.naechster_lauf)}${AS(a).zuletzt?' · zuletzt '+esc(AS(a).zuletzt):''}</p>`}
   const E=D.ergebnisse[k],L=(E.eintraege||[]).filter(fit);
   let h=`<div class="eyebrow">Ergebnis</div><h3>${esc(E.name)}</h3><p class="lead">${esc(E.unter)}</p>`;
+  if(k==='belege'){const curM=(D.objekte[0]?.zahlungen?.monat)||D.stand.slice(0,7);const LM=belJahr?L:L.filter(e=>(e.datum||'').startsWith(curM));
+    const tg=`<div class="seg"><button class="${belJahr?'':'on'}" data-bel="m">${MN(curM)}</button><button class="${belJahr?'on':''}" data-bel="j">Ganzes Jahr ${curM.slice(0,4)}</button></div>`;
+    const sumA=LM.reduce((a,e)=>a+e.betrag,0),umA=LM.filter(e=>/umlagefähig/.test(e.kostenart)).reduce((a,e)=>a+e.betrag,0);
+    if(belJahr){const g={};LM.forEach(e=>(g[(e.datum||'').slice(0,7)]=g[(e.datum||'').slice(0,7)]||[]).push(e));
+      return h+tg+kv([['Belege',LM.length],['Summe',eur(sumA)],['umlagefähig',eur(umA)]])+`<table class="tb">${Object.keys(g).sort().reverse().map(mk=>`<tr><td><b style="font-weight:600">${MN(mk)}</b>${g[mk].sort((a,b)=>b.datum.localeCompare(a.datum)).map(e=>`<small>${dt(e.datum)} · ${esc(e.titel)}${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''} · ${eur(e.betrag)}</small>`).join('')}</td><td>${eur(g[mk].reduce((a,e)=>a+e.betrag,0))}</td></tr>`).join('')}<tr class="sum"><td>Gesamt</td><td>${eur(sumA)}</td></tr></table>`}
+    if(!LM.length)return h+tg+`<div class="empty">Im ${MN(curM)} sind noch keine Belege erfasst.</div>`;
+    h+=tg;L.length=0;LM.forEach(e=>L.push(e));}
   if(k==='belege'){const sum=L.reduce((a,e)=>a+e.betrag,0),um=L.filter(e=>/umlagefähig/.test(e.kostenart)).reduce((a,e)=>a+e.betrag,0);const g={};L.forEach(e=>(g[e.kostenart]=g[e.kostenart]||[]).push(e));
     return h+kv([['Belege',L.length],['Summe',eur(sum)],['umlagefähig',eur(um)]])+`<table class="tb">${Object.entries(g).map(([ka,es])=>`<tr><td><b style="font-weight:600">${esc(ka)}</b>${es.map(e=>`<small>${dt(e.datum)} · ${esc(e.titel)}${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''}</small>`).join('')}</td><td>${eur(es.reduce((a,e)=>a+e.betrag,0))}</td></tr>`).join('')}<tr class="sum"><td>Gesamt</td><td>${eur(sum)}</td></tr></table>`}
   if(k==='monat'&&L.length&&L[0].monat){
@@ -2072,6 +2168,23 @@ function detail(){
       +`<table class="tb"><tr><td><b style="font-weight:600">${MN(selMon)} ${selMon.slice(0,4)}</b><small>${cur.erw?'noch nicht vollständig auf dem Konto':'laut Kontoauszug belegt'}</small></td><td></td></tr>${pl('ein')}${pl('aus')}<tr class="sum"><td>Saldo ${MN(selMon)}</td><td style="color:var(--${cur.ein-cur.aus<0?'crit':'good'})">${eur(cur.ein-cur.aus)}</td></tr></table>`}
   if(k==='monat'){const ei=L.reduce((a,e)=>a+e.einnahmen,0),au=L.reduce((a,e)=>a+e.ausgaben,0);
     return h+kv([['Einnahmen',eur(ei)],['Ausgaben',eur(au)],['Überschuss',eur(ei-au)]])+`<table class="tb">${L.map(e=>`<tr><td>${esc(e.titel)}<small>${eur(e.einnahmen)} Einnahmen · ${eur(e.ausgaben)} Ausgaben</small></td><td>${eur(e.einnahmen-e.ausgaben)}</td></tr>`).join('')}<tr class="sum"><td>Überschuss</td><td>${eur(ei-au)}</td></tr></table>`}
+  if(k==='nk'&&E.laufend){const LL=E.laufend.filter(fit),yr=D.stand.slice(0,4),curMo=+D.stand.slice(5,7);
+    const rows_=LL.map(e=>{const sm=+e.voraus_seit.slice(5,7),miss=Math.max(0,sm-1),endV=e.voraus_ist+Math.max(0,12-curMo)*e.voraus_monat,prog=e.plan_umlagefaehig-endV;return {...e,sm,miss,endV,prog}});
+    const pl=rows_.reduce((a,e)=>a+e.plan_umlagefaehig,0),vi=rows_.reduce((a,e)=>a+e.voraus_ist,0),pr=rows_.reduce((a,e)=>a+e.prog,0);
+    const vj=E.vorjahr?(E.vorjahr.eintraege||[]).filter(fit):[];
+    return h+kv([['Umlagefähig (Plan)',eur(pl)],['Vorauszahlungen bis heute',eur(vi)],[pr>0?'Prognose Nachzahlung':'Prognose Guthaben',eur(Math.abs(pr))]])
+     +rows_.map(e=>`<div class="nkr"><div class="nkh"><b>${esc(e.titel)}</b><span class="chip ${e.prog>0?'warn':'good'}">${e.prog>0?'Nachzahlung ca. '+eur(e.prog):'Guthaben ca. '+eur(-e.prog)}</span></div>
+       <small>${eur(e.plan_umlagefaehig)} umlagefähig laut ${esc(e.quelle||'Plan')} · ${eur(e.voraus_monat)}/Monat Vorauszahlung${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''}</small>
+       <div class="nkm">${Array.from({length:12},(_,i)=>`<i class="${i+1<e.sm?'no':i+1<=curMo?'ok':'fut'}" title="${MN(yr+'-'+String(i+1).padStart(2,'0'))}"></i>`).join('')}</div>
+       ${e.miss?`<div class="nkw">Vorauszahlung erst seit ${MN(e.voraus_seit)}: Für Januar bis ${MN(yr+'-'+String(e.sm-1).padStart(2,'0'))} fehlen rund ${eur(e.miss*e.voraus_monat)}. Nachfordern lässt sich das mit der Abrechnung, wenn der Mietvertrag die Umlage der Betriebskosten vorsieht – HusKI prüft das. Die Abrechnung muss bis 31.12.${+yr+1} beim Mieter sein.</div>`:''}</div>`).join('')
+     +`<details class="calc"><summary>So ist gerechnet</summary><ul>
+        <li><b>Umlagefähig (Plan):</b> der auf den Mieter umlegbare Teil der Kosten für ${yr}${rows_.some(e=>/Wirtschaftsplan/.test(e.quelle||''))?' – bei der Eigentumswohnung aus dem Wirtschaftsplan der WEG (Hausgeld ohne Instandhaltungsrücklage und Verwaltung)':''}; bei anderen Objekten die Kosten des Vorjahres als Schätzung. Die Quelle steht je Mieter dabei.</li>
+        <li><b>Vorauszahlungen bis heute:</b> die Nebenkostenanteile, die laut Kontoauszug mit der Miete eingegangen sind.</li>
+        <li><b>Prognose:</b> umlagefähige Kosten minus Vorauszahlungen bis Jahresende (bisher erhalten plus noch ausstehende Monate × Monatsbetrag).</li>
+        <li><b>Fehlende Monate:</b> Monate ohne Vorauszahlung × aktueller Monatsbetrag – ein Anhaltspunkt, keine Rechnung.</li>
+        <li>Endgültig wird es erst mit der Hausgeld- bzw. Kostenabrechnung; dann rechnet HusKI die Abrechnung nach den Umlageschlüsseln im Mietvertrag.</li></ul></details>`
+     +`<div class="mleg"><span><i class="in"></i>Vorauszahlung erhalten</span><span><i style="background:var(--warn)"></i>ohne Vorauszahlung</span><span>Vorläufig – endgültig nach der Hausgeld- bzw. Kostenabrechnung</span></div>`
+     +(vj.length?`<div class="eyebrow" style="margin:16px 0 4px">${esc(E.vorjahr.name)}</div><table class="tb">${vj.map(e=>{const d=e.kosten-e.voraus;return `<tr><td>${esc(e.titel)}<small>${esc(e.status||'')}</small></td><td style="color:var(--${d>0?'warn':'good'})">${d>0?'Nachzahlung '+eur(d):'Guthaben '+eur(-d)}</td></tr>`}).join('')}</table>`:'')}
   if(k==='nk'){const ko=L.reduce((a,e)=>a+e.kosten,0),vo=L.reduce((a,e)=>a+e.voraus,0);
     return h+kv([['Kosten',eur(ko)],['Vorauszahlungen',eur(vo)],[ko>vo?'Nachzahlungen':'Guthaben',eur(Math.abs(ko-vo))]])+`<table class="tb">${L.map(e=>{const d=e.kosten-e.voraus;return `<tr><td>${esc(e.titel)}<small>${eur(e.kosten)} Kosten · ${eur(e.voraus)} vorausgezahlt${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''}</small></td><td style="color:var(--${d>0?'warn':'good'})">${d>0?'Nachzahlung '+eur(d):'Guthaben '+eur(-d)}</td></tr>`}).join('')}</table>`}
   if(k==='anlagev'){return h+L.map(e=>{const wk=e.posten.reduce((a,p)=>a+p[1],0);return `<table class="tb" style="margin-bottom:14px"><tr><td><b style="font-weight:600">${esc(e.titel)}</b><small>${esc(e.status)}</small></td><td></td></tr><tr><td>Mieteinnahmen</td><td>${eur(e.einnahmen)}</td></tr>${e.posten.map(p=>`<tr><td>${esc(p[0])}</td><td>− ${eur(p[1])}</td></tr>`).join('')}<tr class="sum"><td>Überschuss</td><td>${eur(e.einnahmen-wk)}</td></tr></table>`}).join('')||'<div class="empty">Für diese Auswahl gibt es hier noch nichts.</div>'}
