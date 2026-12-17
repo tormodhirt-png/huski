@@ -40,6 +40,12 @@ Regeln: **Jede Zahl im Dashboard muss sich auf das gewählte Objekt reduzieren l
 ## Frag HusKI
 Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein kleines Fenster mit Schnellfragen und einem Eingabefeld; ein Klick öffnet Claude mit der Frage und dem aktuellen Bezug (alle Objekte, ein Objekt oder ein Mietvertrag). Dort sprichst du per Sprachmodus weiter. (Echte Sprache direkt im Dashboard ist für den HusKI-Dienst vorgesehen.)
 
+## Mietkonto: kumuliert im laufenden Wirtschaftsjahr
+Die Hauptzahl im Dashboard ist das kumulierte Mietkonto des laufenden Wirtschaftsjahres (bei Vermietung = Kalenderjahr), nicht der Monat. Je Eintrag in `zahlungen.je_mieter` zusätzlich pflegen:
+- `jahr_soll`, `jahr_ist` – Soll- und Ist-Miete seit 1. Januar (aus Mietvertrag und Kontoauszügen)
+- `letzte_zahlung` – `{"datum": "JJJJ-MM-TT", "betrag": 980, "fuer": "JJJJ-MM"}`; `fuer` ist der Monat, für den die Zahlung gilt
+und auf Ebene `zahlungen`: `kumuliert_seit` (z. B. `2026-01-01`). `soll`, `ist` und `status` beziehen sich weiter auf den aktuellen Monat und erscheinen nur noch als Nebeninfo. Rückstände immer aus dem kumulierten Saldo ableiten, nicht aus dem laufenden Monat.
+
 ## Offene Punkte: immer erklärt, immer abhakbar
 Jede Aufgabe, Frist und jeder WEG-Beschluss im Dashboard braucht neben Titel und Datum diese Felder – sonst ist der Punkt für den Vermieter wertlos:
 - `id` – stabil und eindeutig (z. B. `a-therme-2027`), damit „Erledigt“ den richtigen Punkt trifft

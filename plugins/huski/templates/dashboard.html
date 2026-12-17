@@ -208,6 +208,7 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .ob{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
 .ob:hover{border-color:var(--fjord)}.ob.pri{background:var(--fjord);border-color:var(--fjord);color:#fff}
 .chip.good{background:var(--good-soft);color:var(--good)}
+.big em.off{font-style:normal;color:var(--crit);font-weight:600}.big .lz{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
 </style>
 </head>
 <body>
@@ -216,7 +217,10 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 {
  "stand": "2026-12-16",
  "vermieter": "Tormod",
- "testphase": {"feedback_faellig": "2026-12-30", "erledigt": false},
+ "testphase": {
+  "feedback_faellig": "2026-12-30",
+  "erledigt": false
+ },
  "objekte": [
   {
    "id": "linden5",
@@ -243,9 +247,17 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
       "mieter": "berg",
       "soll": 980,
       "ist": 980,
-      "status": "bezahlt"
+      "status": "bezahlt",
+      "jahr_soll": 11760,
+      "jahr_ist": 11760,
+      "letzte_zahlung": {
+       "datum": "2026-11-28",
+       "betrag": 980,
+       "fuer": "2026-12"
+      }
      }
-    ]
+    ],
+    "kumuliert_seit": "2026-01-01"
    },
    "aufgaben": [
     {
@@ -259,7 +271,11 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
      "zustaendig": "ich",
      "beschreibung": "Die jährliche Wartung der Gastherme ist im Januar fällig. Die letzte Wartung war im Januar 2026.",
      "warum": "Ohne regelmäßige Wartung drohen Ausfälle im Winter, und der Versicherungsschutz kann leiden. Die Kosten sind als Betriebskosten umlagefähig.",
-     "quelle": {"art": "Rechnung", "titel": "Wartungsrechnung Heizungsbau, Januar 2026", "datum": "2026-01-20"},
+     "quelle": {
+      "art": "Rechnung",
+      "titel": "Wartungsrechnung Heizungsbau, Januar 2026",
+      "datum": "2026-01-20"
+     },
      "naechster_schritt": "Entwurf einer Terminanfrage an den Heizungsbauer liegt bereit, mit zwei Terminvorschlägen der Mieterin."
     },
     {
@@ -272,7 +288,11 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
      "zustaendig": "ich",
      "beschreibung": "Die Verwaltung schickt die Jahresabrechnung 2026 für das Hausgeld. HusKI gleicht sie mit deinen Zahlungen ab und markiert, welche Posten auf die Mieter umlegbar sind.",
      "warum": "Sie ist die Grundlage für deine Nebenkostenabrechnung an die Mieter. Fehler fallen sonst erst auf, wenn es zu spät ist.",
-     "quelle": {"art": "Protokoll", "titel": "Eigentümerversammlung 2026, TOP 3", "datum": "2026-06-12"},
+     "quelle": {
+      "art": "Protokoll",
+      "titel": "Eigentümerversammlung 2026, TOP 3",
+      "datum": "2026-06-12"
+     },
      "naechster_schritt": "Abwarten, bis die Abrechnung kommt. HusKI meldet sich dann mit dem Prüfergebnis."
     },
     {
@@ -291,7 +311,11 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
      "mieter": "berg",
      "beschreibung": "Die letzte Anpassung der Indexmiete liegt dann zwölf Monate zurück. Eine neue Erhöhung ist ab diesem Tag möglich.",
      "warum": "Jeder Monat ohne Anpassung ist entgangene Miete, denn rückwirkend darf man nicht erhöhen.",
-     "quelle": {"art": "Mietvertrag", "titel": "Mietvertrag, § 4 Indexmiete", "datum": ""},
+     "quelle": {
+      "art": "Mietvertrag",
+      "titel": "Mietvertrag, § 4 Indexmiete",
+      "datum": ""
+     },
      "naechster_schritt": "HusKI rechnet mit dem aktuellen Verbraucherpreisindex nach und entwirft das Erhöhungsschreiben."
     }
    ],
@@ -400,21 +424,43 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
       "mieter": "cafe",
       "soll": 2100,
       "ist": 2100,
-      "status": "bezahlt"
+      "status": "bezahlt",
+      "jahr_soll": 25200,
+      "jahr_ist": 25200,
+      "letzte_zahlung": {
+       "datum": "2026-12-01",
+       "betrag": 2100,
+       "fuer": "2026-12"
+      }
      },
      {
       "mieter": "lenz",
       "soll": 3600,
       "ist": 3600,
-      "status": "bezahlt"
+      "status": "bezahlt",
+      "jahr_soll": 43200,
+      "jahr_ist": 43200,
+      "letzte_zahlung": {
+       "datum": "2026-11-30",
+       "betrag": 3600,
+       "fuer": "2026-12"
+      }
      },
      {
       "mieter": "weber",
       "soll": 1750,
       "ist": 500,
-      "status": "teilweise"
+      "status": "teilweise",
+      "jahr_soll": 21000,
+      "jahr_ist": 19750,
+      "letzte_zahlung": {
+       "datum": "2026-12-02",
+       "betrag": 500,
+       "fuer": "2026-12"
+      }
      }
-    ]
+    ],
+    "kumuliert_seit": "2026-01-01"
    },
    "aufgaben": [
     {
@@ -1171,6 +1217,10 @@ function render(){
   const os=objs();
   const pays=os.flatMap(o=>o.zahlungen.je_mieter.map(p=>({...p,objekt:o.id}))).filter(fit);
   const soll=pays.reduce((a,p)=>a+p.soll,0),ist=pays.reduce((a,p)=>a+p.ist,0),rueck=soll-ist;
+  const jsoll=pays.reduce((a,p)=>a+(p.jahr_soll??p.soll),0),jist=pays.reduce((a,p)=>a+(p.jahr_ist??p.ist),0);
+  const MN=k=>k?new Date(k+'-15').toLocaleDateString('de-DE',{month:'long'}):'';
+  const lzs=pays.filter(p=>p.letzte_zahlung);
+  const monK=(os[0]||{}).zahlungen?.monat||'';const lzLine=lzs.length===1?`Letzte Zahlung: ${eur(lzs[0].letzte_zahlung.betrag)} am ${dt(lzs[0].letzte_zahlung.datum)} für ${MN(lzs[0].letzte_zahlung.fuer)}`:lzs.length?(()=>{const cur=pays.filter(p=>p.status==='bezahlt').length;return cur===lzs.length?`Alle ${pays.length} Mieten für ${MN(monK)} eingegangen`:`${MN(monK)}: ${cur} von ${pays.length} Mieten vollständig eingegangen`})():'';
   const auf=os.flatMap(o=>o.aufgaben.map(a=>({...a,objekt:o.id}))).filter(a=>a.status!=='erledigt'&&fit(a));
   const fr=os.flatMap(o=>o.fristen.map(f=>({...f,objekt:o.id}))).filter(fit).filter(f=>days(f.datum)<=60).sort((a,b)=>a.datum.localeCompare(b.datum));
   const ueber=0,hoch=auf.filter(a=>a.prioritaet==='hoch').length;
@@ -1197,7 +1247,7 @@ function render(){
         <label class="picker"><select id="selO" aria-label="Objekt wählen"><option value="alle">Alle Objekte (${D.objekte.length})</option>${D.objekte.map(o=>`<option value="${o.id}" ${o.id===obj?'selected':''}>${esc(o.kurzname)} · ${esc(o.nutzung)}</option>`).join('')}</select></label>
         ${obj!=='alle'?`<label class="picker"><select id="selM" aria-label="Mietvertrag wählen"><option value="alle">Alle Mietverträge (${O(obj).mieter.length})</option>${O(obj).mieter.map(m=>`<option value="${m.id}" ${m.id===mie?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>`:''}
       </div>
-      <div class="big"><small>Mieteingang ${mon.slice(5)}/${mon.slice(0,4)}</small><b>${eur(ist)}</b><span>von ${eur(soll)} Soll</span></div>
+      <div class="big"><small>Wirtschaftsjahr ${mon.slice(0,4)} · bis heute</small><b>${eur(jist)}</b><span>von ${eur(jsoll)} Soll · ${jsoll-jist>0?'<em class="off">'+eur(jsoll-jist)+' offen</em>':'ausgeglichen'}</span><span class="lz">${lzLine}</span></div>
     </div>
   </header>
   <section class="sec enter"><div class="sechead"><h2>${esc(D.bilanz.zeitraum)} · für dich erledigt</h2><small>${obj==='alle'?'alle Objekte':esc(O(obj).kurzname)}</small></div><div class="bil">
@@ -1234,7 +1284,7 @@ function render(){
       <section class="sec" id="auf"><div class="sechead"><h2>Offene Punkte</h2><small>${OP.length} gesamt</small></div>
         ${opList(OP)}
       </section>
-      <section class="sec" id="pay"><div class="sechead"><h2>Mieteingänge</h2><small>${eur(ist)} von ${eur(soll)}</small></div><div class="card pay">${pays.map(p=>`<div class="r"><span>${esc(M(p.mieter).name)}<small>${obj==='alle'?esc(O(p.objekt).kurzname)+' · ':''}${p.status==='bezahlt'?'bezahlt':p.status==='teilweise'?'teilweise bezahlt':'offen'}</small></span><span>${eur(p.ist)} / ${eur(p.soll)}</span><span class="bar"><i style="width:${p.soll?p.ist/p.soll*100:0}%;background:var(--${p.status==='bezahlt'?'good':'crit'})"></i></span></div>`).join('')}</div></section>
+      <section class="sec" id="pay"><div class="sechead"><h2>Mietkonto ${mon.slice(0,4)}</h2><small>Wirtschaftsjahr, kumuliert seit 1. Jan.</small></div><div class="card pay">${pays.map(p=>{const js=p.jahr_soll??p.soll,ji=p.jahr_ist??p.ist,sal=ji-js,lz=p.letzte_zahlung,cur=p.status==='bezahlt'?'bezahlt':p.status==='teilweise'?'teilweise bezahlt':'noch offen';return `<div class="r"><span>${esc(M(p.mieter).name)}<small>${obj==='alle'?esc(O(p.objekt).kurzname)+' · ':''}${lz?`Letzte Zahlung ${eur(lz.betrag)} am ${dt(lz.datum)} für ${MN(lz.fuer)}`:'Noch keine Zahlung erfasst'} · ${MN(mon)}: ${cur}</small></span><span style="text-align:right">${eur(ji)} / ${eur(js)}<small style="color:var(--${sal<0?'crit':'good'})">${sal<0?eur(-sal)+' Rückstand':'ausgeglichen'}</small></span><span class="bar"><i style="width:${js?Math.min(100,ji/js*100):0}%;background:var(--${sal<0?'crit':'good'})"></i></span></div>`}).join('')}</div></section>
     </div>
   </div>
   <div class="foot"><span>HusKI erstellt Entwürfe. Versenden, Bezahlen und Unterschreiben bleibt bei dir.<br>Tipp: Leg dir diese Seite als Lesezeichen an (⌘D bzw. Strg+D), auf dem Handy über „Zum Home-Bildschirm“. Der Link bleibt immer gleich.</span><span>Hus<b style="color:var(--nord)">KI</b> · True Nordic</span></div>`;
