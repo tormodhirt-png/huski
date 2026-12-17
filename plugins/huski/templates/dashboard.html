@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.7.5">
+<meta name="huski-vorlage" content="0.7.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -247,6 +247,7 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
 .tkw.open{background:var(--panel);margin:0 -16px;padding:0 16px;border-radius:12px}.tkw+.tkw .tk{border-top:1px solid var(--line)}.tasks .tkw:first-child .tk{border-top:0}
 .chev2{flex:none;color:var(--faint);font-size:11px;width:12px;text-align:center}.opd.inl{margin:0 0 12px 34px;background:var(--surface)}
 .allv{display:flex;flex-direction:column;gap:18px}.back{align-self:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:600;font-size:13.5px;box-shadow:var(--shadow)}.allv .tasks{padding:4px 16px}
+.tt em.dl{display:inline-block;margin-top:4px;font-style:normal;font-size:12px;font-weight:600;color:var(--fjord)}.tt:hover em.dl{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -2148,7 +2149,7 @@ function opRow(x){
   if(x.fb)return `<div class="tk"><a class="cb" href="${FBURL}" target="_blank" rel="noopener" title="Feedback starten"></a><a class="tt" href="${FBURL}" target="_blank" rel="noopener"><span>${esc(x.t)}</span><small>Testphase · ${dt(x.d)}</small></a></div>`;
   const ref=`„${x.t}“${obn?' ('+obn+')':''}`;
   const due=done?'erledigt':days(x.d)<0?'überfällig':days(x.d)===0?'heute':'in '+days(x.d)+' T.';
-  return `<div class="tkw${OPEN.has(x.k)?' open':''}"><div class="tk${done?' done':''}">${done?`<button class="cb on" data-undo="${esc(x.k)}" title="Rückgängig">✓</button>`:`<a class="cb" data-done="${esc(x.k)}" target="_blank" rel="noopener" title="Als erledigt markieren" href="${cl('HusKI: Offener Punkt erledigt – '+ref+'. Bitte in der Ablage als erledigt markieren, ins Logbuch eintragen und das Dashboard neu veröffentlichen.')}"></a>`}<button class="tt" data-op="${esc(x.k)}"><span>${esc(x.t)}</span><small>${obn?esc(obn)+' · ':''}${x.z!=='ich'?esc(ZL[x.z]||x.z)+' · ':''}${esc(x.l)}</small></button><span class="due ${done?'good':days(x.d)<0?'crit':x.c}">${due}</span><span class="chev2">${OPEN.has(x.k)?'▴':'▾'}</span></div>${OPEN.has(x.k)?opInline(x):''}</div>`;
+  return `<div class="tkw${OPEN.has(x.k)?' open':''}"><div class="tk${done?' done':''}">${done?`<button class="cb on" data-undo="${esc(x.k)}" title="Rückgängig">✓</button>`:`<a class="cb" data-done="${esc(x.k)}" target="_blank" rel="noopener" title="Als erledigt markieren" href="${cl('HusKI: Offener Punkt erledigt – '+ref+'. Bitte in der Ablage als erledigt markieren, ins Logbuch eintragen und das Dashboard neu veröffentlichen.')}"></a>`}<button class="tt" data-op="${esc(x.k)}"><span>${esc(x.t)}</span><small>${obn?esc(obn)+' · ':''}${x.z!=='ich'?esc(ZL[x.z]||x.z)+' · ':''}${esc(x.l)}</small><em class="dl">${OPEN.has(x.k)?'Details schließen ▴':'Details anzeigen ▾'}</em></button><span class="due ${done?'good':days(x.d)<0?'crit':x.c}">${due}</span></div>${OPEN.has(x.k)?opInline(x):''}</div>`;
 }
 let OPALL=[],allView=false;
 function opInline(x){const q=x.q?`${esc(x.q.art)}: ${esc(x.q.titel)}${x.q.datum?' · '+dt(x.q.datum):''}`:'';
