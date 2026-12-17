@@ -1,7 +1,15 @@
 {
   "name": "true-nordic",
-  "owner": { "name": "True Nordic UG (haftungsbeschränkt)", "url": "https://true-nordic.de" },
+  "owner": {
+    "name": "True Nordic UG (haftungsbeschränkt)",
+    "url": "https://true-nordic.de"
+  },
   "plugins": [
-    { "name": "huski", "source": "./plugins/huski", "description": "HusKI – der kluge Helfer für dein Haus: Verwaltung vermieteter Wohn- und Gewerbeimmobilien in Deutschland." }
+    {
+      "name": "huski",
+      "source": "./plugins/huski",
+      "description": "HusKI – der kluge Helfer für dein Haus: Verwaltung vermieteter Wohn- und Gewerbeimmobilien in Deutschland.",
+      "version": "0.6.4"
+    }
   ]
 }
