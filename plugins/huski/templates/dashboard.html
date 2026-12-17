@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.7.8">
+<meta name="huski-vorlage" content="0.7.9">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2274,7 +2274,7 @@ function renderMain(){
   app.querySelectorAll('[data-obj]').forEach(b=>b.onclick=()=>{obj=b.dataset.obj;mie='alle';render();scrollTo({top:0,behavior:'smooth'})});
   app.querySelectorAll('[data-mie]').forEach(b=>b.onclick=()=>{mie=b.dataset.mie;render();scrollTo({top:0,behavior:'smooth'})});
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
-  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{focus=b.dataset.f;shown=focus;render();document.getElementById('det').scrollIntoView({behavior:'smooth'})});
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{focus=b.dataset.f;shown=focus;render();setTimeout(()=>document.getElementById('det')?.scrollIntoView({behavior:'smooth',block:'start'}),30);document.getElementById('det').scrollIntoView({behavior:'smooth'})});
   app.querySelectorAll('#cols .node').forEach(b=>b.onclick=()=>{const n=b.dataset.n;focus=focus===n?null:n;shown=n;render();document.getElementById('det').scrollIntoView({behavior:'smooth',block:'nearest'})});
   requestAnimationFrame(draw);
 }
