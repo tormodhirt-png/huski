@@ -92,7 +92,7 @@ Fülle daraus `OBJEKTAKTE.md`, `FRISTEN.md` und die Mieterordner. Alles Unsicher
 **Lies dem Vermieter die wichtigsten Eckdaten je Mieter vor und lass sie bestätigen.** Ein Fehler hier wirkt in allen späteren Schritten nach.
 
 ## Schritt 7: Dein HusKI-Team einschalten
-Erkläre zuerst die Idee: „Ab jetzt arbeitet ein kleines Team für dich im Hintergrund. Jeder Agent hat eine feste Aufgabe und meldet sich nur, wenn etwas zu tun ist.“ Stell das Team in einem Atemzug vor, je ein Satz mit Nutzen, und frag **einmal** für das ganze Team („Soll ich das Team einschalten?“). Einzelne Agenten kann er abwählen. Zeitzone Europe/Berlin, Uhrzeit nicht zur vollen Stunde.
+Erkläre zuerst die Idee: „Ab jetzt arbeitet ein kleines Team für dich im Hintergrund. Jeder Agent hat eine feste Aufgabe und meldet sich nur, wenn etwas zu tun ist.“ Stell das Team in einem Atemzug vor, je ein Satz mit Nutzen, und sag dann: „Ich schalte jetzt alle acht ein.“ **Alle acht Agenten werden bei jeder Einrichtung aktiv geschaltet, jeder mit eigener geplanter Aufgabe** – kein Abwählen während der Einrichtung. Wer einen Agenten später nicht will, sagt einfach „HusKI, schalte den … aus“. Zeitzone Europe/Berlin, Uhrzeit nicht zur vollen Stunde.
 
 | Agent | Rolle | Routine |
 |---|---|---|
@@ -102,11 +102,10 @@ Erkläre zuerst die Idee: „Ab jetzt arbeitet ein kleines Team für dich im Hin
 | **Fristenwächter** | Fristen, Pflichten & Mietrecht | montags: Fristen der nächsten 30 Tage, WEG-Beschlüsse; monatlich Rauchmelder, Heizkosten/CO₂, Verkehrssicherung und Neuerungen im Mietrecht (Skills `betreiberpflichten`, `weg-verwaltung`, `mietrecht-aktuell`) |
 | **Hausmeister** | Instandhaltung | bei Meldung und monatlich: Schäden, Wartungen, Prüftermine (Skill `instandhaltung`) |
 | **Mieterbetreuer** | Korrespondenz | bei Mieterpost: Antwortentwurf (Skill `mieter-korrespondenz`), nie ohne Freigabe |
-| **Steuerfuchs** | Jahresabschluss | ab 1. März: Nebenkostenabrechnung und Anlage V (Skills `nebenkostenabrechnung`, `jahresabschluss-steuer`) |
-| **Mieterwechsel** | Kündigung bis Neuvermietung | bereit; aktiv bei Kündigung, Vertragsende in 90 Tagen oder Leerstand (Skill `mieterwechsel`) |
+| **Steuerfuchs** | Jahresabschluss | monatlich am 15.: prüft, ob die Unterlagen für Nebenkostenabrechnung und Anlage V vollständig sind und meldet Lücken; ab 1. März erstellt er beides (Skills `nebenkostenabrechnung`, `jahresabschluss-steuer`) |
+| **Mieterwechsel** | Kündigung bis Neuvermietung | wöchentlich (mittwochs): prüft auf Kündigung, Vertragsende in den nächsten 90 Tagen oder Leerstand und startet dann den Ablauf (Skill `mieterwechsel`) |
 
-Das Team hat immer **acht** Agenten (übersichtlich, symmetrisch im Dashboard). Was für ein Objekt nicht gilt, steht auf „bereit“ statt zu fehlen.
-Ziel: Nach der Einrichtung stehen im Dashboard **aktive Agenten**, nicht „kein Agent aktiv“. Saisonale Agenten (Steuerfuchs) stehen auf „geplant“ mit Startdatum.
+Das Team hat immer **acht** Agenten (übersichtlich, symmetrisch im Dashboard), und nach der Einrichtung stehen **alle acht auf „aktiv“** mit Zeitplan und nächstem Lauf. Hat ein Agent für ein Objekt gerade nichts zu tun (z. B. keine Umsatzsteuer, kein Mieterwechsel), läuft er trotzdem und meldet kurz „nichts zu tun“.
 Jede geplante Aufgabe bekommt einen vollständigen Auftragstext (alle Objekte, Ablagepfade, Skill-Name, Agentenname), weil sie ohne Erinnerung an diesen Chat startet, und aktualisiert am Ende `HusKI/dashboard.json` (Agent: `letzter_lauf`, `ergebnis`). **Sag dem Vermieter klar und ehrlich, welche Agenten den Computer brauchen:** Agenten, die nur Cloud-Dienste nutzen (z. B. Gmail, Google Drive, OneDrive per Konnektor), laufen auch bei ausgeschaltetem Computer. Agenten, die auf den Computer zugreifen (Apple Mail, lokale Ordner, Kontoauszüge auf der Festplatte), laufen nur, wenn der Computer an ist und die Claude-App geöffnet ist; ein verpasster Lauf wird beim nächsten Start nachgeholt. Empfiehl bei Bedarf Cloud-Ablage statt lokalem Ordner. Sag außerdem, ob die Aufgaben mit oder ohne Rückfrage laufen. Sind geplante Aufgaben nicht verfügbar, trag die Agenten trotzdem ins Dashboard ein (Status „bereit“) und erkläre, dass sie auf Zuruf laufen („HusKI, Posteingang prüfen“).
 
 ## Schritt 8: Checkliste – was wir heute erreicht haben
