@@ -1,0 +1,82 @@
+{
+  "manifest_version": "0.3",
+  "name": "huski-mail",
+  "display_name": "HusKI Mail",
+  "version": "1.0.0",
+  "description": "Verbindet HusKI mit deinem Postfach bei WEB.DE, GMX, T-Online, iCloud oder einer eigenen Domain: Mails lesen, Anhänge speichern, Entwürfe anlegen. Sendet, löscht und verschiebt nie.",
+  "long_description": "Ergänzung zum HusKI-Plugin von True Nordic für Vermieter, deren Postfach nicht bei Gmail oder Microsoft liegt. Funktioniert auf Mac und Windows, egal welches Mailprogramm du sonst nutzt, über den Standardzugang IMAP. HusKI kann Ordner und Nachrichten lesen und durchsuchen, Anhänge in einen Ablageordner speichern und neue Mails oder Antworten als Entwurf im Entwürfe-Ordner deines Postfachs ablegen – auch mit Anhängen. Den Entwurf siehst du danach überall: im Browser, auf dem Handy und im Mailprogramm. Senden, Löschen, Verschieben und Markieren sind nicht enthalten. Dein Passwort bleibt verschlüsselt auf deinem Computer und geht nur an den Mailserver deines Anbieters.",
+  "author": { "name": "True Nordic UG (haftungsbeschränkt)", "email": "hello@truenordic.de" },
+  "homepage": "https://github.com/truenordic/huski",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "HUSKI_MAIL_ADRESSE": "${user_config.adresse}",
+        "HUSKI_MAIL_PASSWORT": "${user_config.passwort}",
+        "HUSKI_MAIL_NAME": "${user_config.name}",
+        "HUSKI_MAIL_SCHRIFT": "${user_config.schrift}",
+        "HUSKI_MAIL_ENTWUERFE": "${user_config.entwuerfe}",
+        "HUSKI_MAIL_ANHANG_ORDNER": "${user_config.anhang_ordner}",
+        "HUSKI_MAIL_SERVER": "${user_config.server}",
+        "HUSKI_MAIL_BENUTZER": "${user_config.benutzer}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "mail_list_mailboxes", "description": "Postfach und Ordner anzeigen" },
+    { "name": "mail_list_messages", "description": "Nachrichten eines Ordners auflisten" },
+    { "name": "mail_search", "description": "Nachrichten suchen" },
+    { "name": "mail_get_message", "description": "Eine Nachricht lesen" },
+    { "name": "mail_save_attachments", "description": "Anhänge speichern" },
+    { "name": "mail_create_draft", "description": "Neue Mail als Entwurf ablegen (nie senden)" },
+    { "name": "mail_create_reply_draft", "description": "Antwort als Entwurf ablegen (nie senden)" }
+  ],
+  "user_config": {
+    "adresse": {
+      "type": "string", "title": "Deine Mailadresse",
+      "description": "Die Adresse, die du für die Vermietung nutzt, z. B. name@web.de, name@gmx.de oder name@t-online.de.",
+      "required": true
+    },
+    "passwort": {
+      "type": "string", "title": "Passwort für Mailprogramme", "sensitive": true,
+      "description": "WEB.DE/GMX: dein Passwort (vorher in den Einstellungen „POP3/IMAP Abruf“ erlauben). T-Online: das E-Mail-Passwort aus dem E-Mail-Center. iCloud: ein app-spezifisches Passwort. Wird verschlüsselt auf deinem Computer gespeichert.",
+      "required": true
+    },
+    "name": {
+      "type": "string", "title": "Dein Name als Absender (optional)",
+      "description": "So erscheint dein Name bei Empfängern, z. B. „Erika Mustermann“.",
+      "default": "", "required": false
+    },
+    "entwuerfe": {
+      "type": "boolean", "title": "Entwürfe erlauben",
+      "description": "An: HusKI darf Entwürfe in deinem Postfach ablegen. Aus: nur lesen. Senden ist nie möglich.",
+      "default": true, "required": false
+    },
+    "schrift": {
+      "type": "string", "title": "Schriftart für Entwürfe",
+      "description": "Schriftart der Entwürfe, z. B. Arial oder Calibri.",
+      "default": "Arial", "required": false
+    },
+    "anhang_ordner": {
+      "type": "directory", "title": "Ablageordner für Anhänge",
+      "description": "Hierhin speichert HusKI Anhänge, bevor sie in deine HusKI-Ablage kommen.",
+      "default": "${HOME}/Downloads/HusKI-Anhaenge", "required": false
+    },
+    "server": {
+      "type": "string", "title": "IMAP-Server (nur bei eigener Domain)",
+      "description": "Leer lassen bei WEB.DE, GMX, T-Online, iCloud, Posteo, mail.de, freenet. Bei eigener Domain z. B. imap.ionos.de oder imap.strato.de.",
+      "default": "", "required": false
+    },
+    "benutzer": {
+      "type": "string", "title": "Benutzername (nur falls abweichend)",
+      "description": "Leer lassen, wenn der Benutzername deine Mailadresse ist.",
+      "default": "", "required": false
+    }
+  },
+  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "node": ">=18.0.0" } },
+  "keywords": ["huski", "vermieter", "imap", "web.de", "gmx", "t-online"],
+  "license": "MIT"
+}
