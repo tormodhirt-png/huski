@@ -1,0 +1,77 @@
+{
+  "manifest_version": "0.3",
+  "name": "huski-mac",
+  "display_name": "HusKI für Mac",
+  "version": "1.0.0",
+  "description": "Verbindet HusKI mit Apple Mail und Apple Kalender auf diesem Mac: Mails lesen, Anhänge speichern, Entwürfe und Termine anlegen. Sendet, löscht und verschiebt nie.",
+  "long_description": "Ergänzung zum HusKI-Plugin von True Nordic für Vermieter, die Apple Mail (auch mit iCloud-, T-Online- oder anderen Konten) und Apple Kalender nutzen. Spricht Mail und Kalender über die macOS-Automation an: Accounts und Ordner auflisten, Nachrichten suchen und lesen, Anhänge in einen Ablageordner speichern, neue Mails und Antworten als Entwurf ablegen, Termine anzeigen und anlegen. Entwürfe werden ohne offenes Fenster gespeichert, daher laufen auch geplante HusKI-Aufgaben. Senden, Löschen, Verschieben und Markieren sind nicht enthalten. Es verlassen keine Daten den Mac außer über die Unterhaltung mit Claude. Beim ersten Zugriff fragt macOS einmal, ob Claude Mail und Kalender steuern darf.",
+  "author": {
+    "name": "True Nordic UG (haftungsbeschränkt)",
+    "email": "hello@truenordic.de"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "APPLE_MCP_ALLOW_WRITE": "${user_config.allow_write}",
+        "APPLE_MCP_ATTACHMENT_DIR": "${user_config.attachment_dir}",
+        "APPLE_MCP_DEFAULT_CALENDAR": "${user_config.default_calendar}",
+        "APPLE_MCP_BLOCKED_ACCOUNTS": "${user_config.blocked_accounts}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "mail_list_mailboxes", "description": "Accounts und Ordner in Apple Mail auflisten" },
+    { "name": "mail_list_messages", "description": "Nachrichten eines Ordners auflisten" },
+    { "name": "mail_search", "description": "Nachrichten nach Betreff, Absender oder Mailtext suchen" },
+    { "name": "mail_get_message", "description": "Eine Nachricht vollständig lesen" },
+    { "name": "mail_save_attachments", "description": "Anhänge einer Nachricht in den Ablageordner speichern" },
+    { "name": "mail_create_draft", "description": "Neue Mail als Entwurf ablegen, optional mit Anhängen (nie senden)" },
+    { "name": "mail_create_reply_draft", "description": "Antwort als Entwurf ablegen (nie senden)" },
+    { "name": "calendar_list_calendars", "description": "Kalender auflisten" },
+    { "name": "calendar_list_events", "description": "Termine in einem Zeitraum anzeigen" },
+    { "name": "calendar_create_event", "description": "Termin anlegen" }
+  ],
+  "user_config": {
+    "allow_write": {
+      "type": "boolean",
+      "title": "Entwürfe und Termine erlauben",
+      "description": "An: HusKI darf Mail-Entwürfe und Kalendertermine anlegen. Aus: nur lesen. Senden, Löschen und Verschieben sind nie möglich.",
+      "default": true,
+      "required": false
+    },
+    "attachment_dir": {
+      "type": "directory",
+      "title": "Ablageordner für Anhänge",
+      "description": "Hierhin speichert HusKI Mail-Anhänge, bevor sie in deine HusKI-Ablage kommen.",
+      "default": "${HOME}/Downloads/HusKI-Anhaenge",
+      "required": false
+    },
+    "default_calendar": {
+      "type": "string",
+      "title": "Kalender für neue Termine (optional)",
+      "description": "Name des Kalenders für Fristen und Termine. Leer lassen: der erste beschreibbare Kalender.",
+      "default": "",
+      "required": false
+    },
+    "blocked_accounts": {
+      "type": "string",
+      "title": "Gesperrte Mail-Accounts (optional)",
+      "description": "Namen von Accounts in Apple Mail, die HusKI nie öffnen soll, durch Komma getrennt, z. B. private oder Familienpostfächer.",
+      "default": "",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin"],
+    "runtimes": { "node": ">=18.0.0" }
+  },
+  "keywords": ["huski", "vermieter", "apple mail", "kalender", "macos"],
+  "homepage": "https://github.com/truenordic/huski",
+  "license": "MIT"
+}

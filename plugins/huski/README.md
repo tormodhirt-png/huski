@@ -30,6 +30,9 @@ HusKI liest die Dateien in der freigegebenen Ablage sowie Mails und Kalender üb
 - „Hier ist die Rechnung vom Schornsteinfeger, bitte erfassen.“
 - „Wie stehen die Mieteingänge im Dezember?“
 
+## Apple Mail und Apple Kalender
+Wer Apple Mail nutzt, installiert zusätzlich „HusKI für Mac“ (eine Datei, Doppelklick): siehe `mac/README.md` im Repository.
+
 ## Testphase
 HusKI ist in der Testphase. Nach etwa zwei Wochen fragt HusKI nach Feedback (`/feedback`); Rückmeldungen gern auch an hello@truenordic.de.
 
