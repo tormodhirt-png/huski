@@ -14,6 +14,7 @@ Das Dashboard sieht bei jedem Vermieter **gleich aus** und zeigt **alle Objekte*
 ## Datenmodell `dashboard.json`
 Das Beispiel in `templates/dashboard.html` ist die verbindliche Referenz. Kurzform:
 - `stand`, `vermieter` (Vorname für die Begrüßung)
+- `dashboard_status` (wird nur von den Läufen gepflegt, siehe „Automatisch veröffentlichen“): `veraltet` true|false, `veroeffentlicht` (JJJJ-MM-TTThh:mm) bzw. `seit` und `grund`
 - `objekte[]`: `id`, `kurzname`, `ort`, `nutzung` (Wohnen|Eigentumswohnung|Gewerbe|gemischt; keine Abkürzungen wie ETW), `einheiten`,
   `mieter[]` (`id`, `name`, `einheit`, `miete`, `nk`, `beginn`, `ende`, `naechste_anpassung`),
   `zahlungen` (`monat`, `je_mieter[]`: `mieter`, `soll`, `ist`, `status` bezahlt|teilweise|offen),
@@ -48,6 +49,16 @@ Sie sucht je Kennung alle Stellen und meldet Fehler, wenn ein Titel eine Rechnun
 - **Fehler** (Exit-Code 1): nicht veröffentlichen. Alle genannten Stellen nachziehen und erneut prüfen. Lässt sich ein Fehler nicht aus den Unterlagen klären, veröffentliche nicht und frag den Vermieter gezielt.
 - **Hinweise:** kein Hindernis, aber prüfen (z. B. Vorgang steht nur an einer Stelle).
 - Läuft Python nicht, prüfe von Hand nach derselben Liste: Für jede Kennung alle Einträge suchen und Titel, Betrag und Status vergleichen.
+
+## Automatisch veröffentlichen
+Das Dashboard wird nicht erst auf Zuruf neu gebaut. **Jeder Lauf** – geplante Aufgabe eines Agenten oder Arbeit im Chat – veröffentlicht es am Ende selbst, wenn er `dashboard.json` geändert hat oder dort `dashboard_status.veraltet` auf `true` steht. Hat sich nichts geändert und ist nichts veraltet, wird nicht veröffentlicht.
+1. `HusKI/dashboard.json` **direkt vorher frisch lesen** (ein anderer Agent kann inzwischen geschrieben haben) und die eigenen Änderungen darauf anwenden, nicht eine ältere Kopie zurückschreiben.
+2. Prüfung laufen lassen (`scripts/dashboard_check.py`, siehe oben).
+3. Vorlage `templates/dashboard.html` frisch aus dem installierten Plugin lesen, nur den Datenblock ersetzen, als `HusKI/dashboard.html` speichern und **dasselbe Artefakt** aus `artefakt` (`slug`, `url`) aktualisieren. Eine neue Vorlagenversion wird dabei automatisch übernommen; fehlende Felder ergänzen wie oben beschrieben.
+4. Meldet das Artefakt einen Konflikt (eine neuere Version ist schon online), nichts zusammenführen: `dashboard.json` neu lesen, neu bauen und einmal erneut veröffentlichen. Die Seite entsteht vollständig aus `dashboard.json`, deshalb ist der Neubau immer richtig.
+5. **Gelungen:** `dashboard_status` auf `{"veraltet": false, "veroeffentlicht": "JJJJ-MM-TTThh:mm"}` setzen.
+6. **Nicht gelungen** (Prüfung mit Fehlern, Artefakt-Werkzeug fehlt, Konflikt auch beim zweiten Versuch): nicht veröffentlichen, sondern `dashboard_status` auf `{"veraltet": true, "seit": "JJJJ-MM-TT", "grund": "<ein Satz>"}` setzen und dem Vermieter eine kurze Nachricht schicken (in geplanten Läufen als Benachrichtigung): was nicht geklappt hat und was er tun kann. Der nächste Lauf sieht die Markierung und holt das Veröffentlichen nach, auch wenn er selbst nichts geändert hat.
+Kein neues Artefakt anlegen, wenn das Aktualisieren scheitert – sonst geht das Lesezeichen des Vermieters ins Leere. Fehlt `artefakt` noch (allererste Veröffentlichung), legt nur die Einrichtung oder ein Chat das Artefakt an, kein geplanter Lauf.
 
 **Nur eine Quelle:** Das Dashboard wird immer aus `HusKI/dashboard.json` gebaut. Nie das veröffentlichte Artefakt direkt ändern: Der nächste Lauf baut es aus `dashboard.json` neu und überschreibt solche Änderungen. Arbeiten zwei Chats gleichzeitig daran, gewinnt der letzte; deshalb vor dem Schreiben `dashboard.json` frisch lesen.
 
