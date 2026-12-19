@@ -15,7 +15,7 @@ HusKI ist ein Plugin für Claude, mit dem private Vermieter in Deutschland ihre 
 - **Dashboard:** immer gleicher Aufbau aus Quellen, Agenten, Ergebnissen, To-dos, Zahlungen und Mietern
 
 ## Befehle
-`/einrichten` · `/dashboard` · `/posteingang` · `/beleg` · `/mieterpost` · `/schaden` · `/zahlungen` · `/monatsabschluss` · `/nk-abrechnung` · `/mietanpassung` · `/jahresabschluss` · `/mietrecht`
+`/einrichten` · `/dashboard` · `/feedback` · `/posteingang` · `/beleg` · `/mieterpost` · `/schaden` · `/zahlungen` · `/monatsabschluss` · `/nk-abrechnung` · `/mietanpassung` · `/jahresabschluss` · `/mietrecht`
 
 ## Wichtig
 - HusKI erstellt **nur Entwürfe**. Versenden, Bezahlen und Unterschreiben bleibt beim Vermieter.
@@ -30,5 +30,8 @@ HusKI liest die Dateien in der freigegebenen Ablage sowie Mails und Kalender üb
 - „Hier ist die Rechnung vom Schornsteinfeger, bitte erfassen.“
 - „Wie stehen die Mieteingänge im Dezember?“
 
+## Testphase
+HusKI ist in der Testphase. Nach etwa zwei Wochen fragt HusKI nach Feedback (`/feedback`); Rückmeldungen gern auch an hello@truenordic.de.
+
 ## Anbieter und Support
-True Nordic UG (haftungsbeschränkt) · https://true-nordic.de · Support: [Support-Adresse eintragen] · Datenschutz: [Link eintragen]
+True Nordic UG (haftungsbeschränkt) · https://true-nordic.de · Support: hello@truenordic.de · Datenschutz: siehe „Was HusKI liest und sendet“; Fragen an hello@truenordic.de
