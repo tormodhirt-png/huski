@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.8.3">
+<meta name="huski-vorlage" content="0.8.4">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2219,7 +2219,9 @@ function renderMain(){
   const title=mm?`<em>${esc(mm.name)}</em>`:obj!=='alle'?`<em>${esc(O(obj).kurzname)}</em>`:`${hour()}, <em>${esc(D.vermieter)}</em>.`;
   const brief=mm?`${esc(O(obj).kurzname)} · ${esc(mm.einheit)} · Mietvertrag seit ${dt(mm.beginn)}, ${mm.ende==='unbefristet'?'unbefristet':'bis '+dt(mm.ende)}`
     :obj!=='alle'?`${esc(O(obj).ort)} · ${esc(O(obj).nutzung)} · ${O(obj).mieter.length} ${O(obj).mieter.length===1?'Mietvertrag':'Mietverträge'} · ${OP.length} offene Punkte`
-    :`${D.objekte.length} Objekte, ${D.objekte.reduce((a,o)=>a+o.mieter.length,0)} Mietverträge. Dein Team aus ${aktiv} Agenten arbeitet für dich${rueck>0?', ein Mietrückstand von '+eur(rueck):''}.`;
+    :(()=>{const no=D.objekte.length,nm=D.objekte.reduce((a,o)=>a+o.mieter.length,0),na=D.agenten.length;
+      const team=aktiv===0?'Noch kein Agent ist eingeplant':aktiv===na?`Dein Team aus ${na} Agenten arbeitet für dich`:aktiv===1?`1 von ${na} Agenten arbeitet für dich`:`${aktiv} von ${na} Agenten arbeiten für dich`;
+      return `${no} ${no===1?'Objekt':'Objekte'}, ${nm} ${nm===1?'Mietvertrag':'Mietverträge'}. ${team}${rueck>0?', ein Mietrückstand von '+eur(rueck):''}.`})();
 
   app.innerHTML=`
   <header class="enter">
