@@ -27,7 +27,29 @@ Das Beispiel in `templates/dashboard.html` ist die verbindliche Referenz. Kurzfo
 - `protokoll[]`: die letzten 5–10 echten Aktionen: `zeit`, `agent` (Funktionsname), `objekt`, optional `mieter`, `text` (ein Satz, was getan wurde)
 - `ergebnisse{}` mit festen Schlüsseln `entwuerfe`, `belege`, `monat`, `instand`, `nk`, `anlagev`; je `name` (mit Zeitraum, z. B. „Belege Dezember“), `unter`, `eintraege[]` mit `objekt`, optional `mieter`, und den Feldern aus dem Beispiel (z. B. `betrag`/`kostenart` bei Belegen, `kosten`/`voraus` bei Nebenkosten, `einnahmen`/`posten` bei Anlage V)
 
+- Optional bei jedem Eintrag, der zu einem Vorgang gehört: `vorgang` (Kennung, siehe „Vorgänge: eine Kennung, alle Stellen“). Bei `anlagev.prognose[].ausblick` steht die Kennung als viertes Element: `["Erstattung Strom/Gas", 412.3, "Rechnung L5-2026-01 – Einnahme im Jahr der Zahlung", "L5-2026-01"]`.
+
 Regeln: **Jede Zahl im Dashboard muss sich auf das gewählte Objekt reduzieren lassen.** Jeder Eintrag trägt `objekt` (und `mieter`, wenn er einen Mietvertrag betrifft), damit die Auswahl filtern kann. Keine Konto-, Ausweis- oder Steuernummern. Beträge als Zahl in Euro.
+
+## Vorgänge: eine Kennung, alle Stellen
+Ein Vorgang erscheint oft mehrfach: als offener Punkt (`aufgaben`), in der Korrespondenz (`ergebnisse.entwuerfe`), als Forderung im Mietkonto (`ergebnisse.monat[].forderungen`), bei den Betriebskosten (`nk.laufend`) und im Ausblick der Anlage V. Damit nichts auseinanderläuft:
+- **Kennung vergeben:** Jeder Eintrag zu einem Vorgang bekommt das Feld `vorgang`. Bei Rechnungen an Mieter ist die Kennung die Rechnungsnummer (z. B. `GB23-2026-01`; Objektkürzel, Jahr, laufende Nummer). Für andere Vorgänge eine kurze, sprechende Kennung (z. B. `gb23-fernwaerme-2027`). Betrifft ein Eintrag mehrere Vorgänge, eine Liste: `"vorgang": ["GB23-2026-01", "GB23-2026-02"]`.
+- **Rechnungsnummer im Titel:** Nennt ein Titel eine Rechnungsnummer, muss der Eintrag auch die passende Kennung tragen. Den Betrag im Titel (z. B. „(1.512,66 €)“) nur nennen, wenn er die Gesamtsumme des Vorgangs ist.
+- **Änderung = alle Stellen:** Wird ein Vorgang geändert (aufgeteilt, Betrag korrigiert, versendet, bezahlt, erledigt), alle Einträge mit dieser Kennung suchen und jeden nachziehen: Titel, Betrag, Status, Kontext-Satz. Wird ein Vorgang aufgeteilt (z. B. eine Rechnung in zwei), bekommt jeder Teil eine eigene Kennung, und der alte Eintrag wird überall ersetzt, nicht ergänzt.
+- **Status überall gleich:** Korrespondenz „Entwurf“ gehört zu Forderung `offen`, „von dir versendet“ zu `gestellt`, Zahlungseingang zu `bezahlt` (dann auch den offenen Punkt auf `erledigt`).
+- **Übergang:** Fehlen in einer bestehenden `dashboard.json` noch Kennungen, ergänze sie beim nächsten Lauf an allen Stellen des Vorgangs.
+
+## Prüfen vor dem Veröffentlichen
+Vor **jeder** Veröffentlichung läuft die Prüfung aus dem Plugin:
+```
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/dashboard_check.py" HusKI/dashboard.json
+```
+Sie sucht je Kennung alle Stellen und meldet Fehler, wenn ein Titel eine Rechnungsnummer ohne passende Kennung nennt, wenn der Status nicht zusammenpasst (z. B. Korrespondenz „Entwurf“, Mietkonto „in Rechnung gestellt“) oder wenn Beträge abweichen (Forderungen, Ausblick Anlage V, Betrag im Titel). Mit `--liste` zeigt sie alle Stellen je Vorgang.
+- **Fehler** (Exit-Code 1): nicht veröffentlichen. Alle genannten Stellen nachziehen und erneut prüfen. Lässt sich ein Fehler nicht aus den Unterlagen klären, veröffentliche nicht und frag den Vermieter gezielt.
+- **Hinweise:** kein Hindernis, aber prüfen (z. B. Vorgang steht nur an einer Stelle).
+- Läuft Python nicht, prüfe von Hand nach derselben Liste: Für jede Kennung alle Einträge suchen und Titel, Betrag und Status vergleichen.
+
+**Nur eine Quelle:** Das Dashboard wird immer aus `HusKI/dashboard.json` gebaut. Nie das veröffentlichte Artefakt direkt ändern: Der nächste Lauf baut es aus `dashboard.json` neu und überschreibt solche Änderungen. Arbeiten zwei Chats gleichzeitig daran, gewinnt der letzte; deshalb vor dem Schreiben `dashboard.json` frisch lesen.
 
 ## Was die Vorlage zeigt
 1. **Kopf** im True-Nordic-Stil (Nordlicht-Himmel, Berge, Logo, HusKI): Begrüßung, Kurzlage, Auswahl **Alle Objekte → Objekt → Mietvertrag**, Mieteingang des Monats

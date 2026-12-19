@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.8.4">
+<meta name="huski-vorlage" content="0.8.5">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -253,8 +253,7 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
 </head>
 <body>
 <!-- HusKI-Dashboard im Corporate Design von True Nordic. Feste Darstellung; Claude ersetzt nur den JSON-Inhalt im Daten-Block. -->
-<script id="data" type="application/json">
-{
+<script id="data" type="application/json">{
  "stand": "2026-12-16",
  "vermieter": "Tormod",
  "testphase": {
@@ -342,6 +341,25 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
      "prioritaet": "normal",
      "agent": "Fristenwächter",
      "zustaendig": "ich"
+    },
+    {
+     "id": "a-l5-2026-01",
+     "titel": "Rechnung L5-2026-01 Strom/Gas an Familie Berg freigeben (412,30 €)",
+     "faellig": "2027-01-10",
+     "status": "offen",
+     "prioritaet": "normal",
+     "agent": "Mieterbetreuer",
+     "zustaendig": "ich",
+     "mieter": "berg",
+     "vorgang": "L5-2026-01",
+     "beschreibung": "Du hast die Stadtwerke-Abrechnung für Strom und Gas (412,30 €) bezahlt. Laut Mietvertrag trägt Familie Berg diese Kosten. Die Rechnung an Familie Berg liegt als Entwurf bereit.",
+     "warum": "Ohne Rechnung bleibt das Geld bei dir hängen, und in der Anlage V fehlt die Erstattung.",
+     "quelle": {
+      "art": "Kontoauszug",
+      "titel": "Zahlung Stadtwerke, August 2026",
+      "datum": "2026-08-14"
+     },
+     "naechster_schritt": "Entwurf prüfen und versenden. Danach steht die Forderung überall auf „in Rechnung gestellt“."
     }
    ],
    "fristen": [
@@ -889,6 +907,15 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
    "name": "Korrespondenz",
    "unter": "was auf dich oder eine Antwort wartet",
    "eintraege": [
+    {
+     "objekt": "linden5",
+     "mieter": "berg",
+     "datum": "2026-12-16",
+     "vorgang": "L5-2026-01",
+     "titel": "Rechnung L5-2026-01 Strom/Gas an Familie Berg (412,30 €)",
+     "status": "Entwurf",
+     "kontext": "Vorgestreckte Stadtwerke-Abrechnung, laut Mietvertrag von Familie Berg zu tragen. Der Entwurf mit PDF wartet auf deine Freigabe."
+    },
     {
      "objekt": "linden5",
      "datum": "2026-12-16",
@@ -1474,10 +1501,11 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
      "status": "belegt",
      "forderungen": [
       {
-       "titel": "Stadtwerke-Abrechnung Strom/Gas – laut Mietvertrag vom Mieter zu tragen",
+       "titel": "Stadtwerke-Abrechnung Strom/Gas – Rechnung L5-2026-01 an Familie Berg",
        "betrag": 412.3,
        "mieter": "berg",
-       "status": "offen"
+       "status": "offen",
+       "vorgang": "L5-2026-01"
       }
      ]
     },
@@ -1967,6 +1995,12 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
        "Betriebskosten-Nachzahlung 2026 (Prognose)",
        1500,
        "aus Betriebskosten 2026 – Einnahme im Jahr der Zahlung, voraussichtlich 2027"
+      ],
+      [
+       "Erstattung Strom/Gas durch Familie Berg",
+       412.3,
+       "Rechnung L5-2026-01 – Einnahme im Jahr der Zahlung",
+       "L5-2026-01"
       ]
      ]
     },

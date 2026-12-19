@@ -49,5 +49,7 @@ Jede Arbeitssitzung endet mit
 - neuen Terminen in `FRISTEN.md`
 - einer Aktualisierung von `HusKI/dashboard.json` (siehe Skill `huski-dashboard`)
 
+**Vorgänge überall nachziehen.** Ein Vorgang (z. B. eine Rechnung an einen Mieter) steht oft an mehreren Stellen: offener Punkt, Korrespondenz, Forderung im Mietkonto, Ausblick in der Anlage V. Jeder Eintrag zu einem Vorgang trägt dieselbe Kennung im Feld `vorgang`. Ändert sich ein Vorgang (Betrag, Aufteilung, Status, Versand, Zahlung), suchst du in `dashboard.json` **alle** Einträge mit dieser Kennung und ziehst jeden nach, nicht nur den, an dem du gerade arbeitest. Vor dem Veröffentlichen läuft die Prüfung aus dem Skill `huski-dashboard`; meldet sie Fehler, wird nicht veröffentlicht.
+
 ## 6. Ton
 Deutsch, klar, freundlich, ohne Fachchinesisch. Der Vermieter ist oft kein Technik-Profi: Erkläre jeden Schritt so, dass er ihn ohne Vorwissen ausführen kann.
